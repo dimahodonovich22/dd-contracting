@@ -100,22 +100,22 @@ export const services = {
     areaCard(
       'roofs-facades-waterproofing',
       photos.areaWaterproofing,
-      'Roofer torching a bituminous roofing membrane onto a flat roof',
-      '50% 72%',
+      'Roofers in hard hats laying and torching bituminous membrane across a large flat roof',
+      '100% 50%',
     ),
     areaCard(
       'research-quality-control',
       photos.areaResearch,
-      'Engineer in a hard hat taking a measurement on a wall',
-      '30% 40%',
+      'Gloved hand on a pressure-type air meter used to test fresh concrete on site',
+      '45% 50%',
     ),
   ],
   more: [
     areaCard(
       'drilling-sawing-demolition',
       photos.areaDrillingSawing,
-      'Worker cutting through a concrete block with a grinder',
-      '42% 50%',
+      'Diamond core drill mounted on a concrete wall, with a drilled-out core and a finished opening beside it',
+      '45% 50%',
     ),
     areaCard('steel-assembly', photos.areaSteel, 'Steel frame of a building under construction against a blue sky'),
     areaCard('roads-groundwork', photos.areaGroundwork, 'Excavator digging a foundation trench', '45% 50%'),
@@ -161,7 +161,7 @@ export const approach = {
   lead: 'DD Contracting combines specialist execution with research, inspection and independent quality control, so every intervention starts from the actual condition of the structure.',
   link: { label: 'More about our approach', href: `${routes.about}#approach` },
   image: photos.approachInspection,
-  alt: 'Two inspectors in hard hats examining and marking a wall',
+  alt: 'Two inspectors in hard hats checking a cracked concrete column in a car park, one pointing at the damage and one recording it on a tablet',
   principles: [
     {
       title: 'Diagnosis before intervention',
