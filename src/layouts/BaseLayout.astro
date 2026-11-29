@@ -42,6 +42,8 @@ const noindex = import.meta.env.PUBLIC_NOINDEX === 'true';
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content={site.ogLocale} />
+    <!-- Page-specific additions to <head>, such as structured data for search engines. -->
+    <slot name="head" />
   </head>
   <body id="top">
     <a class="skip-link" href="#content">Skip to content</a>

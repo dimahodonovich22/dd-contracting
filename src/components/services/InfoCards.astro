@@ -1,0 +1,151 @@
+---
+/**
+ * Section of a service page: the standard section head and a row of cards, each with a title and a
+ * short text (typical signs, background, who we work for). A card with its own `image` has that photo
+ * as its full background, with the text at the bottom on a dark gradient.
+ */
+import { Picture } from 'astro:assets';
+import SectionHead from '../SectionHead.astro';
+import type { InfoItem } from '../../data/service-pages';
+
+interface Props {
+  id: string;
+  eyebrow: string;
+  title: string;
+  titleMuted?: string;
+  lead?: string;
+  items: InfoItem[];
+  /** Cream background instead of white. */
+  subtle?: boolean;
+}
+
+const { id, eyebrow, title, titleMuted, lead, items, subtle = false } = Astro.props;
+// Four cards: 2 × 2 on tablets, 4 in a row on desktops; otherwise up to 3 in a row.
+const columns = items.length === 4 ? 4 : 3;
+---
+
+<section {id} class:list={['section', { 'section--subtle': subtle }]} aria-labelledby={`${id}-title`}>
+  <div class="container">
+    <SectionHead id={`${id}-title`} eyebrow={eyebrow} title={title} titleMuted={titleMuted} titleBreak lead={lead} />
+
+    <ul class:list={['cards', `cards--${columns}`]} role="list" data-reveal-stagger>
+      {
+        items.map((item) => (
+          <li class:list={['info', { 'info--photo': item.image }]}>
+            {item.image && (
+              <div class="info__photo" aria-hidden="true">
+                <Picture
+                  src={item.image}
+                  alt=""
+                  widths={[480, 720, 960].filter((w) => w <= item.image!.width)}
+                  sizes="(min-width: 64rem) 19rem, (min-width: 48rem) 50vw, 100vw"
+                  formats={['avif', 'webp']}
+                  style={`object-position:${item.position ?? '50% 50%'}`}
+                />
+              </div>
+            )}
+            <h3 class="h4">{item.title}</h3>
+            <p class="info__text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cards {
+    display: grid;
+    gap: var(--grid-gap);
+  }
+
+  @media (min-width: 48rem) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .cards--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cards--4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .info {
+    display: grid;
+    align-content: start;
+    gap: var(--space-12);
+    padding: var(--card-pad);
+    border-radius: var(--radius-lg);
+    background: var(--card-bg);
+  }
+
+  /* Cards side by side share their rows (subgrid): every title gets the height of the longest title in
+   * the row and sits at the bottom of it, so the space between title and text is the same in every card
+   * and all texts start on one line, even when one title wraps. */
+  @media (min-width: 48rem) {
+    .info:not(.info--photo) {
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      row-gap: var(--space-12);
+    }
+
+    .info:not(.info--photo) > :global(h3) {
+      align-self: end;
+    }
+  }
+
+  /* ---------- Card with a photo ----------
+   * The photo fills the whole card; the text sits at the bottom in light colours, on a dark gradient
+   * that rises from the bottom edge and leaves the top of the photo clear. */
+  .info--photo {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    align-content: end;
+    min-height: 22rem;
+    background: var(--bg-inverse);
+    color: var(--text-on-dark);
+    --focus: var(--gold);
+  }
+
+  .info__photo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .info__photo :global(picture),
+  .info__photo :global(img) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .info__photo :global(img) {
+    object-fit: cover;
+  }
+
+  .info__photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgb(5 5 5 / 0) 20%,
+      rgb(5 5 5 / 0.6) 50%,
+      rgb(5 5 5 / 0.88) 100%
+    );
+  }
+
+  .info--photo .info__text {
+    color: var(--text-on-dark);
+  }
+
+  .info__text {
+    color: var(--text-secondary);
+  }
+</style>

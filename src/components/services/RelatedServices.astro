@@ -1,0 +1,211 @@
+---
+/**
+ * Related services at the bottom of a service page, in groups: the other services of the same area,
+ * then services from other areas that are often part of the same project. Tiles link to their pages.
+ * Same tile style as "Recognise your situation" on the homepage.
+ */
+import SectionHead from '../SectionHead.astro';
+import Icon from '../Icon.astro';
+import { servicePageCopy } from '../../data/service-pages';
+import type { RelatedService } from '../../data/service-pages';
+
+interface Group {
+  title: string;
+  items: RelatedService[];
+  /** Show the area name above each service (useful when the services come from different areas). */
+  showArea?: boolean;
+}
+
+interface Props {
+  groups: Group[];
+  /** Cream background instead of white. */
+  subtle?: boolean;
+}
+
+const { groups, subtle = false } = Astro.props;
+const copy = servicePageCopy.related;
+// Columns on desktops: four tiles as 2 × 2, wide enough for the area and service names to stay on one
+// line, so every gap in a tile is the same; otherwise up to three in a row (a single tile: half width).
+// Tablets: two columns, one for tiles with an area name (see the styles).
+const columns = (count: number) => (count === 4 ? 2 : Math.min(Math.max(count, 2), 3));
+---
+
+<section id="related" class:list={['section', { 'section--subtle': subtle }]} aria-labelledby="related-title">
+  <div class="container">
+    <SectionHead
+      id="related-title"
+      eyebrow={copy.eyebrow}
+      title={copy.title}
+      titleMuted={copy.titleMuted}
+      titleBreak
+      lead={copy.lead}
+    />
+
+    <div class="groups">
+      {
+        groups
+          .filter((group) => group.items.length > 0)
+          .map((group) => (
+            <div class="group">
+              <h3 class="group__title" data-reveal>
+                {group.title}
+              </h3>
+              <ul
+                class:list={['related', { 'related--area': group.showArea }]}
+                role="list"
+                style={`--cols:${columns(group.items.length)}`}
+                data-reveal-stagger
+              >
+                {group.items.map((item) => (
+                  <li>
+                    <a class="tile" href={item.service.href}>
+                      {group.showArea && <p class="tile__area">{item.areaName}</p>}
+                      <h4 class="tile__name h4">{item.service.name}</h4>
+                      <p class="tile__desc">{item.text}</p>
+                      <span class="tile__arrow">
+                        <Icon name="arrow-right" />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .groups {
+    display: grid;
+    gap: var(--space-48);
+  }
+
+  .group {
+    display: grid;
+    gap: var(--space-20);
+  }
+
+  /* Small label above each group, like the line above a card. */
+  .group__title {
+    font-size: var(--fs-eyebrow);
+    font-weight: 600;
+    line-height: 1.33;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .related {
+    display: grid;
+    gap: var(--grid-gap);
+  }
+
+  /* Tablets: two columns. Tiles with an area name stay one under the other until desktops: two
+   * columns are too narrow there for area and service names to stay on one line. */
+  @media (min-width: 48rem) {
+    /* :where keeps this as specific as .related, so the desktop rule below still wins. */
+    .related:where(:not(.related--area)) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Desktops: the number of columns chosen for the group (see `columns`). */
+  @media (min-width: 64rem) {
+    .related {
+      grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    }
+  }
+
+  .related li {
+    display: grid;
+  }
+
+  /* The whole tile is the link: area (optional), name, description, and the arrow at the bottom. */
+  .tile {
+    display: grid;
+    align-content: start;
+    row-gap: var(--space-8);
+    padding: var(--card-pad);
+    border-radius: var(--radius-lg);
+    background: var(--card-bg);
+  }
+
+  /* Tiles side by side share their rows (subgrid): area names on one line at the top, service names on
+   * one line, descriptions on one line, arrows on one line at the bottom. Where a service name wraps in
+   * one tile of a row, the other names sit at the bottom of that row, next to their description, as the
+   * card titles above do. */
+  @media (min-width: 48rem) {
+    .related li {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: var(--space-8);
+    }
+
+    .related--area li {
+      grid-row: span 4;
+    }
+
+    .tile {
+      grid-row: 1 / -1;
+      grid-template-rows: subgrid;
+      align-content: stretch;
+    }
+
+    .tile__name {
+      align-self: end;
+    }
+  }
+
+  .tile__area {
+    font-size: var(--fs-eyebrow);
+    font-weight: 600;
+    line-height: 1.33;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .tile__name {
+    text-decoration: underline 1px transparent;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color var(--dur) var(--ease);
+  }
+
+  .tile__desc {
+    color: var(--text-secondary);
+  }
+
+  .tile__arrow {
+    align-self: end;
+    margin-top: var(--space-16);
+    color: var(--gold-deep);
+  }
+
+  .tile__arrow :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: transform var(--dur) var(--ease);
+  }
+
+  .tile:focus-visible .tile__name {
+    text-decoration-color: currentColor;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tile:hover .tile__name {
+      text-decoration-color: currentColor;
+    }
+
+    .tile:hover .tile__arrow :global(svg) {
+      transform: translateX(4px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tile__arrow :global(svg) {
+      transition: none;
+    }
+  }
+</style>

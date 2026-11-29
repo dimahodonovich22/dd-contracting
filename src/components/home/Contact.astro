@@ -2,6 +2,13 @@
 import Icon from '../Icon.astro';
 import ContactForm from '../ContactForm.astro';
 import { contact } from '../../data/home';
+
+interface Props {
+  /** Slug of a service to select in advance in the form (on that service's own page). */
+  service?: string;
+}
+
+const { service } = Astro.props;
 ---
 
 <section id="contact" class="section section--subtle contact" aria-labelledby="contact-title">
@@ -32,7 +39,7 @@ import { contact } from '../../data/home';
       </div>
     </div>
 
-    <ContactForm />
+    <ContactForm service={service} />
   </div>
 </section>
 

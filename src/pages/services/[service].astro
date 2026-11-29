@@ -1,0 +1,143 @@
+---
+/**
+ * Page of one service, e.g. /services/concrete-repair/.
+ * Header → typical signs → background → how the work is carried out → who we work for →
+ * frequently asked questions → related services → contact (the service is selected in the form).
+ * Built for every service that has page content in data/service-pages.ts.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import InfoCards from '../../components/services/InfoCards.astro';
+import StepsSection from '../../components/services/StepsSection.astro';
+import FaqSection from '../../components/services/FaqSection.astro';
+import RelatedServices from '../../components/services/RelatedServices.astro';
+import Contact from '../../components/home/Contact.astro';
+import { serviceCount } from '../../data/services';
+import { servicePageSlugs, getServicePage, servicePageCopy as copy } from '../../data/service-pages';
+import { intro } from '../../data/home';
+import { site, routes, primaryCta, formAnchor } from '../../data/site';
+
+export function getStaticPaths() {
+  return servicePageSlugs.map((slug) => ({ params: { service: slug } }));
+}
+
+const page = getServicePage(Astro.params.service as string);
+const { service, area, hero, signs, background, steps, faq, siblings, related } = page;
+
+/* ---------- Structured data for search engines (schema.org, JSON-LD) ----------
+ * Only what the page itself says: the service, its place in the site and the questions on the page.
+ * URLs are absolute once `site` is set in astro.config.mjs (GitHub Pages preview now, the final domain
+ * later); until then they stay relative.
+ */
+const abs = (href: string) => (Astro.site ? new URL(href, Astro.site).href : href);
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.name,
+    serviceType: service.name,
+    description: service.description,
+    category: area.name,
+    url: abs(service.href),
+    areaServed: { '@type': 'Place', name: 'Europe' },
+    provider: { '@type': 'Organization', name: site.name, url: abs(routes.home) },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: abs(routes.home) },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: abs(routes.services) },
+      { '@type': 'ListItem', position: 3, name: service.name, item: abs(service.href) },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  },
+];
+// "<" escaped, so no text in the data can close the script element.
+const structuredJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
+---
+
+<!--
+  Backgrounds: dark header, then cream and white in turn (signs cream … related white), contact cream;
+  the footer is dark.
+-->
+<BaseLayout title={`${service.name} — ${site.name}`} description={`${service.description} ${area.intro}`} formOnPage>
+  <script slot="head" type="application/ld+json" is:inline set:html={structuredJson} />
+
+  <PageHero
+    eyebrow={area.name}
+    title={service.name}
+    titleMuted={page.titleMuted}
+    lead={service.description}
+    breadcrumbs={[
+      { label: 'Home', href: routes.home },
+      { label: 'Services', href: routes.services },
+      { label: area.name, href: area.href },
+      { label: service.name },
+    ]}
+    image={hero.image}
+    placeholder={hero.placeholder}
+    alt={hero.alt}
+    position={hero.position}
+    positionWide={hero.positionWide}
+  >
+    <Fragment slot="actions">
+      <a class="btn btn--gold btn--lg" href={formAnchor}>
+        {primaryCta.label}
+        <Icon name="arrow-right" />
+      </a>
+      <a class="btn btn--outline-dark btn--lg" href={routes.services}>{copy.allServices(serviceCount)}</a>
+    </Fragment>
+  </PageHero>
+
+  <InfoCards
+    id="signs"
+    eyebrow={copy.signs.eyebrow}
+    title={copy.signs.title}
+    titleMuted={copy.signs.titleMuted}
+    lead={signs.lead}
+    items={signs.items}
+    subtle
+  />
+  <InfoCards
+    id="background"
+    eyebrow={background.eyebrow}
+    title={background.title}
+    titleMuted={background.titleMuted}
+    lead={background.lead}
+    items={background.items}
+  />
+  <StepsSection
+    id="approach"
+    eyebrow={copy.steps.eyebrow}
+    title={copy.steps.title}
+    titleMuted={copy.steps.titleMuted}
+    lead={steps.lead}
+    steps={steps.items}
+    subtle
+  />
+  <InfoCards
+    id="for-whom"
+    eyebrow={copy.audience.eyebrow}
+    title={copy.audience.title}
+    titleMuted={copy.audience.titleMuted}
+    items={intro.audiences}
+  />
+  <FaqSection items={faq} subtle />
+  <RelatedServices
+    groups={[
+      { title: copy.related.siblings(area.name), items: siblings },
+      { title: copy.related.combined, items: related, showArea: true },
+    ]}
+  />
+  <Contact service={service.slug} />
+</BaseLayout>

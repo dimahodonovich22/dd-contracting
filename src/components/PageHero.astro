@@ -24,8 +24,9 @@ interface Props {
   breadcrumbs: Crumb[];
   /** The photo; the "before" state when `after` is given. */
   image?: ImageMetadata;
-  /** "After" state of the same frame, and a data URL of a tiny blurred copy of `image` (see photos.ts). */
+  /** "After" state of the same frame (optional). */
   after?: ImageMetadata;
+  /** Data URL of a tiny blurred copy of `image` (see photos.ts), shown until the photo has loaded. */
   placeholder?: string;
   alt?: string;
   /** CSS object-position of the photo on narrow screens, and from 64rem. */
@@ -68,7 +69,7 @@ const reveal = Boolean(image && after && placeholder);
   }
   {
     image && !reveal && (
-      <div class="page-hero__media">
+      <div class="page-hero__media" style={placeholder ? `background-image: url(${placeholder})` : undefined}>
         <Picture
           src={image}
           alt={alt}
@@ -177,9 +178,20 @@ const reveal = Boolean(image && after && placeholder);
     color: transparent;
   }
 
+  /* The blurred placeholder (if any) sits behind the photo with the same crop. */
+  .page-hero__media {
+    background-position: var(--photo-pos);
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
   @media (min-width: 64rem) {
     .page-hero__media :global(img) {
       object-position: var(--photo-pos-wide);
+    }
+
+    .page-hero__media {
+      background-position: var(--photo-pos-wide);
     }
   }
 
@@ -251,6 +263,19 @@ const reveal = Boolean(image && after && placeholder);
   .crumbs a:hover,
   .crumbs a:focus-visible {
     background-size: 100% 1px;
+  }
+
+  /* Phones, three or more levels: only the levels in between, so the trail stays on one line
+   * (Home is the logo, and the current page is the H1 right below). */
+  @media (max-width: 39.99rem) {
+    .crumbs ol:has(> li:nth-child(3)) > li:first-child,
+    .crumbs ol:has(> li:nth-child(3)) > li:last-child {
+      display: none;
+    }
+
+    .crumbs ol:has(> li:nth-child(3)) > li:nth-child(2)::before {
+      content: none;
+    }
   }
 
   /* ---------- Text ---------- */

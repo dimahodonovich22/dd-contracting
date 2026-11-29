@@ -20,7 +20,9 @@ export const site = {
 /* ---------- Site map ----------
  * Every internal link goes through path(), so the base path of the GitHub Pages preview
  * ("/dd-contracting/") is applied in one place. Locally the base is "/".
- * Built so far: the homepage. The other pages are planned and built one at a time.
+ * Structure: the services overview lists the seven service areas as sections; every service has its
+ * own page (/services/<service>/). Pages are built one at a time; links to pages that do not exist
+ * yet lead to a 404 until then.
  */
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
@@ -34,11 +36,11 @@ export const routes = {
   contact: path('contact/'),
 };
 
-/** Page of a service area, e.g. /services/floors-coatings/. */
-export const areaUrl = (area: string) => path(`services/${area}/`);
+/** A service area: its section on the services overview, e.g. /services/#floors-coatings. */
+export const areaUrl = (area: string) => `${routes.services}#${area}`;
 
-/** A single service: a section with its own anchor on the page of its service area. */
-export const serviceUrl = (area: string, service: string) => `${areaUrl(area)}#${service}`;
+/** The page of a single service, e.g. /services/concrete-repair/. Service slugs are unique site-wide. */
+export const serviceUrl = (service: string) => path(`services/${service}/`);
 
 /** True on the homepage, where "Contact" can jump to the form further down the same page. */
 export const isHome = (pathname: string) => pathname.replace(/\/?$/, '/') === routes.home;

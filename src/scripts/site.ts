@@ -260,18 +260,19 @@ function initHeroReveal() {
     .then(schedule);
 }
 
-/* ---------- Sticky row of service areas (/services/, components/services/AreaOverview.astro) ----------
- * Marks the area whose top has passed just below the row, keeps that link in view when the row scrolls
- * sideways, and fades the side of the row where more links are hidden.
+/* ---------- Sticky row of in-page links (components/PageNav.astro) ----------
+ * /services/ (the seven areas) and the service area pages (their services).
+ * Marks the target whose top has passed just below the row, keeps that link in view when the row
+ * scrolls sideways, and fades the side of the row where more links are hidden.
  */
-function initAreaNav() {
-  const nav = document.querySelector<HTMLElement>('[data-area-nav]');
-  const list = nav?.querySelector<HTMLElement>('[data-area-nav-list]');
+function initPageNav() {
+  const nav = document.querySelector<HTMLElement>('[data-page-nav]');
+  const list = nav?.querySelector<HTMLElement>('[data-page-nav-list]');
   if (!nav || !list) return;
 
-  const links = Array.from(list.querySelectorAll<HTMLAnchorElement>('[data-area-link]'));
+  const links = Array.from(list.querySelectorAll<HTMLAnchorElement>('[data-page-nav-link]'));
   const areas = links
-    .map((a) => document.getElementById(a.dataset.areaLink ?? ''))
+    .map((a) => document.getElementById(a.dataset.pageNavLink ?? ''))
     .filter((el): el is HTMLElement => el !== null);
   let current = '';
 
@@ -279,10 +280,10 @@ function initAreaNav() {
     if (slug === current) return;
     current = slug;
     links.forEach((a) => {
-      if (a.dataset.areaLink === slug) a.setAttribute('aria-current', 'true');
+      if (a.dataset.pageNavLink === slug) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
-    const active = links.find((a) => a.dataset.areaLink === slug);
+    const active = links.find((a) => a.dataset.pageNavLink === slug);
     if (!active || list.scrollWidth <= list.clientWidth) return;
     // Centre the active link in the row.
     const a = active.getBoundingClientRect();
@@ -418,5 +419,5 @@ initMenu();
 initNavMenus();
 initHeader();
 initServicesIndex();
-initAreaNav();
+initPageNav();
 initForm();

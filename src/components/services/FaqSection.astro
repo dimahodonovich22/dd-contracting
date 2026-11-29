@@ -1,0 +1,125 @@
+---
+/**
+ * Frequently asked questions on a service page: the standard section head and the questions as an
+ * accordion (native <details>, so it works without JavaScript and with the keyboard). The same
+ * questions are also given to search engines as FAQPage data (see pages/services/[service].astro).
+ */
+import SectionHead from '../SectionHead.astro';
+import Icon from '../Icon.astro';
+import { servicePageCopy } from '../../data/service-pages';
+import type { FaqItem } from '../../data/service-pages';
+
+interface Props {
+  items: FaqItem[];
+  /** Cream background instead of white. */
+  subtle?: boolean;
+}
+
+const { items, subtle = false } = Astro.props;
+const copy = servicePageCopy.faq;
+---
+
+<section id="faq" class:list={['section', { 'section--subtle': subtle }]} aria-labelledby="faq-title">
+  <div class="container">
+    <SectionHead id="faq-title" eyebrow={copy.eyebrow} title={copy.title} titleMuted={copy.titleMuted} titleBreak />
+
+    <div class="faq" data-reveal-stagger>
+      {
+        items.map((item) => (
+          <details class="faq__item">
+            <summary class="faq__question">
+              <h3 class="h4">{item.question}</h3>
+              <span class="faq__toggle" aria-hidden="true">
+                <Icon name="plus" />
+              </span>
+            </summary>
+            <p class="faq__answer">{item.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    display: grid;
+    max-width: 56rem;
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .faq__item {
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .faq__question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-24);
+    min-height: 3.5rem;
+    padding-block: var(--space-20);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq__question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__toggle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
+  }
+
+  .faq__toggle :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+    transition: transform var(--dur) var(--ease);
+  }
+
+  /* Open: the plus turns into a cross on a dark circle. */
+  .faq__item[open] .faq__toggle {
+    border-color: var(--bg-inverse);
+    background: var(--bg-inverse);
+    color: var(--text-on-dark);
+  }
+
+  .faq__item[open] .faq__toggle :global(svg) {
+    transform: rotate(45deg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .faq__question:hover .faq__toggle {
+      border-color: var(--text-primary);
+    }
+  }
+
+  .faq__answer {
+    max-width: 46rem;
+    padding-bottom: var(--space-24);
+    color: var(--text-secondary);
+  }
+
+  /* From tablets on, the answer keeps clear of the toggle column, as the question does. */
+  @media (min-width: 48rem) {
+    .faq__answer {
+      padding-right: calc(2.5rem + var(--space-24));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq__toggle :global(svg) {
+      transition: none;
+    }
+  }
+</style>

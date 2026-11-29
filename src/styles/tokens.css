@@ -65,6 +65,7 @@
   --card-pad: clamp(1.5rem, 1.3239rem + 0.7512vw, 2rem);
   --panel-pad: clamp(1.5rem, 0.9718rem + 2.2535vw, 3rem);
   --header-h: 4.5rem;
+  --page-nav-h: 4.125rem; /* sticky row of in-page links under the header (components/PageNav.astro) */
 
   /* Shape: only three radii */
   --radius-sm: 0.75rem;

@@ -32,6 +32,5 @@ export const servicesPage = {
     navLabel: 'Service areas on this page',
     /** "4 services", shown next to the number of each area. */
     count: (n: number) => `${n} ${n === 1 ? 'service' : 'services'}`,
-    link: 'View service area',
   },
 };

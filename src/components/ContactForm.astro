@@ -1,6 +1,13 @@
 ---
 import Icon from './Icon.astro';
 import { serviceAreas } from '../data/services';
+
+interface Props {
+  /** Slug of a service to select in advance (on that service's own page). */
+  service?: string;
+}
+
+const { service: selected } = Astro.props;
 ---
 
 <form class="form" novalidate data-contact-form aria-labelledby="form-title">
@@ -71,7 +78,9 @@ import { serviceAreas } from '../data/services';
             serviceAreas.map((area) => (
               <optgroup label={area.name}>
                 {area.services.map((s) => (
-                  <option value={s.slug}>{s.name}</option>
+                  <option value={s.slug} selected={s.slug === selected}>
+                    {s.name}
+                  </option>
                 ))}
               </optgroup>
             ))

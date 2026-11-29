@@ -2,7 +2,7 @@
  * DD Contracting's full range: 19 services in 7 service areas. All descriptions are DD's own texts.
  * The order is the order used everywhere on the site (menus, homepage, footer, form): the first
  * four are shown as large cards on the homepage, the other three as compact ones.
- * Each area gets its own page (areaUrl); each service is a section with an anchor on that page.
+ * Each area is a section of the services overview (areaUrl); each service has its own page (serviceUrl).
  */
 import { areaUrl, serviceUrl } from './site';
 
@@ -211,10 +211,24 @@ const areas: AreaData[] = [
 export const serviceAreas: ServiceArea[] = areas.map((area) => ({
   ...area,
   href: areaUrl(area.slug),
-  services: area.services.map((s) => ({ ...s, href: serviceUrl(area.slug, s.slug) })),
+  services: area.services.map((s) => ({ ...s, href: serviceUrl(s.slug) })),
 }));
 
 export const serviceCount = serviceAreas.reduce((total, a) => total + a.services.length, 0);
+
+// Service pages live at /services/<service>/, so a service slug may be used only once (and never as an area slug).
+const slugs = serviceAreas.flatMap((a) => [a.slug, ...a.services.map((s) => s.slug)]);
+const duplicate = slugs.find((s, i) => slugs.indexOf(s) !== i);
+if (duplicate) throw new Error(`Slug used twice in services.ts: ${duplicate}`);
+
+/** A service by its slug alone, together with its area; a typo fails the build. */
+export function findService(slug: string): { service: Service; area: ServiceArea } {
+  for (const area of serviceAreas) {
+    const service = area.services.find((s) => s.slug === slug);
+    if (service) return { service, area };
+  }
+  throw new Error(`Unknown service: ${slug}`);
+}
 
 /** A service area by slug; a typo fails the build instead of producing a dead link. */
 export function getArea(slug: string): ServiceArea {

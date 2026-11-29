@@ -1,6 +1,6 @@
 /**
  * TEMPORARY IMAGES
- * Supplied by the client in chat: workerColumnRepair (17-11-2026, not used at the moment), the hero
+ * Supplied by the client in chat: workerColumnRepair (17-11-2026, header of the concrete repair page), the hero
  * "before" / "after" pair (29-11-2026; "before" cropped 1 px on the left, "after" 1 px on the right, so
  * the two line up pixel for pixel), the car park floor "before" / "after" pair in the header of the
  * services page (29-11-2026; "before" cropped 1 px on the left and top, "after" 1 px on the right and
@@ -29,6 +29,10 @@ import workCarParkFloor from '../assets/images/work-car-park-floor.jpg';
 import workFacade from '../assets/images/work-facade.jpg';
 import approachExecution from '../assets/images/approach-execution.jpg';
 import approachInspection from '../assets/images/approach-inspection.webp';
+import signSpallingConcrete from '../assets/images/sign-spalling-concrete.webp';
+import signExposedReinforcement from '../assets/images/sign-exposed-reinforcement.webp';
+import signRustStainsCracks from '../assets/images/sign-rust-stains-cracks.webp';
+import signImpactDamage from '../assets/images/sign-impact-damage.webp';
 
 /**
  * Tiny, slightly blurred copies of the "before" photos of a before/after pair (160×90, about 1 kB),
@@ -38,6 +42,8 @@ import approachInspection from '../assets/images/approach-inspection.webp';
  */
 export { default as heroColumnsBeforePlaceholder } from '../assets/images/hero-columns-before-placeholder.webp?inline';
 export { default as heroCarParkFloorBeforePlaceholder } from '../assets/images/hero-car-park-floor-before-placeholder.webp?inline';
+/** The same for a single header photo (168×72, same aspect ratio as the photo). */
+export { default as workerColumnRepairPlaceholder } from '../assets/images/worker-column-repair-placeholder.webp?inline';
 
 export const photos = {
   workerColumnRepair,
@@ -57,6 +63,14 @@ export const photos = {
   workFacade,
   approachExecution,
   approachInspection,
+  /** Backgrounds of the "typical signs" cards. */
+  signSpallingConcrete,
+  /** White frame trimmed, mirrored horizontally at the client's request (722×455). */
+  signExposedReinforcement,
+  /** Stock photo, Unsplash License (1200×1799, portrait). */
+  signRustStainsCracks,
+  /** Small original (600×450, brickwork above the wall trimmed to 600×350): soft on large screens. */
+  signImpactDamage,
 };
 
 /** Where each temporary image comes from, so it can be replaced deliberately later. */
@@ -77,6 +91,10 @@ export const photoSources: Record<keyof typeof photos, string> = {
   workCarParkFloor: 'https://unsplash.com/photos/2dHoPvX-OPM',
   workFacade: 'https://unsplash.com/photos/gIuwiRLL0TU',
   approachExecution: 'https://unsplash.com/photos/bzzSg8hTKKY',
+  signSpallingConcrete: 'Supplied by the client (chat, 29-11-2026)',
+  signExposedReinforcement: 'Supplied by the client (chat, 29-11-2026)',
+  signRustStainsCracks: 'https://unsplash.com/photos/YbCYUgBp9xQ (Annie Spratt, Unsplash License)',
+  signImpactDamage: 'Supplied by the client (chat, 29-11-2026)',
   approachInspection: 'Supplied by the client (chat, 29-11-2026)',
 };
 

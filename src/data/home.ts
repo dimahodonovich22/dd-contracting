@@ -83,7 +83,7 @@ export const services = {
   eyebrow: 'Our services',
   title: 'Seven service areas,',
   titleMuted: 'one specialist contractor.',
-  lead: `${serviceCount} specialist services, from concrete repair to independent quality control. Choose an area to see its services and the situations it covers.`,
+  lead: `${serviceCount} specialist services, from concrete repair to independent quality control. Choose an area to see its services, each with its own page.`,
   allLink: { label: `All ${serviceCount} services`, href: routes.services },
   featured: [
     'concrete-repair-strengthening',
