@@ -202,10 +202,11 @@ function initReveal() {
   root.classList.add('reveal-ready');
 }
 
-/* ---------- Hero: "before" → "after" (once, on load) ----------
+/* ---------- Header photo: "before" → "after" (once, on load) ----------
+ * Homepage hero and inner page headers, one per page (components/BeforeAfter.astro).
  * A blurred copy of "before" is on screen straight away (it is part of the HTML), then the sharp photo.
  * Only then does [data-before-after] get .has-after and "after" starts loading; once it is in, a short
- * pause later .is-revealing moves "after" over "before" (see components/home/Hero.astro).
+ * pause later .is-revealing moves "after" over "before".
  * Without JS, or once the safety net in <head> has removed .js, "after" is shown straight away.
  */
 const HERO_START = 900; // ms after the page opens: the title is mostly in place by then
@@ -257,6 +258,71 @@ function initHeroReveal() {
       return afterReady;
     })
     .then(schedule);
+}
+
+/* ---------- Sticky row of service areas (/services/, components/services/AreaOverview.astro) ----------
+ * Marks the area whose top has passed just below the row, keeps that link in view when the row scrolls
+ * sideways, and fades the side of the row where more links are hidden.
+ */
+function initAreaNav() {
+  const nav = document.querySelector<HTMLElement>('[data-area-nav]');
+  const list = nav?.querySelector<HTMLElement>('[data-area-nav-list]');
+  if (!nav || !list) return;
+
+  const links = Array.from(list.querySelectorAll<HTMLAnchorElement>('[data-area-link]'));
+  const areas = links
+    .map((a) => document.getElementById(a.dataset.areaLink ?? ''))
+    .filter((el): el is HTMLElement => el !== null);
+  let current = '';
+
+  const setCurrent = (slug: string) => {
+    if (slug === current) return;
+    current = slug;
+    links.forEach((a) => {
+      if (a.dataset.areaLink === slug) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    const active = links.find((a) => a.dataset.areaLink === slug);
+    if (!active || list.scrollWidth <= list.clientWidth) return;
+    // Centre the active link in the row.
+    const a = active.getBoundingClientRect();
+    const l = list.getBoundingClientRect();
+    list.scrollBy({ left: a.left + a.width / 2 - (l.left + l.width / 2), behavior: scrollBehavior() });
+  };
+
+  const update = () => {
+    const line = nav.getBoundingClientRect().bottom + 32;
+    let slug = '';
+    for (const el of areas) if (el.getBoundingClientRect().top <= line) slug = el.id;
+    setCurrent(slug);
+  };
+
+  const edges = () => {
+    const max = list.scrollWidth - list.clientWidth;
+    list.classList.toggle('has-more-start', list.scrollLeft > 2);
+    list.classList.toggle('has-more-end', list.scrollLeft < max - 2);
+  };
+
+  let ticking = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        update();
+        ticking = false;
+      });
+    },
+    { passive: true },
+  );
+  list.addEventListener('scroll', edges, { passive: true });
+  window.addEventListener('resize', () => {
+    edges();
+    update();
+  });
+  edges();
+  update();
 }
 
 /* ---------- Contact form (demo: validates, sends nothing) ---------- */
@@ -352,4 +418,5 @@ initMenu();
 initNavMenus();
 initHeader();
 initServicesIndex();
+initAreaNav();
 initForm();

@@ -1,11 +1,16 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { mainNav, site, isHome, homeFormAnchor, routes } from '../data/site';
+import { mainNav, site, isHome, formAnchor, routes } from '../data/site';
 import { serviceAreas } from '../data/services';
 
+interface Props {
+  /** The page ends with the contact form, so "contact" links can jump to it. */
+  formOnPage?: boolean;
+}
+
 const year = new Date().getFullYear();
-const formHref = isHome(Astro.url.pathname) ? homeFormAnchor : routes.contact;
+const formHref = isHome(Astro.url.pathname) || Astro.props.formOnPage ? formAnchor : routes.contact;
 ---
 
 <footer class="site-footer">

@@ -1,14 +1,19 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { mainNav, primaryCta, routes, isHome, homeFormAnchor } from '../data/site';
+import { mainNav, primaryCta, routes, isHome, formAnchor } from '../data/site';
 import { serviceAreas, serviceCount } from '../data/services';
+
+interface Props {
+  /** The page ends with the contact form, so the call to action can jump to it. */
+  formOnPage?: boolean;
+}
 
 const pathname = Astro.url.pathname.replace(/\/?$/, '/');
 const home = isHome(pathname);
 const logoHref = home ? '#top' : routes.home;
-// On the homepage the call to action jumps to the form further down; elsewhere it opens the contact page.
-const ctaHref = home ? homeFormAnchor : primaryCta.href;
+// Where the page has the form further down, the call to action jumps to it; elsewhere it opens the contact page.
+const ctaHref = home || Astro.props.formOnPage ? formAnchor : primaryCta.href;
 
 /** "page" on the page itself, "true" on a page below it (a service area page under Services). */
 const current = (href: string) => {

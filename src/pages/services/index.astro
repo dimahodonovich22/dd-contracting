@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import AreaOverview from '../../components/services/AreaOverview.astro';
+import Situations from '../../components/home/Situations.astro';
+import Contact from '../../components/home/Contact.astro';
+import { servicesPage } from '../../data/services-page';
+import { routes } from '../../data/site';
+
+const { meta, hero } = servicesPage;
+---
+
+<!--
+  Services overview: what we do (all seven areas with every service) → find your situation → start a project.
+  Backgrounds: dark header, then cream, white, cream; the footer is dark.
+-->
+<BaseLayout title={meta.title} description={meta.description} formOnPage>
+  <PageHero
+    eyebrow={hero.eyebrow}
+    title={hero.title}
+    titleMuted={hero.titleMuted}
+    lead={hero.lead}
+    breadcrumbs={[{ label: 'Home', href: routes.home }, { label: hero.eyebrow }]}
+    image={hero.before}
+    after={hero.after}
+    placeholder={hero.beforePlaceholder}
+    alt={hero.alt}
+    position="85% 50%"
+    positionWide="60% 50%"
+  >
+    <Fragment slot="actions">
+      <a class="btn btn--gold btn--lg" href={hero.primary.href}>
+        {hero.primary.label}
+        <Icon name="arrow-right" />
+      </a>
+      <a class="btn btn--outline-dark btn--lg" href={hero.secondary.href}>{hero.secondary.label}</a>
+    </Fragment>
+  </PageHero>
+  <AreaOverview />
+  <Situations />
+  <Contact />
+</BaseLayout>

@@ -1,44 +1,21 @@
 ---
-import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
+import BeforeAfter from '../BeforeAfter.astro';
 import { hero } from '../../data/home';
-import { primaryCta, homeFormAnchor } from '../../data/site';
-
-// "Before" and "after" get exactly the same sources and crop, so the structure stays perfectly still.
-const widths = [640, 960, 1280, hero.before.width];
+import { primaryCta, formAnchor } from '../../data/site';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__media" data-before-after>
-    <!-- The blurred copy of "before" is part of the HTML itself, so an image is there straight away. -->
-    <div class="hero__photos" style={`background-image: url(${hero.beforePlaceholder})`}>
-      <Picture
-        src={hero.before}
-        alt={hero.alt}
-        widths={widths}
-        sizes="100vw"
-        formats={['avif', 'webp']}
-        loading="eager"
-        fetchpriority="high"
-        data-hero-before
-      />
-      <!-- "After" only loads once the sharp "before" is on screen, so "before" gets all the bandwidth:
-           with JS this layer stays display: none until then, and a lazy image that is not rendered never loads. -->
-      <div class="hero__after">
-        <Picture
-          src={hero.after}
-          alt=""
-          widths={widths}
-          sizes="100vw"
-          formats={['avif', 'webp']}
-          loading="lazy"
-          data-hero-after
-        />
-      </div>
-    </div>
-    <div class="hero__shade" aria-hidden="true"></div>
-    <div class="hero__seam" aria-hidden="true"></div>
-  </div>
+  <!-- The heavy column sits on the right; the text falls over the row of columns on the left. -->
+  <BeforeAfter
+    before={hero.before}
+    after={hero.after}
+    placeholder={hero.beforePlaceholder}
+    alt={hero.alt}
+    position="62% 50%"
+    positionWide="72% 50%"
+    parallax
+  />
 
   <div class="hero__inner container">
     <div class="hero__content">
@@ -61,7 +38,7 @@ const widths = [640, 960, 1280, hero.before.width];
       </h1>
       <p class="hero__lead">{hero.lead}</p>
       <div class="hero__actions">
-        <a class="btn btn--gold btn--lg" href={homeFormAnchor}>
+        <a class="btn btn--gold btn--lg" href={formAnchor}>
           {primaryCta.label}
           <Icon name="arrow-right" />
         </a>
@@ -101,72 +78,6 @@ const widths = [640, 960, 1280, hero.before.width];
       min-height: clamp(44rem, 100svh, 56.25rem);
       padding-top: calc(var(--header-h) + var(--space-64));
       padding-bottom: var(--space-64);
-    }
-  }
-
-  .hero__media,
-  .hero__photos,
-  .hero__after {
-    position: absolute;
-    inset: 0;
-  }
-
-  .hero__media :global(picture),
-  .hero__media :global(img) {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  /* One crop for "before", "after" and the blurred placeholder, so they line up exactly.
-   * The heavy column sits on the right; the text falls over the row of columns on the left. */
-  .hero__media {
-    --photo-pos: 62% 50%;
-  }
-
-  @media (min-width: 64rem) {
-    .hero__media {
-      --photo-pos: 72% 50%;
-    }
-  }
-
-  /* color: transparent: if a photo fails, no alt text over the hero (screen readers still read it). */
-  .hero__media :global(img) {
-    object-fit: cover;
-    object-position: var(--photo-pos);
-    color: transparent;
-  }
-
-  .hero__photos {
-    background-position: var(--photo-pos);
-    background-size: cover;
-    background-repeat: no-repeat;
-  }
-
-  /* The whole photo is darkened (client's wish), with an extra gradient behind the text and at the bottom.
-   * Tuned for the lightest state ("after", white columns): even the grey lead text keeps ≥ 4.5:1
-   * against the lightest spots behind it. On the right the large column stays light enough
-   * to see the change. */
-  .hero__shade {
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(180deg, rgb(5 5 5 / 0) 40%, rgb(5 5 5 / 0.6) 100%),
-      rgb(5 5 5 / 0.68);
-  }
-
-  /* The lead text ends about 44rem from the left; on narrower desktops that is more than 45%. */
-  @media (min-width: 64rem) {
-    .hero__shade {
-      background:
-        linear-gradient(
-          90deg,
-          rgb(5 5 5 / 0.7) 0%,
-          rgb(5 5 5 / 0.62) max(45%, 44rem),
-          rgb(5 5 5 / 0) max(75%, 62rem)
-        ),
-        linear-gradient(180deg, rgb(5 5 5 / 0) 50%, rgb(5 5 5 / 0.6) 100%),
-        rgb(5 5 5 / 0.42);
     }
   }
 
@@ -298,13 +209,9 @@ const widths = [640, 960, 1280, hero.before.width];
   /* ---------- Opening sequence (once, on load) ----------
    * 1. the photo settles  2. gold line + eyebrow  3. title lines slide out of their masks
    * 4. lead text and buttons  5. the lines above the service areas are drawn from the left
-   * 6. after a pause "after" is revealed left to right over "before" (started by scripts/site.ts,
-   *    only once both photos have loaded).
+   * 6. after a pause "after" is revealed left to right over "before".
+   * Steps 1 and 6 (and the parallax of the photo) live in components/BeforeAfter.astro.
    */
-  .hero__photos {
-    animation: hero-settle 2000ms var(--ease) backwards;
-  }
-
   .hero .eyebrow {
     animation: hero-fade 700ms var(--ease) 100ms backwards;
   }
@@ -338,59 +245,9 @@ const widths = [640, 960, 1280, hero.before.width];
     animation-delay: calc(780ms + var(--a) * 90ms);
   }
 
-  /* ---------- "Before" → "after" ----------
-   * Without JS "after" is simply shown. With JS "after" starts clipped away; .is-revealing moves the edge
-   * from left to right. The gold seam follows with the same duration and curve: its track is as wide
-   * as the hero and the line sits on its right edge, so translateX(-100% → 0) matches
-   * inset(0 100% 0 0 → 0). Ease-in-out: the edge travels from A to B across the image.
-   */
-  .hero {
-    --wipe-dur: 2600ms;
-    --wipe-ease: cubic-bezier(0.65, 0, 0.35, 1);
-  }
-
-  :global(.js) .hero__after {
-    clip-path: inset(0 100% 0 0);
-  }
-
-  :global(.js) .hero__media:not(.has-after) .hero__after {
-    display: none;
-  }
-
-  .hero__media.is-revealing .hero__after {
-    animation: hero-wipe var(--wipe-dur) var(--wipe-ease) forwards;
-  }
-
-  .hero__seam {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    transform: translate3d(-100%, 0, 0);
-  }
-
-  .hero__seam::after {
-    content: '';
-    position: absolute;
-    inset: 0 -1px 0 auto;
-    width: 2px;
-    background: var(--gold);
-    box-shadow: 0 0 1.5rem 0.125rem rgb(217 164 65 / 0.45);
-  }
-
-  .hero__media.is-revealing .hero__seam {
-    animation: hero-seam var(--wipe-dur) var(--wipe-ease) both;
-  }
-
-  /* ---------- Parallax on scroll: the photo lags behind, the text moves away ---------- */
+  /* ---------- Parallax on scroll: the text moves away (the photo: see BeforeAfter) ---------- */
   @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
-      .hero__media {
-        animation: hero-parallax linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0 100vh;
-      }
-
       .hero__inner {
         animation: hero-recede linear both;
         animation-timeline: scroll(root);
@@ -401,7 +258,6 @@ const widths = [640, 960, 1280, hero.before.width];
 
   /* Reduced motion: soft fades only, no movement or scaling. */
   @media (prefers-reduced-motion: reduce) {
-    .hero__photos,
     .hero .eyebrow::before,
     .hero__areas a::before {
       animation: none;
@@ -413,56 +269,6 @@ const widths = [640, 960, 1280, hero.before.width];
     .hero__area-num,
     .hero__area-name {
       animation-name: hero-fade;
-    }
-
-    /* "After" fades in softly over "before", without a moving edge. */
-    :global(.js) .hero__after {
-      clip-path: none;
-      opacity: 0;
-    }
-
-    .hero__media.is-revealing .hero__after {
-      animation: hero-appear 1200ms ease-in-out forwards;
-    }
-
-    .hero__seam {
-      display: none;
-    }
-  }
-
-  @keyframes hero-wipe {
-    to {
-      clip-path: inset(0 0 0 0);
-    }
-  }
-
-  /* transform is only set at 0% and 100%, so the seam follows the same curve for the whole duration. */
-  @keyframes hero-seam {
-    0% {
-      opacity: 0;
-      transform: translate3d(-100%, 0, 0);
-    }
-
-    6%,
-    88% {
-      opacity: 1;
-    }
-
-    100% {
-      opacity: 0;
-      transform: translate3d(0, 0, 0);
-    }
-  }
-
-  @keyframes hero-appear {
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes hero-settle {
-    from {
-      transform: scale(1.08);
     }
   }
 
@@ -488,12 +294,6 @@ const widths = [640, 960, 1280, hero.before.width];
   @keyframes hero-draw {
     from {
       transform: scaleX(0);
-    }
-  }
-
-  @keyframes hero-parallax {
-    to {
-      transform: translate3d(0, 30%, 0);
     }
   }
 

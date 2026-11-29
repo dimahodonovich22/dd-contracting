@@ -1,0 +1,362 @@
+---
+/**
+ * The seven service areas on /services/, each with its photo, summary and every one of its services.
+ * A service links to its section on the area's own page; the area links to that page.
+ * Desktop: photo on the left (it stays in view while the services scroll past), text on the right.
+ *
+ * Above the list: a row of the seven areas that sticks under the site header while the list is in view
+ * and marks the area currently on screen (scripts/site.ts, initAreaNav). On narrow screens it scrolls
+ * sideways in one line.
+ */
+import { Picture } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { serviceAreas } from '../../data/services';
+import { areaPhoto } from '../../data/photos';
+import { servicesPage } from '../../data/services-page';
+
+const copy = servicesPage.areas;
+---
+
+<section class="section section--subtle overview-section" aria-label={copy.label}>
+  <nav class="area-nav" aria-label={copy.navLabel} data-area-nav>
+    <div class="container">
+      <ul class="area-nav__list" role="list" data-area-nav-list>
+        {
+          serviceAreas.map((area) => (
+            <li>
+              <a class="area-nav__link" href={`#${area.slug}`} data-area-link={area.slug}>
+                {area.short}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <ol class="overview" role="list">
+      {
+        serviceAreas.map((area, i) => {
+          const photo = areaPhoto(area.slug);
+          const titleId = `${area.slug}-title`;
+          return (
+            <li class="area" id={area.slug} data-reveal>
+              <article class="area__grid" aria-labelledby={titleId}>
+                <div class="area__media">
+                  <Picture
+                    src={photo.image}
+                    alt={photo.alt}
+                    widths={[480, 720, 960, 1280]}
+                    sizes="(min-width: 64rem) 520px, (min-width: 48rem) 40vw, 100vw"
+                    formats={['avif', 'webp']}
+                    style={`object-position:${photo.position}`}
+                  />
+                </div>
+
+                <div class="area__body">
+                  <div class="area__head">
+                    <p class="area__meta">
+                      <span class="area__num">{String(i + 1).padStart(2, '0')}</span>
+                      <span>{copy.count(area.services.length)}</span>
+                    </p>
+                    <h2 id={titleId} class="h3">
+                      {area.name}
+                    </h2>
+                    <p class="area__intro">{area.intro}</p>
+                  </div>
+
+                  <ul class="area__services" role="list">
+                    {area.services.map((s) => (
+                      <li>
+                        <a class="service" href={s.href}>
+                          <div class="service__text">
+                            <h3 class="service__name">{s.name}</h3>
+                            <p class="service__desc">{s.description}</p>
+                          </div>
+                          <Icon name="arrow-right" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <a class="link-arrow" href={area.href}>
+                    <span class="link-arrow__label">{copy.link}</span>
+                    <Icon name="arrow-right" />
+                    <span class="visually-hidden">: {area.name}</span>
+                  </a>
+                </div>
+              </article>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  /* The section opens with the sticky row instead of its usual top padding. */
+  .overview-section {
+    --area-nav-h: 4.125rem;
+    padding-top: 0;
+  }
+
+  .overview-section > .container {
+    padding-top: var(--head-gap);
+  }
+
+  /* ---------- Sticky row of service areas ---------- */
+  .area-nav {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 10;
+    border-bottom: 1px solid var(--border-default);
+    background: rgb(245 243 238 / 0.92);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  /* Scrolls sideways to the screen edges, with the first link in line with the content. */
+  .area-nav__list {
+    display: flex;
+    gap: var(--space-8);
+    margin-inline: calc(var(--page-pad) * -1);
+    padding: var(--space-12) var(--page-pad);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .area-nav__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* A soft fade on the side where more links are hidden. */
+  .area-nav__list:global(.has-more-end) {
+    mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+  }
+
+  .area-nav__list:global(.has-more-start) {
+    mask-image: linear-gradient(90deg, transparent, #000 3rem);
+  }
+
+  .area-nav__list:global(.has-more-start.has-more-end) {
+    mask-image: linear-gradient(90deg, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+  }
+
+  .area-nav__list li {
+    flex: none;
+  }
+
+  .area-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0 var(--space-16);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    line-height: 1.43;
+    white-space: nowrap;
+    color: var(--text-secondary);
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .area-nav__link:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+    }
+  }
+
+  /* The area currently on screen. */
+  .area-nav__link[aria-current='true'] {
+    border-color: var(--bg-inverse);
+    background: var(--bg-inverse);
+    color: var(--text-on-dark);
+  }
+
+  /* ---------- The list ---------- */
+  .overview {
+    display: grid;
+  }
+
+  /* A jump from the row lands just below the row, not under it. */
+  .area {
+    padding-block: var(--space-48);
+    border-top: 1px solid var(--border-strong);
+    scroll-margin-top: calc(var(--area-nav-h) + var(--space-8));
+  }
+
+  .area:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .area:last-child {
+    padding-bottom: 0;
+  }
+
+  .area__grid {
+    display: grid;
+    gap: var(--space-32);
+  }
+
+  .area__media {
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    aspect-ratio: 16 / 10;
+  }
+
+  .area__media :global(picture),
+  .area__media :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .area__media :global(img) {
+    object-fit: cover;
+  }
+
+  .area__body {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-32);
+  }
+
+  .area__head {
+    display: grid;
+    gap: var(--space-16);
+  }
+
+  .area__meta {
+    display: flex;
+    gap: var(--space-12);
+    font-size: var(--fs-small);
+    line-height: 1.57;
+    color: var(--text-muted);
+  }
+
+  .area__num {
+    font-weight: 600;
+    color: var(--gold-deep);
+  }
+
+  .area__intro {
+    max-width: 40rem;
+    font-size: var(--fs-lead);
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  /* ---------- Services: one row each, the whole row is the link ---------- */
+  .area__services {
+    width: 100%;
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .service {
+    display: flex;
+    align-items: center;
+    gap: var(--space-24);
+    padding-block: var(--space-20);
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .service__text {
+    display: grid;
+    flex: 1;
+    gap: var(--space-4);
+  }
+
+  .service__name {
+    font-size: var(--fs-h4);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    text-decoration: underline 1px transparent;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color var(--dur) var(--ease);
+  }
+
+  .service__desc {
+    color: var(--text-secondary);
+  }
+
+  .service :global(svg) {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--gold-deep);
+    transition: transform var(--dur) var(--ease);
+  }
+
+  .service:focus-visible .service__name {
+    text-decoration-color: currentColor;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .service:hover .service__name {
+      text-decoration-color: currentColor;
+    }
+
+    .service:hover :global(svg) {
+      transform: translateX(4px);
+    }
+  }
+
+  /* ---------- Tablet and up: photo beside the text ---------- */
+  @media (min-width: 48rem) {
+    .area__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: start;
+    }
+
+    .area__media {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .area {
+      padding-block: var(--space-64);
+    }
+
+    .area__grid {
+      column-gap: var(--space-64);
+    }
+
+    /* The photo stays in view (below the sticky row) while a long list of services scrolls past. */
+    .area__media {
+      position: sticky;
+      top: calc(var(--header-h) + var(--area-nav-h) + var(--space-32));
+    }
+  }
+
+  /* ---------- Reveal: the photo opens like the photos on the homepage cards ---------- */
+  :global(.js) .area[data-reveal].is-in .area__media {
+    animation: wipe-up var(--dur-hero) var(--ease) 60ms backwards;
+  }
+
+  :global(.js) .area[data-reveal].is-in .area__media :global(img) {
+    animation: settle 1400ms var(--ease) 60ms backwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .area[data-reveal].is-in .area__media,
+    :global(.js) .area[data-reveal].is-in .area__media :global(img) {
+      animation: none;
+    }
+
+    .service :global(svg) {
+      transition: none;
+    }
+  }
+</style>

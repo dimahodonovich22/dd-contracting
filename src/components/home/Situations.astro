@@ -2,7 +2,7 @@
 import SectionHead from '../SectionHead.astro';
 import Icon from '../Icon.astro';
 import { situations } from '../../data/home';
-import { primaryCta, homeFormAnchor } from '../../data/site';
+import { primaryCta, formAnchor } from '../../data/site';
 
 // The last word and the arrow never wrap apart.
 const split = (label: string) => {
@@ -51,7 +51,7 @@ const split = (label: string) => {
           <p class="h4">{situations.help.title}</p>
           <p class="small">{situations.help.text}</p>
         </div>
-        <a class="btn btn--gold" href={homeFormAnchor}>
+        <a class="btn btn--gold" href={formAnchor}>
           {primaryCta.label}
           <Icon name="arrow-right" />
         </a>

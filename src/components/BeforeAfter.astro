@@ -1,0 +1,252 @@
+---
+/**
+ * Full-bleed "before" → "after" photo behind a dark header (homepage hero, inner page headers).
+ * Load order: the blurred placeholder of "before" is in the HTML (an image on the very first paint),
+ * then the sharp "before"; only then does scripts/site.ts (initHeroReveal) let "after" load and,
+ * after a short pause, reveal it left to right behind a gold seam. Without JS "after" is simply shown.
+ * One per page: the script looks for the first [data-before-after].
+ *
+ * Both photos must have exactly the same framing (same size, aligned to the pixel): they share one
+ * crop, so the structure stays still and only its finish changes.
+ */
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+
+interface Props {
+  before: ImageMetadata;
+  after: ImageMetadata;
+  /** Data URL of a tiny blurred copy of "before" (see photos.ts). */
+  placeholder: string;
+  /** Describes both states; it sits on "before", which is always there. */
+  alt: string;
+  /** CSS object-position on narrow screens, and from 64rem. */
+  position?: string;
+  positionWide?: string;
+  /** The photo lags behind while the page scrolls (homepage hero). */
+  parallax?: boolean;
+}
+
+const { before, after, placeholder, alt, position = '50% 50%', positionWide = position, parallax = false } = Astro.props;
+
+const widths = [640, 960, 1280].filter((w) => w < before.width).concat(before.width);
+---
+
+<div
+  class:list={['ba', { 'ba--parallax': parallax }]}
+  data-before-after
+  style={`--photo-pos:${position};--photo-pos-wide:${positionWide}`}
+>
+  <div class="ba__photos" style={`background-image: url(${placeholder})`}>
+    <Picture
+      src={before}
+      alt={alt}
+      widths={widths}
+      sizes="100vw"
+      formats={['avif', 'webp']}
+      loading="eager"
+      fetchpriority="high"
+      data-hero-before
+    />
+    <!-- "After" only loads once the sharp "before" is on screen, so "before" gets all the bandwidth:
+         with JS this layer stays display: none until then, and a lazy image that is not rendered never loads. -->
+    <div class="ba__after">
+      <Picture
+        src={after}
+        alt=""
+        widths={widths}
+        sizes="100vw"
+        formats={['avif', 'webp']}
+        loading="lazy"
+        data-hero-after
+      />
+    </div>
+  </div>
+  <div class="ba__shade" aria-hidden="true"></div>
+  <div class="ba__seam" aria-hidden="true"></div>
+</div>
+
+<style>
+  .ba,
+  .ba__photos,
+  .ba__after,
+  .ba__shade {
+    position: absolute;
+    inset: 0;
+  }
+
+  .ba :global(picture),
+  .ba :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* One crop for "before", "after" and the blurred placeholder, so they line up exactly.
+   * color: transparent: if a photo fails, no alt text over the header (screen readers still read it). */
+  .ba :global(img) {
+    object-fit: cover;
+    object-position: var(--photo-pos);
+    color: transparent;
+  }
+
+  .ba__photos {
+    background-position: var(--photo-pos);
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  @media (min-width: 64rem) {
+    .ba :global(img),
+    .ba__photos {
+      object-position: var(--photo-pos-wide);
+      background-position: var(--photo-pos-wide);
+    }
+  }
+
+  /* The whole photo is darkened (client's wish), with an extra gradient behind the text and at the bottom.
+   * Tuned for the lightest state ("after"): even the grey lead text keeps ≥ 4.5:1 against the lightest
+   * spots behind it (measure again whenever a photo changes). On the right the photo stays light
+   * enough to see the change. The lead text ends about 44rem from the left; on narrower desktops
+   * that is more than 45%. */
+  .ba__shade {
+    background:
+      linear-gradient(180deg, rgb(5 5 5 / 0) 40%, rgb(5 5 5 / 0.6) 100%),
+      rgb(5 5 5 / 0.68);
+  }
+
+  @media (min-width: 64rem) {
+    .ba__shade {
+      background:
+        linear-gradient(
+          90deg,
+          rgb(5 5 5 / 0.7) 0%,
+          rgb(5 5 5 / 0.62) max(45%, 44rem),
+          rgb(5 5 5 / 0) max(75%, 62rem)
+        ),
+        linear-gradient(180deg, rgb(5 5 5 / 0) 50%, rgb(5 5 5 / 0.6) 100%),
+        rgb(5 5 5 / 0.42);
+    }
+  }
+
+  /* On load the photo settles slightly (part of the opening of the page). */
+  .ba__photos {
+    animation: ba-settle 2000ms var(--ease) backwards;
+  }
+
+  /* ---------- "Before" → "after" ----------
+   * With JS "after" starts clipped away; .is-revealing moves the edge from left to right. The gold seam
+   * follows with the same duration and curve: its track is as wide as the photo and the line sits on
+   * its right edge, so translateX(-100% → 0) matches inset(0 100% 0 0 → 0).
+   * Ease-in-out: the edge travels from A to B across the image.
+   */
+  .ba {
+    --wipe-dur: 2600ms;
+    --wipe-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  :global(.js) .ba__after {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  :global(.js) .ba:not(.has-after) .ba__after {
+    display: none;
+  }
+
+  .ba.is-revealing .ba__after {
+    animation: ba-wipe var(--wipe-dur) var(--wipe-ease) forwards;
+  }
+
+  .ba__seam {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(-100%, 0, 0);
+  }
+
+  .ba__seam::after {
+    content: '';
+    position: absolute;
+    inset: 0 -1px 0 auto;
+    width: 2px;
+    background: var(--gold);
+    box-shadow: 0 0 1.5rem 0.125rem rgb(217 164 65 / 0.45);
+  }
+
+  .ba.is-revealing .ba__seam {
+    animation: ba-seam var(--wipe-dur) var(--wipe-ease) both;
+  }
+
+  /* ---------- Parallax on scroll: the photo lags behind ---------- */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .ba--parallax {
+        animation: ba-parallax linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+      }
+    }
+  }
+
+  /* Reduced motion: no settling; "after" fades in softly over "before", without a moving edge. */
+  @media (prefers-reduced-motion: reduce) {
+    .ba__photos {
+      animation: none;
+    }
+
+    :global(.js) .ba__after {
+      clip-path: none;
+      opacity: 0;
+    }
+
+    .ba.is-revealing .ba__after {
+      animation: ba-appear 1200ms ease-in-out forwards;
+    }
+
+    .ba__seam {
+      display: none;
+    }
+  }
+
+  @keyframes ba-settle {
+    from {
+      transform: scale(1.08);
+    }
+  }
+
+  @keyframes ba-wipe {
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  /* transform is only set at 0% and 100%, so the seam follows the same curve for the whole duration. */
+  @keyframes ba-seam {
+    0% {
+      opacity: 0;
+      transform: translate3d(-100%, 0, 0);
+    }
+
+    6%,
+    88% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes ba-appear {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes ba-parallax {
+    to {
+      transform: translate3d(0, 30%, 0);
+    }
+  }
+</style>

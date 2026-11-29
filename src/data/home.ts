@@ -4,7 +4,7 @@
  * Service area names, summaries and links come from services.ts, so they read the same everywhere.
  */
 import type { ImageMetadata } from 'astro';
-import { photos, heroColumnsBeforePlaceholder } from './photos';
+import { photos, heroColumnsBeforePlaceholder, areaPhoto } from './photos';
 import { getArea, getService, serviceCount } from './services';
 import { routes } from './site';
 
@@ -20,9 +20,10 @@ export interface PhotoItem {
   position?: string;
 }
 
-/** Homepage card of a service area: the photo is set here, the texts come from services.ts. */
-function areaCard(slug: string, image: ImageMetadata, alt: string, position?: string): PhotoItem {
+/** Homepage card of a service area: the photo comes from photos.ts, the texts from services.ts. */
+function areaCard(slug: string): PhotoItem {
   const area = getArea(slug);
+  const { image, alt, position } = areaPhoto(slug);
   return {
     image,
     alt,
@@ -85,41 +86,12 @@ export const services = {
   lead: `${serviceCount} specialist services, from concrete repair to independent quality control. Choose an area to see its services and the situations it covers.`,
   allLink: { label: `All ${serviceCount} services`, href: routes.services },
   featured: [
-    areaCard(
-      'concrete-repair-strengthening',
-      photos.areaConcreteRepair,
-      'Worker in a hard hat smoothing fresh repair mortar onto a concrete wall with a steel trowel',
-      '50% 40%',
-    ),
-    areaCard(
-      'floors-coatings',
-      photos.areaFloorsCoatings,
-      'Worker in a respirator spreading a grey resin coating across a garage floor with a squeegee',
-      '40% 50%',
-    ),
-    areaCard(
-      'roofs-facades-waterproofing',
-      photos.areaWaterproofing,
-      'Roofers in hard hats laying and torching bituminous membrane across a large flat roof',
-      '100% 50%',
-    ),
-    areaCard(
-      'research-quality-control',
-      photos.areaResearch,
-      'Gloved hand on a pressure-type air meter used to test fresh concrete on site',
-      '45% 50%',
-    ),
-  ],
-  more: [
-    areaCard(
-      'drilling-sawing-demolition',
-      photos.areaDrillingSawing,
-      'Diamond core drill mounted on a concrete wall, with a drilled-out core and a finished opening beside it',
-      '45% 50%',
-    ),
-    areaCard('steel-assembly', photos.areaSteel, 'Steel frame of a building under construction against a blue sky'),
-    areaCard('roads-groundwork', photos.areaGroundwork, 'Excavator digging a foundation trench', '45% 50%'),
-  ],
+    'concrete-repair-strengthening',
+    'floors-coatings',
+    'roofs-facades-waterproofing',
+    'research-quality-control',
+  ].map(areaCard),
+  more: ['drilling-sawing-demolition', 'steel-assembly', 'roads-groundwork'].map(areaCard),
 };
 
 /** Problem → service: a visitor who does not know the technical term still finds the right page. */

@@ -18,6 +18,8 @@ export interface Service {
 export interface ServiceArea {
   slug: string;
   name: string;
+  /** Short form for compact navigation, such as the sticky row of service areas on /services/. */
+  short: string;
   /** One-sentence summary, used on cards and at the top of the area's page. */
   intro: string;
   services: Service[];
@@ -30,6 +32,7 @@ const areas: AreaData[] = [
   {
     slug: 'concrete-repair-strengthening',
     name: 'Concrete repair & strengthening',
+    short: 'Concrete repair',
     intro:
       'Durable repair of deteriorated or damaged concrete structures, and greater load-bearing capacity where the structure requires it.',
     services: [
@@ -65,6 +68,7 @@ const areas: AreaData[] = [
   {
     slug: 'floors-coatings',
     name: 'Floors & coatings',
+    short: 'Floors & coatings',
     intro: 'Seamless PU and epoxy floors and protective coatings, always applied to a properly prepared substrate.',
     services: [
       {
@@ -90,6 +94,7 @@ const areas: AreaData[] = [
   {
     slug: 'roofs-facades-waterproofing',
     name: 'Roofs, facades & waterproofing',
+    short: 'Roofs & waterproofing',
     intro:
       'Protecting basements, flat roofs, facades and joints against water and moisture, and technically renewing facades.',
     services: [
@@ -122,6 +127,7 @@ const areas: AreaData[] = [
   {
     slug: 'research-quality-control',
     name: 'Research & quality control',
+    short: 'Research & inspection',
     intro:
       'Concrete investigations and inspections as the basis for a well-founded repair plan, and independent inspection of completed work.',
     services: [
@@ -143,6 +149,7 @@ const areas: AreaData[] = [
   {
     slug: 'drilling-sawing-demolition',
     name: 'Drilling, sawing & demolition',
+    short: 'Drilling & sawing',
     intro: 'Openings, penetrations and selective demolition in concrete and reinforced concrete.',
     services: [
       {
@@ -162,6 +169,7 @@ const areas: AreaData[] = [
   {
     slug: 'steel-assembly',
     name: 'Steel & assembly',
+    short: 'Steel & assembly',
     intro: 'Load-bearing steel structures and on-site assembly work.',
     services: [
       {
@@ -181,6 +189,7 @@ const areas: AreaData[] = [
   {
     slug: 'roads-groundwork',
     name: 'Roads & groundwork',
+    short: 'Roads & groundwork',
     intro: 'Groundwork and excavation, and the repair of asphalt and concrete pavements.',
     services: [
       {

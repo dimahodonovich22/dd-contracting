@@ -2,7 +2,7 @@
 import SectionHead from '../SectionHead.astro';
 import Icon from '../Icon.astro';
 import { process } from '../../data/home';
-import { primaryCta, homeFormAnchor } from '../../data/site';
+import { primaryCta, formAnchor } from '../../data/site';
 ---
 
 <section id="how-we-work" class="section" aria-labelledby="how-we-work-title">
@@ -14,7 +14,7 @@ import { primaryCta, homeFormAnchor } from '../../data/site';
       titleMuted={process.titleMuted}
       lead={process.lead}
     >
-      <a slot="aside" class="link-arrow" href={homeFormAnchor}>
+      <a slot="aside" class="link-arrow" href={formAnchor}>
         <span class="link-arrow__label">{primaryCta.label}</span>
         <Icon name="arrow-right" />
       </a>

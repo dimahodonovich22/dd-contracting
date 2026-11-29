@@ -54,8 +54,11 @@ export const mainNav: NavItem[] = [
   { label: 'Contact', href: routes.contact },
 ];
 
-/** The main call to action on every page. On the homepage it jumps to the form instead (see isHome). */
+/**
+ * The main call to action on every page. On a page that ends with the contact form (the homepage, and
+ * pages that pass formOnPage to BaseLayout) it jumps to that form instead.
+ */
 export const primaryCta: NavItem = { label: 'Discuss your project', href: routes.contact };
 
-/** Anchor of the contact form at the bottom of the homepage. */
-export const homeFormAnchor = '#contact';
+/** Anchor of the contact form section (components/home/Contact.astro) on the pages that include it. */
+export const formAnchor = '#contact';

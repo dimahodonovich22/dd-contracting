@@ -7,9 +7,11 @@ import { site, path } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
+  /** The page ends with the contact form section: calls to action in the header and footer jump to it. */
+  formOnPage?: boolean;
 }
 
-const { title = site.title, description = site.description } = Astro.props;
+const { title = site.title, description = site.description, formOnPage = false } = Astro.props;
 // Preview (GitHub Pages): keep it out of search engines while the site is a draft.
 const noindex = import.meta.env.PUBLIC_NOINDEX === 'true';
 ---
@@ -43,11 +45,11 @@ const noindex = import.meta.env.PUBLIC_NOINDEX === 'true';
   </head>
   <body id="top">
     <a class="skip-link" href="#content">Skip to content</a>
-    <Header />
+    <Header formOnPage={formOnPage} />
     <main id="content" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    <Footer formOnPage={formOnPage} />
     <script>
       import '../scripts/site';
     </script>
