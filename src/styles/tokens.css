@@ -1,35 +1,35 @@
 /*
  * DD Contracting — design tokens
- * 1-op-1 met de variabelen in het Figma-bestand "DD Contracting — Homepage" (17-11-2026).
- * Vloeiende waarden lopen van mobiel (375 px) naar desktop (1440 px).
+ * One-to-one with the variables in the Figma file "DD Contracting — Homepage" (17-11-2026).
+ * Fluid values run from mobile (375 px) to desktop (1440 px).
  */
 :root {
-  /* Kleur: vlakken */
+  /* Colour: surfaces */
   --bg-page: #ffffff;
   --bg-subtle: #f5f3ee;
   --bg-inverse: #0b0b0b;
   --surface-card: #ffffff;
   --surface-card-subtle: #f5f3ee;
 
-  /* Kleur: tekst */
+  /* Colour: text */
   --text-primary: #121212;
   --text-secondary: #34322d;
   --text-muted: #67635b;
-  --text-heading-muted: #8a857c; /* enkel grote koppen, contrast ≥ 3:1 */
+  --text-heading-muted: #8a857c; /* large headings only, contrast ≥ 3:1 */
   --text-on-dark: #f7f5f0;
   --text-on-dark-muted: #b3afa6;
 
-  /* Kleur: merk (goud uit het logo) */
+  /* Colour: brand (gold from the logo) */
   --gold: #d9a441;
   --gold-light: #f2cd78;
-  --gold-deep: #8c5a16; /* kleine tekst op licht, contrast ≥ 4.5:1 */
+  --gold-deep: #8c5a16; /* small text on light backgrounds, contrast ≥ 4.5:1 */
 
-  /* Kleur: lijnen */
+  /* Colour: lines */
   --border-default: rgb(18 18 18 / 0.1);
   --border-strong: rgb(18 18 18 / 0.2);
   --border-on-dark: rgb(255 255 255 / 0.16);
 
-  /* Typografie */
+  /* Typography */
   --font-sans: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --fs-display: clamp(2.75rem, 1.7817rem + 4.1315vw, 5.5rem);
   --fs-h2: clamp(2.25rem, 1.7218rem + 2.2535vw, 3.75rem);
@@ -43,7 +43,7 @@
   --fs-link: 0.8125rem;
   --fs-eyebrow: 0.75rem;
 
-  /* Ruimte: vaste schaal (8 px-raster) */
+  /* Space: fixed scale (8 px grid) */
   --space-4: 0.25rem;
   --space-8: 0.5rem;
   --space-12: 0.75rem;
@@ -56,7 +56,7 @@
   --space-64: 4rem;
   --space-96: 6rem;
 
-  /* Ruimte: layout (mobiel → desktop) */
+  /* Space: layout (mobile → desktop) */
   --container: 80rem; /* 1280 px */
   --page-pad: clamp(1.5rem, 0.2676rem + 5.2582vw, 5rem);
   --section-y: clamp(5rem, 3.9437rem + 4.507vw, 8rem);
@@ -66,17 +66,17 @@
   --panel-pad: clamp(1.5rem, 0.9718rem + 2.2535vw, 3rem);
   --header-h: 4.5rem;
 
-  /* Vorm: slechts drie radii */
+  /* Shape: only three radii */
   --radius-sm: 0.75rem;
   --radius-lg: 1.5rem;
   --radius-pill: 999px;
 
-  /* Beweging */
-  --ease: cubic-bezier(0.22, 1, 0.36, 1); /* sterke ease-out voor alles wat binnenkomt */
-  --dur-press: 140ms; /* drukfeedback op knoppen */
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1); /* strong ease-out for everything that enters */
+  --dur-press: 140ms; /* press feedback on buttons */
   --dur-fast: 200ms;
   --dur: 400ms;
-  --dur-reveal: 800ms; /* secties die bij het scrollen verschijnen (marketing, eenmalig) */
-  --dur-hero: 1100ms; /* openingssequentie van de hero */
+  --dur-reveal: 800ms; /* sections that appear on scroll (marketing, once) */
+  --dur-hero: 1100ms; /* opening sequence of the hero */
   --stagger: 80ms;
 }

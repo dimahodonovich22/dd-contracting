@@ -1,5 +1,12 @@
+/**
+ * All homepage copy, in page order:
+ * Hero → Who we are → Services → Recognise your situation → Our approach → How we work → Contact.
+ * Service area names, summaries and links come from services.ts, so they read the same everywhere.
+ */
 import type { ImageMetadata } from 'astro';
-import { photos } from './photos';
+import { photos, heroColumnsBeforePlaceholder } from './photos';
+import { getArea, getService, serviceCount } from './services';
+import { routes } from './site';
 
 export interface PhotoItem {
   image: ImageMetadata;
@@ -9,10 +16,24 @@ export interface PhotoItem {
   description: string;
   href: string;
   linkLabel: string;
-  /** Vakgebied in het overzicht "Alle 19 diensten" dat de link openklapt. */
-  category?: string;
-  /** CSS object-position voor een betere uitsnede. */
+  /** CSS object-position for a better crop. */
   position?: string;
+}
+
+/** Homepage card of a service area: the photo is set here, the texts come from services.ts. */
+function areaCard(slug: string, image: ImageMetadata, alt: string, position?: string): PhotoItem {
+  const area = getArea(slug);
+  return {
+    image,
+    alt,
+    position,
+    // No-break space before the dot, so a wrapped line never starts with "·".
+    eyebrow: area.services.map((s) => s.short).join(' · '),
+    title: area.name,
+    description: area.intro,
+    href: area.href,
+    linkLabel: 'View services',
+  };
 }
 
 export const hero = {
@@ -20,209 +41,143 @@ export const hero = {
   eyebrowShort: 'Specialist contractor · Europe',
   titleLines: ['Built on insight.', 'Delivered with precision.'],
   lead: 'Specialist repair, strengthening and protection of structures — backed by technical research and independent quality control.',
-  /** Zelfde kader, twee toestanden: bij het laden schuift "na" van links naar rechts over "voor". */
-  before: photos.heroKolommenVoor,
-  after: photos.heroKolommenNa,
+  /** Same frame, two states: on load, "after" is revealed left to right over "before". */
+  before: photos.heroColumnsBefore,
+  after: photos.heroColumnsAfter,
+  beforePlaceholder: heroColumnsBeforePlaceholder,
   alt: 'Concrete columns and beams beneath a raised deck: stained and patched before repair, an even light-grey finish after',
+  /** Quick links to the four large service areas, in the same order as on the cards below. */
   areas: [
-    { label: 'Concrete repair & strengthening', category: 'herstelling-versterking' },
-    { label: 'Floors & coatings', category: 'vloeren-coatings' },
-    { label: 'Waterproofing & renovation', category: 'dak-gevel-waterdichting' },
-    { label: 'Research & quality control', category: 'onderzoek-controle' },
-  ],
+    'concrete-repair-strengthening',
+    'floors-coatings',
+    'roofs-facades-waterproofing',
+    'research-quality-control',
+  ].map(getArea),
 };
 
-/** Eerlijke kerncijfers: enkel wat vaststaat (aantal diensten en vakgebieden, werkwijze, werkgebied). */
 export const intro = {
   eyebrow: 'DD Contracting',
   title: 'Specialist work on concrete structures,',
   titleMuted: 'from the first measurement to the final handover.',
-  stats: [
-    { value: '19', label: 'Specialist services' },
-    { value: '7', label: 'Service areas' },
-    { value: '4', label: 'Steps from first question to handover' },
-    { value: 'Europe', label: 'Where we take on projects' },
+  text: `We repair, strengthen and protect structures, and investigate them before and after the work: ${serviceCount} services in seven service areas, for projects across Europe.`,
+  link: { label: 'About DD Contracting', href: routes.about },
+  audienceLabel: 'Who we work for',
+  audiences: [
+    {
+      title: 'Building owners & property managers',
+      text: 'A damaged or ageing structure, a leak or a worn floor: we find the cause and carry out a lasting repair.',
+    },
+    {
+      title: 'Main contractors',
+      text: 'A specialist subcontractor for concrete repair, drilling and sawing, floors and waterproofing within your project.',
+    },
+    {
+      title: 'Industry & the public sector',
+      text: 'Production and logistics sites, car parks and public buildings, often while they stay in use.',
+    },
   ],
 };
 
-export const directions = {
+export const services = {
   eyebrow: 'Our services',
-  title: 'Repair, protect',
-  titleMuted: 'and inspect.',
-  titleBreak: true,
-  lead: 'Four core areas that reinforce one another. Every project starts with a thorough analysis of the structure and the conditions on site.',
-  items: [
-    {
-      image: photos.dirBetonherstel,
-      alt: 'Concrete column with exposed reinforcing bars',
-      eyebrow: 'Repair · Reinforcement · Injection · Grouting',
-      title: 'Concrete repair & strengthening',
-      description:
-        'Durable repair of deteriorated or damaged concrete structures, and greater load-bearing capacity where the structure requires it.',
-      href: '#vakgebied-herstelling-versterking',
-      linkLabel: 'Explore concrete repair',
-      category: 'herstelling-versterking',
-      position: '50% 40%',
-    },
-    {
-      image: photos.dirVloeren,
-      alt: 'Crew applying a seamless floor coating in a large industrial hall',
-      eyebrow: 'Resin floors · Coatings · Blasting',
-      title: 'Floors & coatings',
-      description:
-        'Seamless PU and epoxy floors and protective coatings, always applied to a properly prepared substrate.',
-      href: '#vakgebied-vloeren-coatings',
-      linkLabel: 'Explore floors & coatings',
-      category: 'vloeren-coatings',
-      position: '65% 50%',
-    },
-    {
-      image: photos.dirWaterdichting,
-      alt: 'Roofer torching a bituminous roofing membrane onto a flat roof',
-      eyebrow: 'Waterproofing · Roofs · Facades · Joints',
-      title: 'Waterproofing & renovation',
-      description:
-        'Protecting basements, flat roofs, facades and joints against water and moisture, and technically renewing facades.',
-      href: '#vakgebied-dak-gevel-waterdichting',
-      linkLabel: 'Explore waterproofing',
-      category: 'dak-gevel-waterdichting',
-      position: '50% 72%',
-    },
-    {
-      image: photos.dirOnderzoek,
-      alt: 'Engineer in a hard hat taking a measurement on a wall',
-      eyebrow: 'Inspection · Measurements · Quality control',
-      title: 'Research & quality control',
-      description:
-        'Concrete investigations and inspections as the basis for a well-founded repair plan, and independent inspection of completed work.',
-      href: '#vakgebied-onderzoek-controle',
-      linkLabel: 'Explore research',
-      category: 'onderzoek-controle',
-      position: '30% 40%',
-    },
-  ] satisfies PhotoItem[],
+  title: 'Seven service areas,',
+  titleMuted: 'one specialist contractor.',
+  lead: `${serviceCount} specialist services, from concrete repair to independent quality control. Choose an area to see its services and the situations it covers.`,
+  allLink: { label: `All ${serviceCount} services`, href: routes.services },
+  featured: [
+    areaCard(
+      'concrete-repair-strengthening',
+      photos.areaConcreteRepair,
+      'Worker in a hard hat smoothing fresh repair mortar onto a concrete wall with a steel trowel',
+      '50% 40%',
+    ),
+    areaCard(
+      'floors-coatings',
+      photos.areaFloorsCoatings,
+      'Worker in a respirator spreading a grey resin coating across a garage floor with a squeegee',
+      '40% 50%',
+    ),
+    areaCard(
+      'roofs-facades-waterproofing',
+      photos.areaWaterproofing,
+      'Roofer torching a bituminous roofing membrane onto a flat roof',
+      '50% 72%',
+    ),
+    areaCard(
+      'research-quality-control',
+      photos.areaResearch,
+      'Engineer in a hard hat taking a measurement on a wall',
+      '30% 40%',
+    ),
+  ],
+  more: [
+    areaCard(
+      'drilling-sawing-demolition',
+      photos.areaDrillingSawing,
+      'Worker cutting through a concrete block with a grinder',
+      '42% 50%',
+    ),
+    areaCard('steel-assembly', photos.areaSteel, 'Steel frame of a building under construction against a blue sky'),
+    areaCard('roads-groundwork', photos.areaGroundwork, 'Excavator digging a foundation trench', '45% 50%'),
+  ],
 };
 
-export const specializations = {
-  eyebrow: 'Additional specialisations',
-  title: 'More than',
-  titleMuted: 'repair.',
-  lead: 'Drilling and sawing, steel structures and groundwork complement our core areas, for projects that bring several disciplines together.',
+/** Problem → service: a visitor who does not know the technical term still finds the right page. */
+function situation(problem: string, areaSlug: string, serviceSlug?: string) {
+  const target = serviceSlug ? getService(areaSlug, serviceSlug) : getArea(areaSlug);
+  return { problem, label: target.name, href: target.href };
+}
+
+export const situations = {
+  eyebrow: 'Recognise your situation',
+  title: 'Start from the problem,',
+  titleMuted: "we'll find the right service.",
+  lead: 'Most projects begin with something that is visibly wrong. Find your situation and the service that addresses it.',
   items: [
-    {
-      image: photos.specBorenZagen,
-      alt: 'Worker cutting through a concrete block with a grinder',
-      eyebrow: 'Core drilling · Sawing · Demolition',
-      title: 'Drilling, sawing & demolition',
-      description: 'Openings, penetrations and selective demolition in concrete and reinforced concrete.',
-      href: '#vakgebied-boren-zagen-afbraak',
-      linkLabel: 'View services',
-      category: 'boren-zagen-afbraak',
-      position: '42% 50%',
-    },
-    {
-      image: photos.specStaal,
-      alt: 'Steel frame of a building under construction against a blue sky',
-      eyebrow: 'Structures · Assembly',
-      title: 'Steel & assembly',
-      description: 'Load-bearing steel structures and on-site assembly work.',
-      href: '#vakgebied-staal-montage',
-      linkLabel: 'View services',
-      category: 'staal-montage',
-      position: '50% 50%',
-    },
-    {
-      image: photos.specGrondwerk,
-      alt: 'Excavator digging a foundation trench',
-      eyebrow: 'Excavation · Road surface repair',
-      title: 'Roads & groundwork',
-      description: 'Groundwork and excavation, and the repair of asphalt and concrete pavements.',
-      href: '#vakgebied-wegen-grondwerk',
-      linkLabel: 'View services',
-      category: 'wegen-grondwerk',
-      position: '45% 50%',
-    },
-  ] satisfies PhotoItem[],
+    situation('Spalling concrete or exposed reinforcement', 'concrete-repair-strengthening', 'concrete-repair'),
+    situation('Cracks, leaks or voids in concrete', 'concrete-repair-strengthening', 'injection-work'),
+    situation(
+      'A structure that has to carry more load',
+      'concrete-repair-strengthening',
+      'externally-bonded-reinforcement',
+    ),
+    situation('A new opening or penetration in concrete', 'drilling-sawing-demolition', 'concrete-drilling-sawing'),
+    situation('A worn, dusty or unsuitable floor', 'floors-coatings', 'resin-floors'),
+    situation('Water in a basement, on a flat roof or through a facade', 'roofs-facades-waterproofing'),
+    situation('Damaged asphalt or concrete paving', 'roads-groundwork', 'road-surface-repair'),
+    situation('Doubts about the condition of a structure, or about completed work', 'research-quality-control'),
+  ],
+  help: {
+    title: 'Not sure which service fits?',
+    text: "Describe your situation and we'll look at it together.",
+  },
 };
 
-/**
- * "Onze expertise in beeld": voorbeelden van type werk.
- * Klaar om later met echte referenties gevuld te worden via `meta` (bv. locatie · jaar)
- * en een `href` naar een projectpagina.
- */
-export const showcase = {
-  eyebrow: 'Featured',
-  title: 'Our expertise',
-  titleMuted: 'in pictures.',
-  lead: 'A selection of the work within our range of services, from structural concrete repair to the protection of floors and facades.',
-  note: 'Images illustrate the type of work.',
-  items: [
-    {
-      image: photos.workBetonconstructies,
-      alt: 'Underside of a concrete viaduct with a row of columns',
-      eyebrow: 'Concrete repair',
-      title: 'Repair of concrete structures',
-      description: 'Removing deteriorated concrete, treating the reinforcement and durably rebuilding the profile.',
-      href: '#vakgebied-herstelling-versterking',
-      linkLabel: 'View service',
-      category: 'herstelling-versterking',
-      position: '50% 45%',
-    },
-    {
-      image: photos.workParkeerdek,
-      alt: 'Underground car park with a glossy, seamless floor',
-      eyebrow: 'Resin floors & coatings',
-      title: 'Seamless floors for car parks and halls',
-      description: 'Hard-wearing PU and epoxy systems, matched to the traffic and use of the space.',
-      href: '#vakgebied-vloeren-coatings',
-      linkLabel: 'View service',
-      category: 'vloeren-coatings',
-      position: '50% 60%',
-    },
-    {
-      image: photos.workGevel,
-      alt: 'Worker on scaffolding against a historic facade',
-      eyebrow: 'Facade renovation',
-      title: 'Repairing and renewing facades',
-      description: 'Cleaning, repairing and repointing, with respect for the character of the building.',
-      href: '#vakgebied-dak-gevel-waterdichting',
-      linkLabel: 'View service',
-      category: 'dak-gevel-waterdichting',
-      position: '58% 50%',
-    },
-  ] satisfies PhotoItem[],
-};
-
-export const expertise = {
-  eyebrow: 'Technical expertise',
+export const approach = {
+  eyebrow: 'Our approach',
   title: 'Execution',
   titleMuted: 'and investigation.',
   titleBreak: true,
   lead: 'DD Contracting combines specialist execution with research, inspection and independent quality control, so every intervention starts from the actual condition of the structure.',
-  items: [
+  link: { label: 'More about our approach', href: `${routes.about}#approach` },
+  image: photos.approachInspection,
+  alt: 'Two inspectors in hard hats examining and marking a wall',
+  principles: [
     {
-      image: photos.expUitvoering,
-      alt: 'Welder at work, surrounded by sparks',
-      badge: 'Execution',
-      title: 'Specialist works',
-      description:
-        'Concrete repair and strengthening, injections, floors, coatings, waterproofing and steelwork — carried out to the specifications of the chosen systems and the terms agreed in the proposal.',
-      points: ['Repair & strengthening', 'Floors & coatings', 'Waterproofing & renovation'],
-      href: '#diensten',
-      linkLabel: 'View our services',
-      position: '50% 55%',
+      title: 'Diagnosis before intervention',
+      text: 'Measurements and concrete investigation show the cause of the damage, so the repair addresses that cause and not only what is visible.',
     },
     {
-      image: photos.expOnderzoek,
-      alt: 'Two inspectors in hard hats examining and marking a wall',
-      badge: 'Research & inspection',
-      title: 'Inspection and independent control',
-      description:
-        'Measurements and concrete investigation as the basis for a well-founded repair plan, and an objective inspection of completed work — including work carried out by third parties.',
-      points: ['Concrete investigation & inspection', 'Measurements & reporting', 'Independent quality control'],
-      href: '#contact',
-      linkLabel: 'Request an inspection',
-      position: '50% 35%',
+      title: 'Several disciplines, one contractor',
+      text: 'Repair, drilling and sawing, floors, waterproofing and steelwork from a single contractor: fewer interfaces on projects that combine them.',
+    },
+    {
+      title: 'Independent quality control',
+      text: 'A documented check of completed work, including work carried out by others.',
+    },
+    {
+      title: 'Buildings that stay in use',
+      text: 'Many structures remain in use during the work. Safety and day-to-day use are part of how the work is prepared, not an afterthought.',
     },
   ],
 };

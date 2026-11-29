@@ -1,0 +1,128 @@
+---
+import { Picture } from 'astro:assets';
+import SectionHead from '../SectionHead.astro';
+import Icon from '../Icon.astro';
+import { approach } from '../../data/home';
+---
+
+<!-- Why DD: four working principles next to one photo, instead of repeating the service areas. -->
+<section id="approach" class="section section--subtle" aria-labelledby="approach-title">
+  <div class="container">
+    <SectionHead
+      id="approach-title"
+      eyebrow={approach.eyebrow}
+      title={approach.title}
+      titleMuted={approach.titleMuted}
+      titleBreak={approach.titleBreak}
+      lead={approach.lead}
+    >
+      <a slot="aside" class="link-arrow" href={approach.link.href}>
+        <span class="link-arrow__label">{approach.link.label}</span>
+        <Icon name="arrow-right" />
+      </a>
+    </SectionHead>
+
+    <div class="approach">
+      <div class="approach__media" data-reveal>
+        <Picture
+          src={approach.image}
+          alt={approach.alt}
+          widths={[480, 720, 960, 1280]}
+          sizes="(min-width: 64rem) 520px, 100vw"
+          formats={['avif', 'webp']}
+        />
+      </div>
+
+      <ol class="approach__list" role="list" data-reveal-stagger>
+        {
+          approach.principles.map((p, i) => (
+            <li class="principle">
+              <span class="principle__num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 class="h4">{p.title}</h3>
+              <p class="principle__text">{p.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .approach {
+    display: grid;
+    gap: var(--grid-gap);
+  }
+
+  .approach__media {
+    height: clamp(15rem, 11.479rem + 15.023vw, 25rem);
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+  }
+
+  .approach__media :global(picture),
+  .approach__media :global(img) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .approach__media :global(img) {
+    object-fit: cover;
+    object-position: 50% 35%;
+  }
+
+  .approach__list {
+    display: grid;
+    gap: var(--grid-gap);
+  }
+
+  .principle {
+    display: grid;
+    align-content: start;
+    gap: var(--space-12);
+    padding: var(--card-pad);
+    border-radius: var(--radius-lg);
+    background: var(--card-bg);
+  }
+
+  .principle__num {
+    font-size: var(--fs-small);
+    font-weight: 500;
+    color: var(--gold-deep);
+  }
+
+  .principle__text {
+    color: var(--text-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .approach__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Desktop: photo on the left at the full height of the four principles. */
+  @media (min-width: 64rem) {
+    .approach {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .approach__media {
+      height: auto;
+      min-height: 100%;
+    }
+  }
+
+  /* The photo is revealed like the card photos: a curtain from bottom to top. */
+  :global(.js) .approach__media:global([data-reveal].is-in) {
+    animation: wipe-up var(--dur-hero) var(--ease) backwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .approach__media:global([data-reveal].is-in) {
+      animation-name: reveal-fade;
+    }
+  }
+</style>

@@ -1,14 +1,14 @@
 ---
 /**
- * Vaste sectiekop: eyebrow + tweekleurige H2 links, inleiding (+ optionele link) rechts.
- * Op smalle schermen alles onder elkaar.
+ * Standard section head: eyebrow + two-tone H2 on the left, lead text (+ optional link) on the right.
+ * Stacked on narrow screens.
  */
 interface Props {
   id: string;
   eyebrow: string;
   title: string;
   titleMuted?: string;
-  /** Het gedempte deel op een nieuwe regel zetten. */
+  /** Put the muted part of the title on a new line. */
   titleBreak?: boolean;
   lead?: string;
 }

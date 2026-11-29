@@ -1,14 +1,15 @@
 ---
 import Icon from '../Icon.astro';
-import { serviceCategories, serviceCount } from '../../data/services';
+import { serviceAreas, serviceCount } from '../../data/services';
 import { primaryCta } from '../../data/site';
 ---
 
 <!--
-  Eén markup voor beide weergaven: op desktop een raster van 4 kolommen (altijd open),
-  op mobiel een accordeon. Elk vakgebied is een <details> met een eigen anker.
+  One markup for both layouts: a four-column grid on desktop (always open), an accordion on mobile.
+  Each service area is a <details> element with its own anchor.
+  Not used on the homepage any more: planned for the services overview page (/services/).
 -->
-<div class="all-services" id="alle-diensten" data-all-services>
+<div class="all-services" id="all-services" data-all-services>
   <div class="all-services__head" data-reveal>
     <h3 class="h3">All {serviceCount} services</h3>
     <p class="small">The complete overview, by service area.</p>
@@ -16,8 +17,8 @@ import { primaryCta } from '../../data/site';
 
   <div class="all-services__grid" data-reveal-stagger>
     {
-      serviceCategories.map((cat, i) => (
-        <details class="area" id={`vakgebied-${cat.slug}`} data-area open>
+      serviceAreas.map((cat, i) => (
+        <details class="area" id={cat.slug} data-area open>
           <summary class="area__summary">
             <span class="area__num">{String(i + 1).padStart(2, '0')}</span>
             <span class="area__name">{cat.name}</span>
@@ -30,7 +31,7 @@ import { primaryCta } from '../../data/site';
           </summary>
           <ul class="area__list" role="list">
             {cat.services.map((s) => (
-              <li id={`dienst-${s.slug}`} title={s.description}>
+              <li id={s.slug} title={s.description}>
                 {s.name}
               </li>
             ))}
@@ -75,7 +76,7 @@ import { primaryCta } from '../../data/site';
     display: grid;
   }
 
-  /* ---------- Vakgebied ---------- */
+  /* ---------- Service area ---------- */
   .area {
     border-top: 1px solid var(--border-strong);
     scroll-margin-top: calc(var(--header-h) + var(--space-16));
@@ -131,7 +132,7 @@ import { primaryCta } from '../../data/site';
     color: var(--text-muted);
   }
 
-  /* ---------- Hulpblok ---------- */
+  /* ---------- Help block ---------- */
   .help {
     display: grid;
     justify-items: start;
@@ -153,7 +154,7 @@ import { primaryCta } from '../../data/site';
     color: var(--text-on-dark-muted);
   }
 
-  /* ---------- Desktop: raster van 4 kolommen ---------- */
+  /* ---------- Desktop: four-column grid ---------- */
   @media (min-width: 64rem) {
     .all-services {
       gap: var(--space-40);

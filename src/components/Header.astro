@@ -1,8 +1,21 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { mainNav, primaryCta } from '../data/site';
-import { serviceCategories } from '../data/services';
+import { mainNav, primaryCta, routes, isHome, homeFormAnchor } from '../data/site';
+import { serviceAreas, serviceCount } from '../data/services';
+
+const pathname = Astro.url.pathname.replace(/\/?$/, '/');
+const home = isHome(pathname);
+const logoHref = home ? '#top' : routes.home;
+// On the homepage the call to action jumps to the form further down; elsewhere it opens the contact page.
+const ctaHref = home ? homeFormAnchor : primaryCta.href;
+
+/** "page" on the page itself, "true" on a page below it (a service area page under Services). */
+const current = (href: string) => {
+  if (href === routes.home) return undefined;
+  if (pathname === href) return 'page';
+  return pathname.startsWith(href) ? 'true' : undefined;
+};
 ---
 
 <header class="site-header" data-header>
@@ -13,26 +26,60 @@ import { serviceCategories } from '../data/services';
         <span class="visually-hidden">Menu</span>
       </button>
       <nav class="site-nav" aria-label="Main navigation">
-        <ul role="list">
+        <ul class="site-nav__list" role="list">
           {
-            mainNav.map((item) => (
-              <li>
-                <a href={item.href} data-nav-link>
-                  {item.label}
-                </a>
-              </li>
-            ))
+            mainNav.map((item) =>
+              item.href === routes.services ? (
+                <li class="site-nav__item" data-nav-menu>
+                  <a class="site-nav__link" href={item.href} aria-current={current(item.href)}>
+                    {item.label}
+                  </a>
+                  <button
+                    class="site-nav__toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="nav-service-areas"
+                    data-nav-toggle
+                  >
+                    <Icon name="chevron-down" />
+                    <span class="visually-hidden">Service areas</span>
+                  </button>
+                  <div class="site-nav__panel" id="nav-service-areas">
+                    <a class="site-nav__all" href={routes.services}>
+                      All {serviceCount} services
+                      <Icon name="arrow-right" />
+                    </a>
+                    <ul class="site-nav__areas" role="list">
+                      {serviceAreas.map((area, i) => (
+                        <li>
+                          <a href={area.href} aria-current={current(area.href)}>
+                            <span class="site-nav__num">{String(i + 1).padStart(2, '0')}</span>
+                            {area.name}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              ) : (
+                <li class="site-nav__item">
+                  <a class="site-nav__link" href={item.href} aria-current={current(item.href)}>
+                    {item.label}
+                  </a>
+                </li>
+              ),
+            )
           }
         </ul>
       </nav>
     </div>
 
-    <a href="#top" class="site-header__logo" aria-label="DD Contracting — back to top">
+    <a href={logoHref} class="site-header__logo" aria-label="DD Contracting — home">
       <Logo />
     </a>
 
     <div class="site-header__end">
-      <a class="btn btn--gold site-header__cta" href={primaryCta.href}>
+      <a class="btn btn--gold site-header__cta" href={ctaHref}>
         <span class="cta-long">{primaryCta.label}</span>
         <span class="cta-short">Contact</span>
       </a>
@@ -44,7 +91,7 @@ import { serviceCategories } from '../data/services';
   <div class="menu__backdrop" data-menu-close></div>
   <div class="menu__panel" role="dialog" aria-modal="true" aria-label="Menu" data-menu-panel>
     <div class="menu__top">
-      <a href="#top" class="menu__logo" data-menu-link aria-label="DD Contracting — back to top">
+      <a href={logoHref} class="menu__logo" data-menu-link aria-label="DD Contracting — home">
         <Logo size="menu" />
       </a>
       <button class="menu__close" type="button" data-menu-close aria-label="Close menu">
@@ -57,7 +104,7 @@ import { serviceCategories } from '../data/services';
         {
           mainNav.map((item) => (
             <li>
-              <a href={item.href} data-menu-link>
+              <a href={item.href} aria-current={current(item.href)} data-menu-link>
                 <span>{item.label}</span>
                 <Icon name="arrow-up-right" />
               </a>
@@ -67,7 +114,7 @@ import { serviceCategories } from '../data/services';
       </ul>
     </nav>
 
-    <a class="btn btn--gold btn--lg menu__cta" href={primaryCta.href} data-menu-link>
+    <a class="btn btn--gold btn--lg menu__cta" href={ctaHref} data-menu-link>
       {primaryCta.label}
       <Icon name="arrow-right" />
     </a>
@@ -76,11 +123,11 @@ import { serviceCategories } from '../data/services';
       <p class="eyebrow eyebrow--on-dark">Service areas</p>
       <ul class="menu__cats" role="list">
         {
-          serviceCategories.map((c) => (
+          serviceAreas.map((area) => (
             <li>
-              <a href={`#vakgebied-${c.slug}`} data-menu-link data-open-services={c.slug}>
-                {c.name}
-                <span>{c.services.length}</span>
+              <a href={area.href} aria-current={current(area.href)} data-menu-link>
+                {area.name}
+                <span>{area.services.length}</span>
               </a>
             </li>
           ))
@@ -115,7 +162,7 @@ import { serviceCategories } from '../data/services';
     }
   }
 
-  /* Na het scrollen: donkere balk, zodat wit menu en gouden logo leesbaar blijven. */
+  /* After scrolling: a dark bar, so the white menu and the gold logo stay readable. */
   .site-header:global(.is-scrolled) {
     background: rgb(11 11 11 / 0.9);
     -webkit-backdrop-filter: blur(14px);
@@ -178,16 +225,23 @@ import { serviceCategories } from '../data/services';
     height: 1.25rem;
   }
 
+  /* ---------- Main navigation (desktop) ---------- */
   .site-nav {
     display: none;
   }
 
-  .site-nav ul {
+  .site-nav__list {
     display: flex;
     gap: var(--space-32);
   }
 
-  .site-nav a {
+  .site-nav__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .site-nav__link {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -195,10 +249,9 @@ import { serviceCategories } from '../data/services';
     font-size: var(--fs-nav);
     font-weight: 500;
     color: var(--text-on-dark);
-    transition: color var(--dur-fast) var(--ease);
   }
 
-  .site-nav a::after {
+  .site-nav__link::after {
     content: '';
     position: absolute;
     inset: auto 0 0.5rem;
@@ -209,13 +262,120 @@ import { serviceCategories } from '../data/services';
     transition: transform var(--dur) var(--ease);
   }
 
-  .site-nav a[aria-current='true']::after {
+  .site-nav__link[aria-current]::after {
     transform: scaleX(1);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .site-nav a:hover::after {
+    .site-nav__link:hover::after {
       transform: scaleX(1);
+    }
+  }
+
+  .site-nav__toggle {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 2.75rem;
+    margin-right: calc(var(--space-8) * -1);
+    color: var(--text-on-dark);
+  }
+
+  .site-nav__toggle :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    transition: transform var(--dur-fast) var(--ease);
+  }
+
+  .site-nav__item:global(.is-open) .site-nav__toggle :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  /* Dropdown with the service areas. Hidden with visibility, so it also leaves the tab order;
+     without JS it stays closed and "Services" simply opens the overview page. */
+  .site-nav__panel {
+    position: absolute;
+    z-index: 1; /* above the header's bottom line, which is painted later */
+    top: calc(100% + var(--space-12));
+    left: calc(var(--space-24) * -1);
+    display: grid;
+    gap: var(--space-8);
+    width: 23rem;
+    padding: var(--space-12) var(--space-24) var(--space-20);
+    border: 1px solid var(--border-on-dark);
+    border-radius: var(--radius-lg);
+    background: var(--bg-inverse);
+    box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.3);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, -6px, 0);
+    transition:
+      opacity var(--dur-fast) var(--ease),
+      transform var(--dur-fast) var(--ease),
+      visibility 0s linear var(--dur-fast);
+  }
+
+  .site-nav__item:global(.is-open) .site-nav__panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  /* Bridge over the gap above the panel, so the pointer can move from "Services" into the panel. */
+  .site-nav__panel::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 100%;
+    height: calc(var(--space-12) + 1px);
+  }
+
+  .site-nav__all {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3rem;
+    border-bottom: 1px solid var(--border-on-dark);
+    font-size: var(--fs-nav);
+    font-weight: 600;
+    color: var(--text-on-dark);
+  }
+
+  .site-nav__all :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    color: var(--gold);
+    transition: transform var(--dur) var(--ease);
+  }
+
+  .site-nav__areas a {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-12);
+    min-height: 2.5rem;
+    padding-block: var(--space-8);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    line-height: 1.57;
+    color: var(--text-on-dark);
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  .site-nav__areas a[aria-current] {
+    color: var(--gold-light);
+  }
+
+  .site-nav__num {
+    color: var(--gold-light);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .site-nav__areas a:hover {
+      color: var(--gold-light);
+    }
+
+    .site-nav__all:hover :global(svg) {
+      transform: translateX(4px);
     }
   }
 
@@ -241,7 +401,7 @@ import { serviceCategories } from '../data/services';
     }
   }
 
-  /* ---------- Uitschuifmenu ---------- */
+  /* ---------- Slide-out menu (mobile and tablet) ---------- */
   .menu {
     position: fixed;
     inset: 0;
@@ -280,10 +440,14 @@ import { serviceCategories } from '../data/services';
     transform: none;
   }
 
-  /* Minder beweging: menu en balk verschijnen met een fade, zonder te schuiven. */
+  /* Reduced motion: the menu, the dropdown and the bar fade in without sliding. */
   @media (prefers-reduced-motion: reduce) {
     .site-header {
       animation-name: header-fade;
+    }
+
+    .site-nav__panel {
+      transform: none;
     }
 
     .menu__panel {
@@ -359,6 +523,10 @@ import { serviceCategories } from '../data/services';
     font-size: var(--fs-small);
     font-weight: 500;
     color: var(--text-on-dark);
+  }
+
+  .menu__cats a[aria-current] {
+    color: var(--gold-light);
   }
 
   .menu__cats span {

@@ -11,17 +11,16 @@ interface Props {
   description?: string;
   href?: string;
   linkLabel?: string;
-  /** Label op de foto (variant "feature"). */
+  /** Label on the photo ("feature" variant). */
   badge?: string;
-  /** Kenmerken als chips (variant "feature"). */
+  /** Features shown as chips ("feature" variant). */
   points?: string[];
-  /** Later in te vullen bij echte referenties, bv. "Antwerpen · 2026". */
+  /** For real references later, e.g. "Antwerp · 2026". */
   meta?: string;
-  /** Hoogte van de foto: lg / md / tall / feature (zoals Card/Photo en Card/Feature in Figma). */
+  /** Photo height: lg / md / tall / feature (like Card/Photo and Card/Feature in Figma). */
   size?: 'lg' | 'md' | 'tall' | 'feature';
   sizes?: string;
   position?: string;
-  category?: string;
 }
 
 const {
@@ -38,7 +37,6 @@ const {
   size = 'md',
   sizes = '(min-width: 64rem) 410px, 100vw',
   position = '50% 50%',
-  category,
 } = Astro.props;
 
 const widths = size === 'lg' || size === 'feature' ? [480, 720, 960, 1280] : [400, 640, 900, 1200];
@@ -74,7 +72,7 @@ const widths = size === 'lg' || size === 'feature' ? [480, 720, 960, 1280] : [40
     </div>
     {
       href && (
-        <a class="card__link link-arrow" href={href} data-open-services={category}>
+        <a class="card__link link-arrow" href={href}>
           <span class="link-arrow__label">{linkLabel}</span>
           <Icon name="arrow-right" />
           <span class="visually-hidden">: {title}</span>
@@ -94,7 +92,7 @@ const widths = size === 'lg' || size === 'feature' ? [480, 720, 960, 1280] : [40
     background: var(--card-bg, var(--surface-card-subtle));
   }
 
-  /* Fotohoogtes: mobiel (375) → desktop (1440), gelijk aan de Figma-varianten. */
+  /* Photo heights: mobile (375) → desktop (1440), matching the Figma variants. */
   .card__media {
     position: relative;
     height: clamp(12.5rem, 10.739rem + 7.512vw, 17.5rem);
@@ -151,7 +149,7 @@ const widths = size === 'lg' || size === 'feature' ? [480, 720, 960, 1280] : [40
     padding: var(--card-pad);
   }
 
-  /* Tekst groeit; de link blijft onderaan met minstens 24 px afstand. */
+  /* The text grows; the link stays at the bottom, at least 24 px below it. */
   .card__text {
     display: grid;
     align-content: start;
@@ -195,7 +193,7 @@ const widths = size === 'lg' || size === 'feature' ? [480, 720, 960, 1280] : [40
     color: var(--text-secondary);
   }
 
-  /* Klikvlak 44 px, visueel dezelfde afstanden als in Figma. */
+  /* 44 px hit area, visually the same spacing as in Figma. */
   .card__link {
     align-self: flex-start;
     margin-block: calc(var(--space-12) * -1);

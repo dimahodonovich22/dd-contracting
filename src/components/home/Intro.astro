@@ -1,8 +1,9 @@
 ---
+import Icon from '../Icon.astro';
 import { intro } from '../../data/home';
 ---
 
-<section class="section intro" aria-labelledby="intro-title">
+<section id="who-we-are" class="section intro" aria-labelledby="intro-title">
   <div class="container">
     <div class="intro__statement" data-reveal>
       <p class="eyebrow">{intro.eyebrow}</p>
@@ -10,27 +11,30 @@ import { intro } from '../../data/home';
         {intro.title} <span class="muted">{intro.titleMuted}</span>
       </h2>
     </div>
-    <dl class="intro__stats" data-reveal-stagger>
-      {
-        intro.stats.map((s) => (
-          <div class="intro__stat">
-            <dt>{s.label}</dt>
-            <dd>
-              {/^\d+$/.test(s.value) ? (
-                <>
-                  <span aria-hidden="true" data-count={s.value}>
-                    {s.value}
-                  </span>
-                  <span class="visually-hidden">{s.value}</span>
-                </>
-              ) : (
-                s.value
-              )}
-            </dd>
-          </div>
-        ))
-      }
-    </dl>
+
+    <div class="intro__body">
+      <div class="intro__about" data-reveal>
+        <p class="lead">{intro.text}</p>
+        <a class="link-arrow" href={intro.link.href}>
+          <span class="link-arrow__label">{intro.link.label}</span>
+          <Icon name="arrow-right" />
+        </a>
+      </div>
+
+      <div class="intro__audiences">
+        <h3 class="intro__label" data-reveal>{intro.audienceLabel}</h3>
+        <ul class="intro__list" role="list" data-reveal-stagger>
+          {
+            intro.audiences.map((a) => (
+              <li class="intro__audience">
+                <h4 class="h4">{a.title}</h4>
+                <p>{a.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -41,46 +45,67 @@ import { intro } from '../../data/home';
     gap: var(--space-16);
   }
 
-  @media (min-width: 64rem) {
-    .intro__statement {
-      gap: var(--space-24);
-    }
+  .intro__statement .h2 {
+    max-width: 62rem;
   }
 
-  .intro__stats {
+  .intro__body {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--grid-gap);
-    margin: 0;
+    gap: var(--space-48) var(--space-64);
   }
 
-  @media (min-width: 64rem) {
-    .intro__stats {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
+  .intro__about {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: var(--space-24);
   }
 
-  /* Waarde visueel boven het label, in de broncode label eerst (dt/dd). */
-  .intro__stat {
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
-    gap: var(--space-8);
+  .intro__audiences {
+    display: grid;
+    gap: var(--space-24);
+  }
+
+  /* Same small caps label as the line above a card, so it reads as a caption, not a heading. */
+  .intro__label {
+    font-size: var(--fs-eyebrow);
+    font-weight: 600;
+    line-height: 1.33;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .intro__list {
+    display: grid;
+    gap: var(--space-32) var(--grid-gap);
+  }
+
+  .intro__audience {
+    display: grid;
+    align-content: start;
+    gap: var(--space-12);
     padding-top: var(--space-24);
     border-top: 1px solid var(--border-strong);
   }
 
-  .intro__stat dd {
-    margin: 0;
-    font-size: var(--fs-stat);
-    font-weight: 600;
-    line-height: 1.05;
-    letter-spacing: -0.04em;
+  .intro__audience p {
+    color: var(--text-muted);
   }
 
-  .intro__stat dt {
-    font-size: var(--fs-small);
-    line-height: 1.57;
-    color: var(--text-muted);
+  @media (min-width: 48rem) {
+    .intro__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .intro__statement {
+      gap: var(--space-24);
+    }
+
+    .intro__body {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    }
   }
 </style>

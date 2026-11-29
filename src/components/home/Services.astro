@@ -1,0 +1,41 @@
+---
+import SectionHead from '../SectionHead.astro';
+import PhotoCard from '../PhotoCard.astro';
+import Icon from '../Icon.astro';
+import { services } from '../../data/home';
+---
+
+<!-- All seven service areas in one section: four large cards, then three compact ones. -->
+<section id="services" class="section section--subtle" aria-labelledby="services-title">
+  <div class="container">
+    <SectionHead
+      id="services-title"
+      eyebrow={services.eyebrow}
+      title={services.title}
+      titleMuted={services.titleMuted}
+      titleBreak
+      lead={services.lead}
+    >
+      <a slot="aside" class="link-arrow" href={services.allLink.href}>
+        <span class="link-arrow__label">{services.allLink.label}</span>
+        <Icon name="arrow-right" />
+      </a>
+    </SectionHead>
+
+    <div class="services__cards">
+      <div class="grid grid--2" data-reveal-stagger>
+        {services.featured.map((item) => <PhotoCard {...item} size="lg" sizes="(min-width: 48rem) 640px, 100vw" />)}
+      </div>
+      <div class="grid grid--3" data-reveal-stagger>
+        {services.more.map((item) => <PhotoCard {...item} size="md" />)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services__cards {
+    display: grid;
+    gap: var(--grid-gap);
+  }
+</style>

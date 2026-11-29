@@ -1,169 +1,222 @@
 /**
- * Volledig dienstenpakket van DD Contracting: 19 diensten in 7 vakgebieden.
- * Omschrijvingen zijn eigen teksten van DD Contracting.
+ * DD Contracting's full range: 19 services in 7 service areas. All descriptions are DD's own texts.
+ * The order is the order used everywhere on the site (menus, homepage, footer, form): the first
+ * four are shown as large cards on the homepage, the other three as compact ones.
+ * Each area gets its own page (areaUrl); each service is a section with an anchor on that page.
  */
+import { areaUrl, serviceUrl } from './site';
+
 export interface Service {
   slug: string;
   name: string;
+  /** Short form for compact lists, such as the line above a homepage card. */
+  short: string;
   description: string;
+  href: string;
 }
 
-export interface ServiceCategory {
+export interface ServiceArea {
   slug: string;
   name: string;
+  /** One-sentence summary, used on cards and at the top of the area's page. */
   intro: string;
   services: Service[];
+  href: string;
 }
 
-export const serviceCategories: ServiceCategory[] = [
+type AreaData = Omit<ServiceArea, 'href' | 'services'> & { services: Omit<Service, 'href'>[] };
+
+const areas: AreaData[] = [
   {
-    slug: 'herstelling-versterking',
-    name: 'Repair & strengthening',
-    intro: 'Structural repair of concrete structures and increasing their load-bearing capacity.',
+    slug: 'concrete-repair-strengthening',
+    name: 'Concrete repair & strengthening',
+    intro:
+      'Durable repair of deteriorated or damaged concrete structures, and greater load-bearing capacity where the structure requires it.',
     services: [
       {
-        slug: 'betonherstellingen',
+        slug: 'concrete-repair',
         name: 'Concrete repair',
+        short: 'Concrete repair',
         description:
           'Removing deteriorated concrete, treating the reinforcement and rebuilding the profile with repair mortars.',
       },
       {
-        slug: 'opgelijmde-wapening',
+        slug: 'externally-bonded-reinforcement',
         name: 'Externally bonded reinforcement',
+        short: 'Bonded reinforcement',
         description:
           'Additional load-bearing capacity with bonded carbon or aramid fibre strips or fabrics, or with steel plates.',
       },
       {
-        slug: 'injectiewerken',
+        slug: 'injection-work',
         name: 'Injection work',
+        short: 'Injection',
         description:
           'Structurally bonding or sealing cracks, and filling leaks and voids with epoxy, PU or acrylate resins.',
       },
       {
         slug: 'grouting',
         name: 'Grouting',
+        short: 'Grouting',
         description: 'Non-shrink grouting under machine foundations, column bases and bearings.',
       },
     ],
   },
   {
-    slug: 'boren-zagen-afbraak',
-    name: 'Drilling, sawing & demolition',
-    intro: 'Precise interventions in existing structures, including reinforced concrete.',
-    services: [
-      {
-        slug: 'boren-zagen-beton',
-        name: 'Concrete drilling and sawing',
-        description: 'Core drilling and wall or floor sawing for openings and penetrations in (reinforced) concrete.',
-      },
-      {
-        slug: 'afbraakwerken',
-        name: 'Demolition',
-        description: 'Controlled, selective demolition of structural elements, including inside existing buildings.',
-      },
-    ],
-  },
-  {
-    slug: 'vloeren-coatings',
+    slug: 'floors-coatings',
     name: 'Floors & coatings',
-    intro: 'Seamless floor systems and protective layers on a properly prepared substrate.',
+    intro: 'Seamless PU and epoxy floors and protective coatings, always applied to a properly prepared substrate.',
     services: [
       {
-        slug: 'gietvloeren',
+        slug: 'resin-floors',
         name: 'PU and epoxy resin floors',
+        short: 'Resin floors',
         description: 'Seamless synthetic resin floors for production and storage areas, car parks and interiors.',
       },
       {
         slug: 'coatings',
         name: 'Coatings',
+        short: 'Coatings',
         description: 'Protective layers for concrete, steel and masonry against wear, moisture and chemical exposure.',
       },
       {
-        slug: 'straaltechnieken',
+        slug: 'blasting',
         name: 'Blasting',
+        short: 'Blasting',
         description: 'Sand, grit, water or shot blasting to clean the substrate and ensure good adhesion.',
       },
     ],
   },
   {
-    slug: 'dak-gevel-waterdichting',
+    slug: 'roofs-facades-waterproofing',
     name: 'Roofs, facades & waterproofing',
-    intro: 'Protecting the building envelope against water and moisture.',
+    intro:
+      'Protecting basements, flat roofs, facades and joints against water and moisture, and technically renewing facades.',
     services: [
       {
-        slug: 'waterdichtingen',
+        slug: 'waterproofing',
         name: 'Waterproofing',
+        short: 'Waterproofing',
         description: 'Protecting basements and structures against water ingress and rising damp.',
       },
       {
-        slug: 'dakwerken',
+        slug: 'roofing',
         name: 'Roofing',
+        short: 'Roofing',
         description: 'Renewing and waterproofing flat roofs, roof terraces and roof edges.',
       },
       {
-        slug: 'gevelrenovaties',
+        slug: 'facade-renovation',
         name: 'Facade renovation',
+        short: 'Facades',
         description: 'Cleaning, repairing and, where required, insulating facades with respect for their character.',
       },
       {
-        slug: 'voegwerken',
+        slug: 'joint-sealing',
         name: 'Joint sealing',
+        short: 'Joint sealing',
         description: 'Elastic and rigid joint seals in silicone or epoxy, including expansion joints.',
       },
     ],
   },
   {
-    slug: 'staal-montage',
-    name: 'Steel & assembly',
-    intro: 'Steel structures and their installation on site.',
+    slug: 'research-quality-control',
+    name: 'Research & quality control',
+    intro:
+      'Concrete investigations and inspections as the basis for a well-founded repair plan, and independent inspection of completed work.',
     services: [
       {
-        slug: 'staalconstructies',
+        slug: 'concrete-investigation',
+        name: 'Concrete investigation and inspection',
+        short: 'Concrete investigation',
+        description:
+          'Inspection, core sampling and measurements such as carbonation depth and concrete cover, translated into a repair proposal.',
+      },
+      {
+        slug: 'quality-control',
+        name: 'Independent quality control',
+        short: 'Quality control',
+        description: 'Documented inspection of completed work, including work carried out by third parties.',
+      },
+    ],
+  },
+  {
+    slug: 'drilling-sawing-demolition',
+    name: 'Drilling, sawing & demolition',
+    intro: 'Openings, penetrations and selective demolition in concrete and reinforced concrete.',
+    services: [
+      {
+        slug: 'concrete-drilling-sawing',
+        name: 'Concrete drilling and sawing',
+        short: 'Drilling & sawing',
+        description: 'Core drilling and wall or floor sawing for openings and penetrations in (reinforced) concrete.',
+      },
+      {
+        slug: 'demolition',
+        name: 'Demolition',
+        short: 'Demolition',
+        description: 'Controlled, selective demolition of structural elements, including inside existing buildings.',
+      },
+    ],
+  },
+  {
+    slug: 'steel-assembly',
+    name: 'Steel & assembly',
+    intro: 'Load-bearing steel structures and on-site assembly work.',
+    services: [
+      {
+        slug: 'steel-structures',
         name: 'Steel structures',
+        short: 'Steel structures',
         description: 'Load-bearing steel structures, from technical design to installation.',
       },
       {
-        slug: 'montagewerken',
+        slug: 'assembly-work',
         name: 'Assembly work',
+        short: 'Assembly',
         description: 'On-site assembly of steel and building elements.',
       },
     ],
   },
   {
-    slug: 'wegen-grondwerk',
+    slug: 'roads-groundwork',
     name: 'Roads & groundwork',
-    intro: 'Excavation and repair of paved surfaces.',
+    intro: 'Groundwork and excavation, and the repair of asphalt and concrete pavements.',
     services: [
       {
-        slug: 'grondwerken',
+        slug: 'groundwork-excavation',
         name: 'Groundwork and excavation',
+        short: 'Groundwork',
         description: 'Excavating and backfilling for foundations, construction pits and trenches.',
       },
       {
-        slug: 'wegdekherstellingen',
+        slug: 'road-surface-repair',
         name: 'Road surface repair',
+        short: 'Road surface repair',
         description: 'Local repair of asphalt and concrete pavements.',
-      },
-    ],
-  },
-  {
-    slug: 'onderzoek-controle',
-    name: 'Research & inspection',
-    intro: 'Measurements, inspections and an objective view of completed work.',
-    services: [
-      {
-        slug: 'betononderzoek',
-        name: 'Concrete investigation and inspection',
-        description:
-          'Inspection, core sampling and measurements such as carbonation depth and concrete cover, translated into a repair proposal.',
-      },
-      {
-        slug: 'kwaliteitscontrole',
-        name: 'Independent quality control',
-        description: 'Documented inspection of completed work, including work carried out by third parties.',
       },
     ],
   },
 ];
 
-export const serviceCount = serviceCategories.reduce((total, c) => total + c.services.length, 0);
+export const serviceAreas: ServiceArea[] = areas.map((area) => ({
+  ...area,
+  href: areaUrl(area.slug),
+  services: area.services.map((s) => ({ ...s, href: serviceUrl(area.slug, s.slug) })),
+}));
+
+export const serviceCount = serviceAreas.reduce((total, a) => total + a.services.length, 0);
+
+/** A service area by slug; a typo fails the build instead of producing a dead link. */
+export function getArea(slug: string): ServiceArea {
+  const area = serviceAreas.find((a) => a.slug === slug);
+  if (!area) throw new Error(`Unknown service area: ${slug}`);
+  return area;
+}
+
+/** A single service by area and slug, with the same build-time check. */
+export function getService(areaSlug: string, slug: string): Service {
+  const service = getArea(areaSlug).services.find((s) => s.slug === slug);
+  if (!service) throw new Error(`Unknown service: ${areaSlug}/${slug}`);
+  return service;
+}

@@ -2,32 +2,37 @@
 import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { hero } from '../../data/home';
-import { primaryCta } from '../../data/site';
+import { primaryCta, homeFormAnchor } from '../../data/site';
 
-// "Voor" en "na" krijgen exact dezelfde bronnen en uitsnede, zodat de constructie stil blijft staan.
+// "Before" and "after" get exactly the same sources and crop, so the structure stays perfectly still.
 const widths = [640, 960, 1280, hero.before.width];
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__media" data-before-after>
-    <div class="hero__photos">
+    <!-- The blurred copy of "before" is part of the HTML itself, so an image is there straight away. -->
+    <div class="hero__photos" style={`background-image: url(${hero.beforePlaceholder})`}>
       <Picture
         src={hero.before}
-        alt=""
+        alt={hero.alt}
         widths={widths}
         sizes="100vw"
         formats={['avif', 'webp']}
         loading="eager"
         fetchpriority="high"
+        data-hero-before
       />
+      <!-- "After" only loads once the sharp "before" is on screen, so "before" gets all the bandwidth:
+           with JS this layer stays display: none until then, and a lazy image that is not rendered never loads. -->
       <div class="hero__after">
         <Picture
           src={hero.after}
-          alt={hero.alt}
+          alt=""
           widths={widths}
           sizes="100vw"
           formats={['avif', 'webp']}
-          loading="eager"
+          loading="lazy"
+          data-hero-after
         />
       </div>
     </div>
@@ -56,21 +61,21 @@ const widths = [640, 960, 1280, hero.before.width];
       </h1>
       <p class="hero__lead">{hero.lead}</p>
       <div class="hero__actions">
-        <a class="btn btn--gold btn--lg" href={primaryCta.href}>
+        <a class="btn btn--gold btn--lg" href={homeFormAnchor}>
           {primaryCta.label}
           <Icon name="arrow-right" />
         </a>
-        <a class="btn btn--outline-dark btn--lg" href="#diensten">Explore our services</a>
+        <a class="btn btn--outline-dark btn--lg" href="#services">Explore our services</a>
       </div>
     </div>
 
-    <ol class="hero__areas" role="list" aria-label="Core service areas">
+    <ol class="hero__areas" role="list" aria-label="Service areas">
       {
         hero.areas.map((a, i) => (
           <li style={`--a:${i}`}>
-            <a href={`#vakgebied-${a.category}`} data-open-services={a.category}>
+            <a href={a.href}>
               <span class="hero__area-num">{String(i + 1).padStart(2, '0')}</span>
-              <span class="hero__area-name">{a.label}</span>
+              <span class="hero__area-name">{a.name}</span>
             </a>
           </li>
         ))
@@ -113,23 +118,35 @@ const widths = [640, 960, 1280, hero.before.width];
     height: 100%;
   }
 
-  /* Eén regel voor beide foto's: zelfde uitsnede, dus "voor" en "na" vallen precies samen.
-   * De zware kolom staat rechts in beeld; de tekst valt over de rij kolommen links. */
-  .hero__media :global(img) {
-    object-fit: cover;
-    object-position: 62% 50%;
+  /* One crop for "before", "after" and the blurred placeholder, so they line up exactly.
+   * The heavy column sits on the right; the text falls over the row of columns on the left. */
+  .hero__media {
+    --photo-pos: 62% 50%;
   }
 
   @media (min-width: 64rem) {
-    .hero__media :global(img) {
-      object-position: 72% 50%;
+    .hero__media {
+      --photo-pos: 72% 50%;
     }
   }
 
-  /* Hele foto verdonkerd (wens klant), extra verloop links achter de tekst en onderaan.
-   * Afgesteld op de lichtste toestand ("na", witte kolommen): ook de grijze inleiding haalt
-   * dan ≥ 4,5:1 tegen de lichtste plekken erachter. Rechts blijft de grote kolom helder genoeg
-   * om de verandering te zien. */
+  /* color: transparent: if a photo fails, no alt text over the hero (screen readers still read it). */
+  .hero__media :global(img) {
+    object-fit: cover;
+    object-position: var(--photo-pos);
+    color: transparent;
+  }
+
+  .hero__photos {
+    background-position: var(--photo-pos);
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  /* The whole photo is darkened (client's wish), with an extra gradient behind the text and at the bottom.
+   * Tuned for the lightest state ("after", white columns): even the grey lead text keeps ≥ 4.5:1
+   * against the lightest spots behind it. On the right the large column stays light enough
+   * to see the change. */
   .hero__shade {
     position: absolute;
     inset: 0;
@@ -138,7 +155,7 @@ const widths = [640, 960, 1280, hero.before.width];
       rgb(5 5 5 / 0.68);
   }
 
-  /* De inleiding eindigt rond 44rem van links; op smallere desktops is dat meer dan 45%. */
+  /* The lead text ends about 44rem from the left; on narrower desktops that is more than 45%. */
   @media (min-width: 64rem) {
     .hero__shade {
       background:
@@ -196,7 +213,7 @@ const widths = [640, 960, 1280, hero.before.width];
     letter-spacing: -0.04em;
   }
 
-  /* Elke regel is een masker; de tekst schuift er van onderen in. Extra ruimte voor onderstokken. */
+  /* Each line is a mask; the text slides in from below. Extra room for descenders. */
   .hero__line {
     display: block;
     overflow: hidden;
@@ -251,7 +268,7 @@ const widths = [640, 960, 1280, hero.before.width];
     padding-top: var(--space-20);
   }
 
-  /* Lijn als pseudo-element, zodat ze kan worden "getekend" (scaleX) zonder layout. */
+  /* The line is a pseudo-element, so it can be "drawn" (scaleX) without affecting layout. */
   .hero__areas a::before {
     content: '';
     position: absolute;
@@ -278,11 +295,11 @@ const widths = [640, 960, 1280, hero.before.width];
     color: var(--text-on-dark);
   }
 
-  /* ---------- Openingssequentie (eenmalig bij het laden) ----------
-   * 1. foto zakt rustig in  2. gouden lijn + eyebrow  3. titelregels schuiven uit hun masker
-   * 4. inleiding en knoppen  5. lijnen boven de vakgebieden worden van links getekend
-   * 6. na een pauze schuift "na" van links naar rechts over "voor" (start via scripts/site.ts,
-   *    pas als beide foto's geladen zijn).
+  /* ---------- Opening sequence (once, on load) ----------
+   * 1. the photo settles  2. gold line + eyebrow  3. title lines slide out of their masks
+   * 4. lead text and buttons  5. the lines above the service areas are drawn from the left
+   * 6. after a pause "after" is revealed left to right over "before" (started by scripts/site.ts,
+   *    only once both photos have loaded).
    */
   .hero__photos {
     animation: hero-settle 2000ms var(--ease) backwards;
@@ -321,11 +338,11 @@ const widths = [640, 960, 1280, hero.before.width];
     animation-delay: calc(780ms + var(--a) * 90ms);
   }
 
-  /* ---------- "Voor" → "na" ----------
-   * Zonder JS staat "na" er gewoon. Met JS is "na" eerst weggeknipt; .is-revealing laat de grens
-   * van links naar rechts lopen. De gouden naad loopt in dezelfde tijd en curve mee: het spoor is
-   * even breed als de hero en de lijn zit op zijn rechterrand, dus translateX(-100% → 0) valt
-   * samen met inset(0 100% 0 0 → 0). Ease-in-out: de grens beweegt van A naar B over het beeld.
+  /* ---------- "Before" → "after" ----------
+   * Without JS "after" is simply shown. With JS "after" starts clipped away; .is-revealing moves the edge
+   * from left to right. The gold seam follows with the same duration and curve: its track is as wide
+   * as the hero and the line sits on its right edge, so translateX(-100% → 0) matches
+   * inset(0 100% 0 0 → 0). Ease-in-out: the edge travels from A to B across the image.
    */
   .hero {
     --wipe-dur: 2600ms;
@@ -334,6 +351,10 @@ const widths = [640, 960, 1280, hero.before.width];
 
   :global(.js) .hero__after {
     clip-path: inset(0 100% 0 0);
+  }
+
+  :global(.js) .hero__media:not(.has-after) .hero__after {
+    display: none;
   }
 
   .hero__media.is-revealing .hero__after {
@@ -361,7 +382,7 @@ const widths = [640, 960, 1280, hero.before.width];
     animation: hero-seam var(--wipe-dur) var(--wipe-ease) both;
   }
 
-  /* ---------- Parallax bij het scrollen: foto blijft achter, tekst wijkt ---------- */
+  /* ---------- Parallax on scroll: the photo lags behind, the text moves away ---------- */
   @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
       .hero__media {
@@ -378,7 +399,7 @@ const widths = [640, 960, 1280, hero.before.width];
     }
   }
 
-  /* Minder beweging: alleen zachte fades, geen verplaatsing of schaal. */
+  /* Reduced motion: soft fades only, no movement or scaling. */
   @media (prefers-reduced-motion: reduce) {
     .hero__photos,
     .hero .eyebrow::before,
@@ -394,7 +415,7 @@ const widths = [640, 960, 1280, hero.before.width];
       animation-name: hero-fade;
     }
 
-    /* "Na" vloeit zacht over "voor", zonder bewegende grens. */
+    /* "After" fades in softly over "before", without a moving edge. */
     :global(.js) .hero__after {
       clip-path: none;
       opacity: 0;
@@ -415,7 +436,7 @@ const widths = [640, 960, 1280, hero.before.width];
     }
   }
 
-  /* transform staat alleen op 0% en 100%, zodat de naad over de hele duur dezelfde curve volgt. */
+  /* transform is only set at 0% and 100%, so the seam follows the same curve for the whole duration. */
   @keyframes hero-seam {
     0% {
       opacity: 0;

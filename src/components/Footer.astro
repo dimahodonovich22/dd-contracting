@@ -1,10 +1,11 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { mainNav, site } from '../data/site';
-import { serviceCategories } from '../data/services';
+import { mainNav, site, isHome, homeFormAnchor, routes } from '../data/site';
+import { serviceAreas } from '../data/services';
 
 const year = new Date().getFullYear();
+const formHref = isHome(Astro.url.pathname) ? homeFormAnchor : routes.contact;
 ---
 
 <footer class="site-footer">
@@ -13,27 +14,31 @@ const year = new Date().getFullYear();
       <div class="site-footer__brand">
         <Logo size="footer" />
         <p class="small">
-          Specialist construction work: repair and strengthening of structures, protective systems, technical research and
-          independent quality control.
+          Specialist construction contractor working across Europe: repair and strengthening of structures, protective
+          systems, technical research and independent quality control.
         </p>
       </div>
 
-      <nav class="site-footer__col" aria-labelledby="footer-nav">
-        <h2 id="footer-nav">Navigation</h2>
+      <nav class="site-footer__col" aria-labelledby="footer-areas">
+        <h2 id="footer-areas">Service areas</h2>
         <ul role="list">
-          {mainNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          {
+            serviceAreas.map((area) => (
+              <li>
+                <a href={area.href}>{area.name}</a>
+              </li>
+            ))
+          }
         </ul>
       </nav>
 
-      <nav class="site-footer__col" aria-labelledby="footer-vak">
-        <h2 id="footer-vak">Service areas</h2>
+      <nav class="site-footer__col" aria-labelledby="footer-company">
+        <h2 id="footer-company">Company</h2>
         <ul role="list">
           {
-            serviceCategories.map((c) => (
+            mainNav.map((item) => (
               <li>
-                <a href={`#vakgebied-${c.slug}`} data-open-services={c.slug}>
-                  {c.name}
-                </a>
+                <a href={item.href}>{item.href === routes.services ? 'All services' : item.label}</a>
               </li>
             ))
           }
@@ -42,12 +47,12 @@ const year = new Date().getFullYear();
 
       <div class="site-footer__col">
         <h2>Contact</h2>
-        {/* TODO: bevestigde contactgegevens tonen zodra beschikbaar (site.contact). */}
+        {/* TODO: show the confirmed contact details once they are available (site.contact). */}
         <ul role="list">
           {site.contact.phone && <li><a href={`tel:${site.contact.phone.replace(/\s+/g, '')}`}>{site.contact.phone}</a></li>}
           {site.contact.email && <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>}
           {site.contact.address && <li>{site.contact.address}</li>}
-          <li><a href="#contact">Contact form →</a></li>
+          <li><a href={formHref}>Project request form →</a></li>
         </ul>
       </div>
     </div>

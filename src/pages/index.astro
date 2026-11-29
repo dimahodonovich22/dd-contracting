@@ -2,22 +2,23 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/home/Hero.astro';
 import Intro from '../components/home/Intro.astro';
-import Directions from '../components/home/Directions.astro';
-import Specializations from '../components/home/Specializations.astro';
-import Expertise from '../components/home/Expertise.astro';
-import Showcase from '../components/home/Showcase.astro';
+import Services from '../components/home/Services.astro';
+import Situations from '../components/home/Situations.astro';
+import Approach from '../components/home/Approach.astro';
 import Process from '../components/home/Process.astro';
 import Contact from '../components/home/Contact.astro';
 ---
 
-<!-- Volgorde en ritme zoals in Figma: wit en crème wisselen af, hero en footer donker. -->
+<!--
+  Who we are → what we do → find your situation → why us → how it works → start a project.
+  Backgrounds alternate white and cream; the hero and footer are dark.
+-->
 <BaseLayout>
   <Hero />
   <Intro />
-  <Directions />
-  <Specializations />
-  <Expertise />
-  <Showcase />
+  <Services />
+  <Situations />
+  <Approach />
   <Process />
   <Contact />
 </BaseLayout>

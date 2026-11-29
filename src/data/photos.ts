@@ -1,61 +1,69 @@
 /**
- * TIJDELIJKE BEELDEN
- * Door de klant aangeleverd via de chat: heroBetonherstel (17-11-2026, niet meer in gebruik) en het
- * paar "voor" / "na" in de hero (29-11-2026; "voor" 1 px links bijgesneden, "na" 1 px rechts, zodat
- * beide pixel op pixel samenvallen).
- * Alle andere beelden:
- * Rechtenvrije stockfoto's (Unsplash License / Pexels License) als illustratie,
- * tot DD Contracting eigen werfbeelden aanlevert. Dit zijn géén projecten van DD Contracting.
+ * TEMPORARY IMAGES
+ * Supplied by the client in chat: workerColumnRepair (17-11-2026, not used at the moment), the hero
+ * "before" / "after" pair (29-11-2026; "before" cropped 1 px on the left, "after" 1 px on the right, so
+ * the two line up pixel for pixel), areaConcreteRepair (29-11-2026, a light 1–2 px edge trimmed) and
+ * areaFloorsCoatings (29-11-2026).
+ * All other images:
+ * royalty-free stock photos (Unsplash License / Pexels License) used as illustration until
+ * DD Contracting supplies its own site photos. None of them is a DD Contracting project.
  */
-import heroBetonherstel from '../assets/images/hero-betonherstel.webp';
-import heroKolommenVoor from '../assets/images/hero-kolommen-voor.webp';
-import heroKolommenNa from '../assets/images/hero-kolommen-na.webp';
-import dirBetonherstel from '../assets/images/dir-betonherstel.jpg';
-import dirVloeren from '../assets/images/dir-vloeren.jpg';
-import dirWaterdichting from '../assets/images/dir-waterdichting.jpg';
-import dirOnderzoek from '../assets/images/dir-onderzoek.jpg';
-import specBorenZagen from '../assets/images/spec-boren-zagen.jpg';
-import specStaal from '../assets/images/spec-staal.jpg';
-import specGrondwerk from '../assets/images/spec-grondwerk.jpg';
-import workBetonconstructies from '../assets/images/work-betonconstructies.jpg';
-import workParkeerdek from '../assets/images/work-parkeerdek.jpg';
-import workGevel from '../assets/images/work-gevel.jpg';
-import expUitvoering from '../assets/images/exp-uitvoering.jpg';
-import expOnderzoek from '../assets/images/exp-onderzoek.jpg';
+import workerColumnRepair from '../assets/images/worker-column-repair.webp';
+import heroColumnsBefore from '../assets/images/hero-columns-before.webp';
+import heroColumnsAfter from '../assets/images/hero-columns-after.webp';
+import areaConcreteRepair from '../assets/images/area-concrete-repair.webp';
+import areaFloorsCoatings from '../assets/images/area-floors-coatings.webp';
+import areaWaterproofing from '../assets/images/area-waterproofing.jpg';
+import areaResearch from '../assets/images/area-research.jpg';
+import areaDrillingSawing from '../assets/images/area-drilling-sawing.jpg';
+import areaSteel from '../assets/images/area-steel.jpg';
+import areaGroundwork from '../assets/images/area-groundwork.jpg';
+import workConcreteStructures from '../assets/images/work-concrete-structures.jpg';
+import workCarParkFloor from '../assets/images/work-car-park-floor.jpg';
+import workFacade from '../assets/images/work-facade.jpg';
+import approachExecution from '../assets/images/approach-execution.jpg';
+import approachInspection from '../assets/images/approach-inspection.jpg';
+
+/**
+ * A tiny, slightly blurred copy of the hero "before" photo (160×90, about 1 kB), inlined in the HTML
+ * as a data URL: the hero shows an image on the very first paint, before the real photo arrives.
+ * Recreate it when the "before" photo changes (same aspect ratio, so both sit in the same place).
+ */
+export { default as heroColumnsBeforePlaceholder } from '../assets/images/hero-columns-before-placeholder.webp?inline';
 
 export const photos = {
-  heroBetonherstel,
-  heroKolommenVoor,
-  heroKolommenNa,
-  dirBetonherstel,
-  dirVloeren,
-  dirWaterdichting,
-  dirOnderzoek,
-  specBorenZagen,
-  specStaal,
-  specGrondwerk,
-  workBetonconstructies,
-  workParkeerdek,
-  workGevel,
-  expUitvoering,
-  expOnderzoek,
+  workerColumnRepair,
+  heroColumnsBefore,
+  heroColumnsAfter,
+  areaConcreteRepair,
+  areaFloorsCoatings,
+  areaWaterproofing,
+  areaResearch,
+  areaDrillingSawing,
+  areaSteel,
+  areaGroundwork,
+  workConcreteStructures,
+  workCarParkFloor,
+  workFacade,
+  approachExecution,
+  approachInspection,
 };
 
-/** Herkomst van de tijdelijke beelden — handig om ze later gericht te vervangen. */
+/** Where each temporary image comes from, so it can be replaced deliberately later. */
 export const photoSources: Record<keyof typeof photos, string> = {
-  heroBetonherstel: 'Aangeleverd door de klant (chat, 17-11-2026)',
-  heroKolommenVoor: 'Aangeleverd door de klant (chat, 29-11-2026)',
-  heroKolommenNa: 'Aangeleverd door de klant (chat, 29-11-2026)',
-  dirBetonherstel: 'https://unsplash.com/photos/x_eqQqnMCsU',
-  dirVloeren: 'https://unsplash.com/photos/4yCaHDEfgfk',
-  dirWaterdichting: 'https://www.pexels.com/photo/38510717/',
-  dirOnderzoek: 'https://unsplash.com/photos/K4dBR3TiH4U',
-  specBorenZagen: 'https://unsplash.com/photos/t9eQm2y1tn8',
-  specStaal: 'https://unsplash.com/photos/T96azs3nDK0',
-  specGrondwerk: 'https://unsplash.com/photos/HvvPceHYLOg',
-  workBetonconstructies: 'https://unsplash.com/photos/L4gJ1Go7BmM',
-  workParkeerdek: 'https://unsplash.com/photos/2dHoPvX-OPM',
-  workGevel: 'https://unsplash.com/photos/gIuwiRLL0TU',
-  expUitvoering: 'https://unsplash.com/photos/bzzSg8hTKKY',
-  expOnderzoek: 'https://unsplash.com/photos/ZYUcxbMeaIY',
+  workerColumnRepair: 'Supplied by the client (chat, 17-11-2026)',
+  heroColumnsBefore: 'Supplied by the client (chat, 29-11-2026)',
+  heroColumnsAfter: 'Supplied by the client (chat, 29-11-2026)',
+  areaConcreteRepair: 'Supplied by the client (chat, 29-11-2026)',
+  areaFloorsCoatings: 'Supplied by the client (chat, 29-11-2026)',
+  areaWaterproofing: 'https://www.pexels.com/photo/38510717/',
+  areaResearch: 'https://unsplash.com/photos/K4dBR3TiH4U',
+  areaDrillingSawing: 'https://unsplash.com/photos/t9eQm2y1tn8',
+  areaSteel: 'https://unsplash.com/photos/T96azs3nDK0',
+  areaGroundwork: 'https://unsplash.com/photos/HvvPceHYLOg',
+  workConcreteStructures: 'https://unsplash.com/photos/L4gJ1Go7BmM',
+  workCarParkFloor: 'https://unsplash.com/photos/2dHoPvX-OPM',
+  workFacade: 'https://unsplash.com/photos/gIuwiRLL0TU',
+  approachExecution: 'https://unsplash.com/photos/bzzSg8hTKKY',
+  approachInspection: 'https://unsplash.com/photos/ZYUcxbMeaIY',
 };

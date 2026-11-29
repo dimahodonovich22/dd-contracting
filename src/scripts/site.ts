@@ -1,12 +1,12 @@
 /**
- * DD Contracting — interacties voor de homepage.
- * Alle inhoud is zonder JavaScript bereikbaar; dit script voegt enkel comfort toe.
+ * DD Contracting — interactions for the site.
+ * All content is reachable without JavaScript; this script only adds comfort.
  */
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const scrollBehavior = (): ScrollBehavior => (reduceMotion.matches ? 'auto' : 'smooth');
 
-/* ---------- Uitschuifmenu ---------- */
+/* ---------- Slide-out menu (mobile and tablet) ---------- */
 function initMenu() {
   const menu = document.querySelector<HTMLElement>('[data-menu]');
   const panel = menu?.querySelector<HTMLElement>('[data-menu-panel]');
@@ -76,7 +76,51 @@ function initMenu() {
   });
 }
 
-/* ---------- Header: donkere balk na het scrollen ---------- */
+/* ---------- Dropdown in the main navigation (desktop) ----------
+ * "Services" stays a normal link to the overview page; the chevron next to it opens the list of
+ * service areas. With a mouse the list also opens on hover. Escape, clicking elsewhere or moving
+ * focus out of it closes it again.
+ */
+function initNavMenus() {
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  document.querySelectorAll<HTMLElement>('[data-nav-menu]').forEach((item) => {
+    const toggle = item.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+    if (!toggle) return;
+    let closeTimer = 0;
+
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const set = (open: boolean) => {
+      window.clearTimeout(closeTimer);
+      item.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    toggle.addEventListener('click', () => set(!isOpen()));
+
+    item.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse' && finePointer.matches) set(true);
+    });
+    item.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse' && finePointer.matches) closeTimer = window.setTimeout(() => set(false), 200);
+    });
+
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) {
+        set(false);
+        toggle.focus();
+      }
+    });
+    item.addEventListener('focusout', (e) => {
+      if (!item.contains(e.relatedTarget as Node | null)) set(false);
+    });
+    document.addEventListener('click', (e) => {
+      if (isOpen() && !item.contains(e.target as Node)) set(false);
+    });
+  });
+}
+
+/* ---------- Header: dark bar after scrolling ---------- */
 function initHeader() {
   const header = document.querySelector<HTMLElement>('[data-header]');
   if (!header) return;
@@ -85,8 +129,10 @@ function initHeader() {
   window.addEventListener('scroll', update, { passive: true });
 }
 
-/* ---------- Vakgebieden: raster op desktop (altijd open), accordeon op mobiel ---------- */
-function initServicesLinks() {
+/* ---------- Index of all services: grid on desktop (always open), accordion on mobile ----------
+ * Used where components/home/AllServices.astro is on the page (planned: /services/).
+ */
+function initServicesIndex() {
   const panel = document.querySelector<HTMLElement>('[data-all-services]');
   if (!panel) return;
   const areas = Array.from(panel.querySelectorAll<HTMLDetailsElement>('[data-area]'));
@@ -108,84 +154,19 @@ function initServicesLinks() {
     }),
   );
 
-  const reveal = (hash: string) => {
-    const target = hash ? document.getElementById(hash.slice(1)) : null;
-    if (!target || !panel.contains(target)) return null;
-    if (target instanceof HTMLDetailsElement) target.open = true;
-    return target;
-  };
-
-  document.querySelectorAll<HTMLAnchorElement>('[data-open-services]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      const hash = link.getAttribute('href') ?? '';
-      const target = reveal(hash);
-      if (!target) return;
-      e.preventDefault();
-      // Wacht tot het menu gesloten is en de inhoud zichtbaar is.
-      requestAnimationFrame(() => {
-        target.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
-        history.replaceState(null, '', hash);
-      });
-    });
-  });
-
-  // Rechtstreekse link naar een vakgebied (bv. gedeelde URL)
-  if (location.hash && reveal(location.hash)) {
-    requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+  // A link straight to one service area (for example a shared URL) opens it on mobile.
+  const target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+  if (target instanceof HTMLDetailsElement && panel.contains(target)) {
+    target.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({ behavior: scrollBehavior() }));
   }
 }
 
-/* ---------- Actieve sectie in de navigatie ---------- */
-function initActiveNav() {
-  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
-  const sections = links
-    .map((l) => document.querySelector<HTMLElement>(l.getAttribute('href') ?? ''))
-    .filter((s): s is HTMLElement => Boolean(s));
-  if (!sections.length || !('IntersectionObserver' in window)) return;
-
-  const visible = new Set<string>();
-  const update = () => {
-    // De laatst zichtbare sectie in documentvolgorde wint; geen enkele zichtbaar = niets actief.
-    const current = [...sections].reverse().find((s) => visible.has(s.id))?.id ?? null;
-    links.forEach((l) => {
-      if (current && l.getAttribute('href') === `#${current}`) l.setAttribute('aria-current', 'true');
-      else l.removeAttribute('aria-current');
-    });
-  };
-
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) visible.add(entry.target.id);
-        else visible.delete(entry.target.id);
-      });
-      update();
-    },
-    { rootMargin: '-45% 0px -50% 0px' },
-  );
-  sections.forEach((s) => io.observe(s));
-}
-
-/* ---------- Verschijnen bij het scrollen ----------
- * [data-reveal] krijgt één keer .is-in wanneer het in beeld komt (zie styles/global.css).
- * Elementen die in dezelfde batch binnenkomen, krijgen --i = 0, 1, 2 … in documentvolgorde:
- * op desktop starten kaarten in een rij dus na elkaar, op mobiel start elke kaart meteen.
+/* ---------- Reveal on scroll ----------
+ * [data-reveal] gets .is-in once, when it comes into view (see styles/global.css).
+ * Elements that come into view in the same batch get --i = 0, 1, 2 … in document order:
+ * on desktop the cards in a row start one after another, on mobile each card starts at once.
  */
-function countUp(el: HTMLElement) {
-  const target = Number(el.dataset.count);
-  if (!Number.isFinite(target) || reduceMotion.matches) return;
-  const duration = 1200;
-  const start = performance.now();
-  const easeOut = (t: number) => 1 - Math.pow(1 - t, 4);
-  const tick = (now: number) => {
-    const t = Math.min(1, (now - start) / duration);
-    el.textContent = String(Math.round(target * easeOut(t)));
-    if (t < 1) requestAnimationFrame(tick);
-  };
-  el.textContent = '0';
-  requestAnimationFrame(tick);
-}
-
 function initReveal() {
   const root = document.documentElement;
   document.querySelectorAll<HTMLElement>('[data-reveal-stagger]').forEach((group) => {
@@ -196,8 +177,6 @@ function initReveal() {
   const show = (el: HTMLElement, index: number) => {
     el.style.setProperty('--i', String(Math.min(index, 5)));
     el.classList.add('is-in');
-    const delay = Math.min(index, 5) * 80;
-    el.querySelectorAll<HTMLElement>('[data-count]').forEach((n) => window.setTimeout(() => countUp(n), delay));
   };
 
   if (!('IntersectionObserver' in window)) {
@@ -223,61 +202,84 @@ function initReveal() {
   root.classList.add('reveal-ready');
 }
 
-/* ---------- Hero: "voor" → "na" (eenmalig bij het laden) ----------
- * Eerst staat "voor" in beeld. Pas als beide foto's geladen zijn én na een korte pauze krijgt
- * [data-before-after] .is-revealing en schuift "na" erover (zie components/home/Hero.astro).
- * Zonder JS, of als het vangnet in <head> .js al weghaalde, staat "na" er meteen.
+/* ---------- Hero: "before" → "after" (once, on load) ----------
+ * A blurred copy of "before" is on screen straight away (it is part of the HTML), then the sharp photo.
+ * Only then does [data-before-after] get .has-after and "after" starts loading; once it is in, a short
+ * pause later .is-revealing moves "after" over "before" (see components/home/Hero.astro).
+ * Without JS, or once the safety net in <head> has removed .js, "after" is shown straight away.
  */
-const HERO_START = 1400; // ms na het openen van de pagina: titel en inleiding staan er dan
-const HERO_MIN_BEFORE = 900; // komen de foto's laat binnen, dan blijft "voor" minstens zo lang staan
+const HERO_START = 900; // ms after the page opens: the title is mostly in place by then
+const HERO_MIN_BEFORE = 600; // the sharp "before" stays on screen at least this long before the transition
 
 function imageReady(img: HTMLImageElement): Promise<void> {
-  const loaded = img.complete
-    ? Promise.resolve()
-    : new Promise<void>((resolve) => {
-        img.addEventListener('load', () => resolve(), { once: true });
-        img.addEventListener('error', () => resolve(), { once: true });
-      });
-  return loaded.then(() => img.decode().catch(() => undefined));
+  return new Promise<void>((resolve) => {
+    img.addEventListener('load', () => resolve(), { once: true });
+    img.addEventListener('error', () => resolve(), { once: true });
+    // Already loaded (or failed)? Then right away. A lazy image that is not loading yet does not count.
+    if (img.complete && (img.naturalWidth > 0 || img.loading !== 'lazy')) resolve();
+  }).then(() => img.decode().catch(() => undefined));
 }
 
 function initHeroReveal() {
   const media = document.querySelector<HTMLElement>('[data-before-after]');
-  if (!media || !document.documentElement.classList.contains('js')) return;
+  const before = media?.querySelector<HTMLImageElement>('img[data-hero-before]');
+  const after = media?.querySelector<HTMLImageElement>('img[data-hero-after]');
+  if (!media || !before || !after || !document.documentElement.classList.contains('js')) return;
 
-  const start = () => {
-    const wait = Math.max(HERO_START - performance.now(), HERO_MIN_BEFORE);
+  // A background tab only counts from the moment it is actually looked at.
+  let visibleAt = document.visibilityState === 'visible' ? 0 : -1;
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && visibleAt < 0) visibleAt = performance.now();
+  });
+
+  // If "before" was already on screen before this script started (cache, or the script came late),
+  // the pause does not start again from now: only HERO_START applies.
+  const beforeWasShown = before.complete && before.naturalWidth > 0;
+  let beforeAt = 0;
+  const schedule = () => {
+    if (visibleAt < 0) {
+      document.addEventListener('visibilitychange', schedule, { once: true });
+      return;
+    }
+    const now = performance.now();
+    const wait = Math.max(HERO_START - now, Math.max(beforeAt, visibleAt) + HERO_MIN_BEFORE - now, 0);
     window.setTimeout(() => media.classList.add('is-revealing'), wait);
   };
 
-  Promise.all(Array.from(media.querySelectorAll('img'), imageReady)).then(() => {
-    // In een achtergrondtabblad wachten tot de pagina echt bekeken wordt.
-    if (document.visibilityState === 'visible') start();
-    else document.addEventListener('visibilitychange', start, { once: true });
-  });
+  imageReady(before)
+    .then(() => {
+      if (!beforeWasShown) beforeAt = performance.now();
+      const afterReady = imageReady(after); // listen first…
+      // …then let "after" load. Lazy loading alone is not enough: Chrome never loads an image that is
+      // fully clipped away, so it is switched to eager explicitly.
+      after.loading = 'eager';
+      media.classList.add('has-after');
+      return afterReady;
+    })
+    .then(schedule);
 }
 
-/* ---------- Contactformulier (demo: valideert, verstuurt niets) ---------- */
+/* ---------- Contact form (demo: validates, sends nothing) ---------- */
 type Rule = (value: string, field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) => string | null;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const rules: Record<string, Rule> = {
-  naam: (v) => (v.trim().length < 2 ? 'Please enter your name.' : null),
+  name: (v) => (v.trim().length < 2 ? 'Please enter your name.' : null),
   email: (v) => {
     if (!v.trim()) return 'Please enter your email address.';
     return EMAIL_RE.test(v.trim()) ? null : "This email address doesn't look right. Please check it.";
   },
-  telefoon: (v) => {
+  phone: (v) => {
     if (!v.trim()) return 'Please enter your phone number.';
     const digits = v.replace(/\D/g, '');
     const allowed = /^[+\d\s().\/-]+$/.test(v.trim());
     return allowed && digits.length >= 9 && digits.length <= 15
       ? null
-      : 'Please enter a valid phone number, including the country code (for example +32 4xx xx xx xx).';
+      : 'Please enter a valid phone number, including the country code.';
   },
-  dienst: (v) => (v ? null : 'Choose the service that best fits your question.'),
-  omschrijving: (v) => {
+  service: (v) => (v ? null : 'Choose the service that best fits your question.'),
+  description: (v) => {
     if (!v.trim()) return 'Please describe your project briefly.';
     return v.trim().length < 20 ? 'Please add a little more detail (at least 20 characters).' : null;
   },
@@ -332,7 +334,7 @@ function initForm() {
       invalid[0].focus();
       return;
     }
-    // Er is nog geen verzendservice gekoppeld: geen succesmelding tonen.
+    // No sending service is connected yet: never show a success message.
     if (status) {
       const text = status.querySelector('p');
       if (text) {
@@ -347,7 +349,7 @@ function initForm() {
 initReveal();
 initHeroReveal();
 initMenu();
+initNavMenus();
 initHeader();
-initServicesLinks();
-initActiveNav();
+initServicesIndex();
 initForm();

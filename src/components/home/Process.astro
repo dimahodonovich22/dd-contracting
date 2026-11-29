@@ -2,19 +2,19 @@
 import SectionHead from '../SectionHead.astro';
 import Icon from '../Icon.astro';
 import { process } from '../../data/home';
-import { primaryCta } from '../../data/site';
+import { primaryCta, homeFormAnchor } from '../../data/site';
 ---
 
-<section id="werkwijze" class="section section--subtle" aria-labelledby="werkwijze-title">
+<section id="how-we-work" class="section" aria-labelledby="how-we-work-title">
   <div class="container">
     <SectionHead
-      id="werkwijze-title"
+      id="how-we-work-title"
       eyebrow={process.eyebrow}
       title={process.title}
       titleMuted={process.titleMuted}
       lead={process.lead}
     >
-      <a slot="aside" class="link-arrow" href={primaryCta.href}>
+      <a slot="aside" class="link-arrow" href={homeFormAnchor}>
         <span class="link-arrow__label">{primaryCta.label}</span>
         <Icon name="arrow-right" />
       </a>
@@ -64,7 +64,7 @@ import { primaryCta } from '../../data/site';
     border-top: 1px solid var(--border-strong);
   }
 
-  /* Gouden accent op de lijn boven elke stap. */
+  /* Gold accent on the line above each step. */
   .step::before {
     content: '';
     position: absolute;

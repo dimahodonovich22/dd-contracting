@@ -2,10 +2,10 @@
 import { defineConfig } from 'astro/config';
 
 /*
- * Voorvertoning op GitHub Pages (https://dimahodonovich22.github.io/dd-contracting/).
- * Enkel bij een build met GITHUB_PAGES=true; lokaal blijft de site op "/".
- * TODO: `site` instellen op het definitieve domein van DD Contracting zodra dat bevestigd is
- * (nodig voor canonical-URL's, Open Graph en een sitemap).
+ * Preview on GitHub Pages (https://dimahodonovich22.github.io/dd-contracting/).
+ * Only for a build with GITHUB_PAGES=true; locally the site stays at "/".
+ * TODO: set `site` to DD Contracting's final domain once it is confirmed
+ * (needed for canonical URLs, Open Graph and a sitemap).
  */
 const pages = process.env.GITHUB_PAGES === 'true';
 

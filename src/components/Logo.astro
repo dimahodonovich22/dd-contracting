@@ -1,13 +1,13 @@
 ---
 /**
- * Officieel logo van DD Contracting — aangeleverd op 12-11-2026 via de chat (WebP, 2000 × 620 px).
+ * Official DD Contracting logo, supplied in chat on 12-11-2026 (WebP, 2000 × 620 px).
  *
- *  - src/assets/brand/dd-contracting-logo-origineel.webp: het ontvangen bestand, ongewijzigd.
- *  - src/assets/brand/dd-contracting-logo.png: dezelfde afbeelding met enkel de zwarte achtergrond
- *    transparant gemaakt en de lege buitenmarge weggesneden (1963 × 400 px). Niet hertekend;
- *    verhoudingen ongewijzigd. Bedoeld voor donkere achtergronden.
+ *  - src/assets/brand/dd-contracting-logo-original.webp: the file as received, unchanged.
+ *  - src/assets/brand/dd-contracting-logo.png: the same image with only the black background made
+ *    transparent and the empty outer margin trimmed (1963 × 400 px). Not redrawn; proportions
+ *    unchanged. Meant for dark backgrounds.
  *
- * TODO: vervangen door het originele bronbestand (SVG, of PNG met transparante achtergrond).
+ * TODO: replace with the original source file (SVG, or PNG with a transparent background).
  */
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/dd-contracting-logo.png';
@@ -18,7 +18,7 @@ interface Props {
 
 const { size = 'header' } = Astro.props;
 
-// Grootste weergavebreedte in CSS-pixels; de srcset levert daarvan 1x, 2x en 3x.
+// Largest display width in CSS pixels; the srcset provides 1x, 2x and 3x of it.
 const width = size === 'footer' ? 240 : 160;
 ---
 
@@ -41,7 +41,7 @@ const width = size === 'footer' ? 240 : 160;
     line-height: 0;
   }
 
-  /* Schaalt mee van mobiel (375) naar desktop (1440), zoals in Figma. */
+  /* Scales from mobile (375) to desktop (1440), as in Figma. */
   .logo--header {
     --logo-h: clamp(1.625rem, 1.493rem + 0.5634vw, 2rem);
   }

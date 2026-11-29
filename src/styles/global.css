@@ -105,7 +105,7 @@ main:focus {
   outline: none;
 }
 
-/* ---------- Toegankelijkheid ---------- */
+/* ---------- Accessibility ---------- */
 .visually-hidden {
   position: absolute !important;
   width: 1px;
@@ -182,7 +182,7 @@ main:focus {
   }
 }
 
-/* ---------- Typografie ---------- */
+/* ---------- Typography ---------- */
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -244,7 +244,7 @@ main:focus {
   line-height: 1.57;
 }
 
-/* ---------- Knoppen ---------- */
+/* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -265,7 +265,7 @@ main:focus {
     transform var(--dur-press) var(--ease);
 }
 
-/* Drukfeedback: de knop geeft licht mee onder de vinger of muis. */
+/* Press feedback: the button gives slightly under a finger or mouse. */
 .btn:active {
   transform: scale(0.97);
 }
@@ -332,7 +332,7 @@ main:focus {
   background: rgb(255 255 255 / 0.06);
 }
 
-/* ---------- Link met pijl ---------- */
+/* ---------- Link with arrow ---------- */
 .link-arrow {
   display: inline-flex;
   align-items: center;
@@ -373,11 +373,11 @@ main:focus {
   }
 }
 
-/* ---------- Beweging: verschijnen bij het scrollen ----------
- * [data-reveal] verschijnt één keer wanneer het in beeld komt (scripts/site.ts zet .is-in en --i).
- * Kinderen van [data-reveal-stagger] krijgen automatisch [data-reveal]; elementen die tegelijk
- * in beeld komen, starten 80 ms na elkaar. Enkel actief met JavaScript (html.js).
- * Keyframes met fill-mode "backwards": na afloop gelden de gewone stijlen weer, hover blijft werken.
+/* ---------- Motion: reveal on scroll ----------
+ * [data-reveal] appears once, when it comes into view (scripts/site.ts sets .is-in and --i).
+ * Children of [data-reveal-stagger] get [data-reveal] automatically; elements that come into view
+ * together start 80 ms apart. Only active with JavaScript (html.js).
+ * Keyframes with fill-mode "backwards": afterwards the normal styles apply again, so hover keeps working.
  */
 .js [data-reveal]:not(.is-in) {
   opacity: 0;
@@ -388,7 +388,7 @@ main:focus {
   animation-delay: calc(var(--i, 0) * var(--stagger));
 }
 
-/* Gouden lijn van de eyebrow wordt getekend wanneer de kop verschijnt. */
+/* The eyebrow's gold line is drawn when the heading appears. */
 .eyebrow::before {
   transform-origin: left;
 }
@@ -398,7 +398,7 @@ main:focus {
   animation-delay: calc(var(--i, 0) * var(--stagger) + 150ms);
 }
 
-/* Foto's in kaarten: gordijn van onder naar boven, de foto zelf zakt licht in. */
+/* Photos in cards: a curtain from bottom to top, the photo itself settles slightly. */
 .js .card[data-reveal].is-in .card__media {
   animation: wipe-up var(--dur-hero) var(--ease) backwards;
   animation-delay: calc(var(--i, 0) * var(--stagger) + 60ms);
@@ -409,7 +409,7 @@ main:focus {
   animation-delay: calc(var(--i, 0) * var(--stagger) + 60ms);
 }
 
-/* Werkwijze: gouden accent boven elke stap wordt getekend. */
+/* How we work: the gold accent above each step is drawn. */
 .js .step[data-reveal].is-in::before {
   transform-origin: left;
   animation: draw-x 900ms var(--ease) backwards;
@@ -447,7 +447,7 @@ main:focus {
   }
 }
 
-/* Minder beweging: minder en zachter, niet niets. Alleen fades; geen verplaatsing, schaal of tekenen. */
+/* Reduced motion: less and softer, not nothing. Fades only; no movement, scaling or drawing. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
