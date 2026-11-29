@@ -20,8 +20,10 @@ export const hero = {
   eyebrowShort: 'Specialist contractor · Europe',
   titleLines: ['Built on insight.', 'Delivered with precision.'],
   lead: 'Specialist repair, strengthening and protection of structures — backed by technical research and independent quality control.',
-  image: photos.heroBetonherstel,
-  alt: 'Worker applying repair mortar to a damaged concrete column with exposed reinforcement in a large concrete hall',
+  /** Zelfde kader, twee toestanden: bij het laden schuift "na" van links naar rechts over "voor". */
+  before: photos.heroKolommenVoor,
+  after: photos.heroKolommenNa,
+  alt: 'Concrete columns and beams beneath a raised deck: stained and patched before repair, an even light-grey finish after',
   areas: [
     { label: 'Concrete repair & strengthening', category: 'herstelling-versterking' },
     { label: 'Floors & coatings', category: 'vloeren-coatings' },

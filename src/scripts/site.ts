@@ -223,6 +223,40 @@ function initReveal() {
   root.classList.add('reveal-ready');
 }
 
+/* ---------- Hero: "voor" → "na" (eenmalig bij het laden) ----------
+ * Eerst staat "voor" in beeld. Pas als beide foto's geladen zijn én na een korte pauze krijgt
+ * [data-before-after] .is-revealing en schuift "na" erover (zie components/home/Hero.astro).
+ * Zonder JS, of als het vangnet in <head> .js al weghaalde, staat "na" er meteen.
+ */
+const HERO_START = 1400; // ms na het openen van de pagina: titel en inleiding staan er dan
+const HERO_MIN_BEFORE = 900; // komen de foto's laat binnen, dan blijft "voor" minstens zo lang staan
+
+function imageReady(img: HTMLImageElement): Promise<void> {
+  const loaded = img.complete
+    ? Promise.resolve()
+    : new Promise<void>((resolve) => {
+        img.addEventListener('load', () => resolve(), { once: true });
+        img.addEventListener('error', () => resolve(), { once: true });
+      });
+  return loaded.then(() => img.decode().catch(() => undefined));
+}
+
+function initHeroReveal() {
+  const media = document.querySelector<HTMLElement>('[data-before-after]');
+  if (!media || !document.documentElement.classList.contains('js')) return;
+
+  const start = () => {
+    const wait = Math.max(HERO_START - performance.now(), HERO_MIN_BEFORE);
+    window.setTimeout(() => media.classList.add('is-revealing'), wait);
+  };
+
+  Promise.all(Array.from(media.querySelectorAll('img'), imageReady)).then(() => {
+    // In een achtergrondtabblad wachten tot de pagina echt bekeken wordt.
+    if (document.visibilityState === 'visible') start();
+    else document.addEventListener('visibilitychange', start, { once: true });
+  });
+}
+
 /* ---------- Contactformulier (demo: valideert, verstuurt niets) ---------- */
 type Rule = (value: string, field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) => string | null;
 
@@ -311,6 +345,7 @@ function initForm() {
 }
 
 initReveal();
+initHeroReveal();
 initMenu();
 initHeader();
 initServicesLinks();

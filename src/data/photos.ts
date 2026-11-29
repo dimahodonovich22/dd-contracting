@@ -1,11 +1,15 @@
 /**
  * TIJDELIJKE BEELDEN
- * De hero-afbeelding (heroBetonherstel) werd op 17-11-2026 door de klant aangeleverd via de chat.
+ * Door de klant aangeleverd via de chat: heroBetonherstel (17-11-2026, niet meer in gebruik) en het
+ * paar "voor" / "na" in de hero (29-11-2026; "voor" 1 px links bijgesneden, "na" 1 px rechts, zodat
+ * beide pixel op pixel samenvallen).
  * Alle andere beelden:
  * Rechtenvrije stockfoto's (Unsplash License / Pexels License) als illustratie,
  * tot DD Contracting eigen werfbeelden aanlevert. Dit zijn géén projecten van DD Contracting.
  */
 import heroBetonherstel from '../assets/images/hero-betonherstel.webp';
+import heroKolommenVoor from '../assets/images/hero-kolommen-voor.webp';
+import heroKolommenNa from '../assets/images/hero-kolommen-na.webp';
 import dirBetonherstel from '../assets/images/dir-betonherstel.jpg';
 import dirVloeren from '../assets/images/dir-vloeren.jpg';
 import dirWaterdichting from '../assets/images/dir-waterdichting.jpg';
@@ -21,6 +25,8 @@ import expOnderzoek from '../assets/images/exp-onderzoek.jpg';
 
 export const photos = {
   heroBetonherstel,
+  heroKolommenVoor,
+  heroKolommenNa,
   dirBetonherstel,
   dirVloeren,
   dirWaterdichting,
@@ -38,6 +44,8 @@ export const photos = {
 /** Herkomst van de tijdelijke beelden — handig om ze later gericht te vervangen. */
 export const photoSources: Record<keyof typeof photos, string> = {
   heroBetonherstel: 'Aangeleverd door de klant (chat, 17-11-2026)',
+  heroKolommenVoor: 'Aangeleverd door de klant (chat, 29-11-2026)',
+  heroKolommenNa: 'Aangeleverd door de klant (chat, 29-11-2026)',
   dirBetonherstel: 'https://unsplash.com/photos/x_eqQqnMCsU',
   dirVloeren: 'https://unsplash.com/photos/4yCaHDEfgfk',
   dirWaterdichting: 'https://www.pexels.com/photo/38510717/',

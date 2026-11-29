@@ -3,21 +3,36 @@ import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { hero } from '../../data/home';
 import { primaryCta } from '../../data/site';
+
+// "Voor" en "na" krijgen exact dezelfde bronnen en uitsnede, zodat de constructie stil blijft staan.
+const widths = [640, 960, 1280, hero.before.width];
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__media">
-    <Picture
-      src={hero.image}
-      alt={hero.alt}
-      widths={[640, 960, 1280, 1680, 1915]}
-      sizes="100vw"
-      formats={['avif', 'webp']}
-      loading="eager"
-      fetchpriority="high"
-      class="hero__img"
-    />
+  <div class="hero__media" data-before-after>
+    <div class="hero__photos">
+      <Picture
+        src={hero.before}
+        alt=""
+        widths={widths}
+        sizes="100vw"
+        formats={['avif', 'webp']}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="hero__after">
+        <Picture
+          src={hero.after}
+          alt={hero.alt}
+          widths={widths}
+          sizes="100vw"
+          formats={['avif', 'webp']}
+          loading="eager"
+        />
+      </div>
+    </div>
     <div class="hero__shade" aria-hidden="true"></div>
+    <div class="hero__seam" aria-hidden="true"></div>
   </div>
 
   <div class="hero__inner container">
@@ -84,42 +99,55 @@ import { primaryCta } from '../../data/site';
     }
   }
 
-  .hero__media {
+  .hero__media,
+  .hero__photos,
+  .hero__after {
     position: absolute;
     inset: 0;
   }
 
   .hero__media :global(picture),
   .hero__media :global(img) {
+    display: block;
     width: 100%;
     height: 100%;
   }
 
-  /* De vakman staat rechts in de foto; de tekst valt over de lege hal. */
+  /* Eén regel voor beide foto's: zelfde uitsnede, dus "voor" en "na" vallen precies samen.
+   * De zware kolom staat rechts in beeld; de tekst valt over de rij kolommen links. */
   .hero__media :global(img) {
     object-fit: cover;
-    object-position: 86% 50%;
+    object-position: 62% 50%;
   }
 
   @media (min-width: 64rem) {
     .hero__media :global(img) {
-      object-position: 90% 50%;
+      object-position: 72% 50%;
     }
   }
 
-  /* Hele foto verdonkerd (wens klant), extra verloop links achter de tekst en onderaan. */
+  /* Hele foto verdonkerd (wens klant), extra verloop links achter de tekst en onderaan.
+   * Afgesteld op de lichtste toestand ("na", witte kolommen): ook de grijze inleiding haalt
+   * dan ≥ 4,5:1 tegen de lichtste plekken erachter. Rechts blijft de grote kolom helder genoeg
+   * om de verandering te zien. */
   .hero__shade {
     position: absolute;
     inset: 0;
     background:
       linear-gradient(180deg, rgb(5 5 5 / 0) 40%, rgb(5 5 5 / 0.6) 100%),
-      rgb(5 5 5 / 0.55);
+      rgb(5 5 5 / 0.68);
   }
 
+  /* De inleiding eindigt rond 44rem van links; op smallere desktops is dat meer dan 45%. */
   @media (min-width: 64rem) {
     .hero__shade {
       background:
-        linear-gradient(90deg, rgb(5 5 5 / 0.6) 0%, rgb(5 5 5 / 0) 62%),
+        linear-gradient(
+          90deg,
+          rgb(5 5 5 / 0.7) 0%,
+          rgb(5 5 5 / 0.62) max(45%, 44rem),
+          rgb(5 5 5 / 0) max(75%, 62rem)
+        ),
         linear-gradient(180deg, rgb(5 5 5 / 0) 50%, rgb(5 5 5 / 0.6) 100%),
         rgb(5 5 5 / 0.42);
     }
@@ -252,9 +280,11 @@ import { primaryCta } from '../../data/site';
 
   /* ---------- Openingssequentie (eenmalig bij het laden) ----------
    * 1. foto zakt rustig in  2. gouden lijn + eyebrow  3. titelregels schuiven uit hun masker
-   * 4. inleiding en knoppen  5. lijnen boven de vakgebieden worden van links getekend.
+   * 4. inleiding en knoppen  5. lijnen boven de vakgebieden worden van links getekend
+   * 6. na een pauze schuift "na" van links naar rechts over "voor" (start via scripts/site.ts,
+   *    pas als beide foto's geladen zijn).
    */
-  .hero__media :global(img) {
+  .hero__photos {
     animation: hero-settle 2000ms var(--ease) backwards;
   }
 
@@ -291,6 +321,46 @@ import { primaryCta } from '../../data/site';
     animation-delay: calc(780ms + var(--a) * 90ms);
   }
 
+  /* ---------- "Voor" → "na" ----------
+   * Zonder JS staat "na" er gewoon. Met JS is "na" eerst weggeknipt; .is-revealing laat de grens
+   * van links naar rechts lopen. De gouden naad loopt in dezelfde tijd en curve mee: het spoor is
+   * even breed als de hero en de lijn zit op zijn rechterrand, dus translateX(-100% → 0) valt
+   * samen met inset(0 100% 0 0 → 0). Ease-in-out: de grens beweegt van A naar B over het beeld.
+   */
+  .hero {
+    --wipe-dur: 2600ms;
+    --wipe-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  :global(.js) .hero__after {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .hero__media.is-revealing .hero__after {
+    animation: hero-wipe var(--wipe-dur) var(--wipe-ease) forwards;
+  }
+
+  .hero__seam {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(-100%, 0, 0);
+  }
+
+  .hero__seam::after {
+    content: '';
+    position: absolute;
+    inset: 0 -1px 0 auto;
+    width: 2px;
+    background: var(--gold);
+    box-shadow: 0 0 1.5rem 0.125rem rgb(217 164 65 / 0.45);
+  }
+
+  .hero__media.is-revealing .hero__seam {
+    animation: hero-seam var(--wipe-dur) var(--wipe-ease) both;
+  }
+
   /* ---------- Parallax bij het scrollen: foto blijft achter, tekst wijkt ---------- */
   @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
@@ -310,7 +380,7 @@ import { primaryCta } from '../../data/site';
 
   /* Minder beweging: alleen zachte fades, geen verplaatsing of schaal. */
   @media (prefers-reduced-motion: reduce) {
-    .hero__media :global(img),
+    .hero__photos,
     .hero .eyebrow::before,
     .hero__areas a::before {
       animation: none;
@@ -322,6 +392,50 @@ import { primaryCta } from '../../data/site';
     .hero__area-num,
     .hero__area-name {
       animation-name: hero-fade;
+    }
+
+    /* "Na" vloeit zacht over "voor", zonder bewegende grens. */
+    :global(.js) .hero__after {
+      clip-path: none;
+      opacity: 0;
+    }
+
+    .hero__media.is-revealing .hero__after {
+      animation: hero-appear 1200ms ease-in-out forwards;
+    }
+
+    .hero__seam {
+      display: none;
+    }
+  }
+
+  @keyframes hero-wipe {
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  /* transform staat alleen op 0% en 100%, zodat de naad over de hele duur dezelfde curve volgt. */
+  @keyframes hero-seam {
+    0% {
+      opacity: 0;
+      transform: translate3d(-100%, 0, 0);
+    }
+
+    6%,
+    88% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes hero-appear {
+    to {
+      opacity: 1;
     }
   }
 
