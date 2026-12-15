@@ -42,8 +42,18 @@ import signImpactDamage from '../assets/images/sign-impact-damage.webp';
  */
 export { default as heroColumnsBeforePlaceholder } from '../assets/images/hero-columns-before-placeholder.webp?inline';
 export { default as heroCarParkFloorBeforePlaceholder } from '../assets/images/hero-car-park-floor-before-placeholder.webp?inline';
-/** The same for a single header photo (168×72, same aspect ratio as the photo). */
+/** The same for single header photos (same aspect ratio as each photo). */
 export { default as workerColumnRepairPlaceholder } from '../assets/images/worker-column-repair-placeholder.webp?inline';
+export { default as workConcreteStructuresPlaceholder } from '../assets/images/work-concrete-structures-placeholder.webp?inline';
+export { default as signRustStainsCracksPlaceholder } from '../assets/images/sign-rust-stains-cracks-placeholder.webp?inline';
+export { default as areaSteelPlaceholder } from '../assets/images/area-steel-placeholder.webp?inline';
+export { default as workCarParkFloorPlaceholder } from '../assets/images/work-car-park-floor-placeholder.webp?inline';
+export { default as areaFloorsCoatingsPlaceholder } from '../assets/images/area-floors-coatings-placeholder.webp?inline';
+export { default as areaWaterproofingPlaceholder } from '../assets/images/area-waterproofing-placeholder.webp?inline';
+export { default as workFacadePlaceholder } from '../assets/images/work-facade-placeholder.webp?inline';
+export { default as heroCarParkFloorAfterPlaceholder } from '../assets/images/hero-car-park-floor-after-placeholder.webp?inline';
+export { default as approachInspectionPlaceholder } from '../assets/images/approach-inspection-placeholder.webp?inline';
+export { default as areaResearchPlaceholder } from '../assets/images/area-research-placeholder.webp?inline';
 
 export const photos = {
   workerColumnRepair,
