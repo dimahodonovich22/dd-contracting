@@ -1,0 +1,64 @@
+---
+/** Short title with a list of items, each behind a gold check mark (what to send with a request). */
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  items: string[];
+}
+
+const { title, items } = Astro.props;
+---
+
+<div class="checklist">
+  <h3 class="h4">{title}</h3>
+  <ul role="list">
+    {
+      items.map((item) => (
+        <li>
+          <span class="checklist__mark" aria-hidden="true">
+            <Icon name="check" />
+          </span>
+          {item}
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .checklist {
+    display: grid;
+    gap: var(--space-16);
+    padding-top: var(--space-32);
+    border-top: 1px solid var(--border-strong);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-16);
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    color: var(--text-secondary);
+  }
+
+  .checklist__mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--gold);
+    color: var(--text-primary);
+  }
+
+  .checklist__mark :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+</style>

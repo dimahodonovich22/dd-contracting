@@ -1,0 +1,145 @@
+---
+/**
+ * Main section of the contact page: the form first, so nobody has to scroll past text to reach it.
+ * Beside it (below it on narrow screens): what happens after sending, what to send, and the direct
+ * contact details once site.contact is filled in.
+ */
+import ContactForm from '../ContactForm.astro';
+import Checklist from '../Checklist.astro';
+import { contactPage } from '../../data/contact-page';
+import { site } from '../../data/site';
+
+const { next, checklist, direct } = contactPage;
+const { phone, email, address } = site.contact;
+---
+
+<section id="contact" class="section section--subtle request" aria-label="Project request">
+  <div class="container request__grid">
+    <div class="request__form" data-reveal>
+      <ContactForm heading="h2" showNext={false} />
+    </div>
+
+    <div class="request__aside" data-reveal>
+      <div class="request__next">
+        <h2 class="h3">{next.title}</h2>
+        <ol role="list">
+          {
+            next.steps.map((step, i) => (
+              <li>
+                <span class="request__num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 class="h4">{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <Checklist title={checklist.title} items={checklist.items} />
+
+      {
+        (phone || email || address) && (
+          <div class="request__direct">
+            <h3 class="h4">{direct.title}</h3>
+            <ul role="list">
+              {phone && (
+                <li>
+                  <a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a>
+                </li>
+              )}
+              {email && (
+                <li>
+                  <a href={`mailto:${email}`}>{email}</a>
+                </li>
+              )}
+              {address && <li>{address}</li>}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Half the usual space above: the header is low on this page, and the form should show right away. */
+  .request {
+    padding-top: calc(var(--section-y) / 2);
+  }
+
+  .section > .request__grid {
+    gap: var(--head-gap);
+  }
+
+  @media (min-width: 64rem) {
+    .section > .request__grid {
+      grid-template-columns: minmax(0, 1fr) 27rem;
+      align-items: start;
+      gap: var(--space-64);
+    }
+
+    /* Level with the title inside the form card. */
+    .request__aside {
+      padding-top: var(--panel-pad);
+    }
+  }
+
+  .request__aside {
+    display: grid;
+    gap: var(--space-40);
+  }
+
+  .request__next {
+    display: grid;
+    gap: var(--space-24);
+  }
+
+  .request__next ol {
+    display: grid;
+    gap: var(--space-24);
+  }
+
+  .request__next li {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+
+  .request__next li > div {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .request__next p {
+    color: var(--text-secondary);
+  }
+
+  .request__num {
+    font-size: var(--fs-small);
+    font-weight: 500;
+    line-height: 1.75rem;
+    color: var(--gold-deep);
+  }
+
+  .request__direct {
+    display: grid;
+    gap: var(--space-16);
+    padding-top: var(--space-32);
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .request__direct ul {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .request__direct a {
+    display: inline-block;
+    padding-block: var(--space-8);
+    font-weight: 500;
+  }
+</style>

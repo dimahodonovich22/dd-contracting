@@ -39,29 +39,30 @@ const servicePages: Record<string, ServicePageData> = {
 
 /**
  * Questions that apply to every service page, answered without facts we do not have (no durations,
- * prices, guarantees or references). Kept short: they are the same on all pages.
+ * prices, guarantees or references). Kept short: they are the same on all pages. The contact page uses
+ * some of them too.
  */
-const commonFaq: FaqItem[] = [
-  {
+export const commonQuestions = {
+  inUse: {
     question: 'Can the building stay in use during the work?',
     answer:
       'Often it can. Before we start, we agree with you which areas have to close and when, and we split the work into phases where that helps.',
   },
-  {
+  cost: {
     question: 'What will it cost?',
     answer:
       'That depends on the extent of the work, the method and how easily we can reach it. After a site visit, and measurements where needed, you receive a technical proposal with a quotation.',
   },
-  {
+  toStart: {
     question: 'What do you need from me to start?',
     answer:
       'The location, a short description and a few photos are enough for a first conversation. Plans or earlier reports help, if you have them.',
   },
-  {
+  where: {
     question: 'Where do you work?',
     answer: 'We take on projects across Europe.',
   },
-];
+} satisfies Record<string, FaqItem>;
 
 /** Labels shared by all service pages. */
 export const servicePageCopy = {
@@ -145,7 +146,7 @@ export function getServicePage(slug: string): ServicePage {
     service,
     area,
     audiences: [owners, contractors, industry].map((text, i) => ({ title: intro.audiences[i].title, text })),
-    faq: [...data.faq, ...commonFaq],
+    faq: [...data.faq, ...Object.values(commonQuestions)],
     siblings: area.services
       .filter((s) => s.slug !== slug)
       .map((s) => ({ service: s, areaName: area.name, text: s.description })),

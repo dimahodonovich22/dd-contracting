@@ -5,14 +5,18 @@ import { serviceAreas } from '../data/services';
 interface Props {
   /** Slug of a service to select in advance (on that service's own page). */
   service?: string;
+  /** Heading level of the form title: h2 where the form has no section title above it (contact page). */
+  heading?: 'h2' | 'h3';
+  /** The line above the button about what happens next; off where the page explains it beside the form. */
+  showNext?: boolean;
 }
 
-const { service: selected } = Astro.props;
+const { service: selected, heading: Heading = 'h3', showNext = true } = Astro.props;
 ---
 
 <form class="form" novalidate data-contact-form aria-labelledby="form-title">
   <div class="form__head">
-    <h3 id="form-title" class="h3">Tell us about your project</h3>
+    <Heading id="form-title" class="h3">Tell us about your project</Heading>
     <p class="form__required small"><span aria-hidden="true">*</span> required field</p>
   </div>
 
@@ -128,10 +132,14 @@ const { service: selected } = Astro.props;
 
   <div class="form__foot">
     {/* What happens next. No response time until DD Contracting confirms one. */}
-    <p class="form__next">
-      <strong>What happens next?</strong> We read your request, get back to you to discuss it, and agree with you whether a site
-      visit is needed.
-    </p>
+    {
+      showNext && (
+        <p class="form__next">
+          <strong>What happens next?</strong> We read your request, get back to you to discuss it, and agree with you whether a
+          site visit is needed.
+        </p>
+      )
+    }
     <button class="btn btn--gold btn--lg form__submit" type="submit">
       Send request
       <Icon name="arrow-right" />

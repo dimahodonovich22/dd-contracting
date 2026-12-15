@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import RequestSection from '../components/contact/RequestSection.astro';
+import FaqSection from '../components/services/FaqSection.astro';
+import { contactPage } from '../data/contact-page';
+import { routes } from '../data/site';
+
+const { meta, hero, faq } = contactPage;
+---
+
+<!--
+  Contact: the form right below a low header → a few questions people have before they get in touch.
+  Backgrounds: dark header, then cream and white; the footer is dark.
+-->
+<BaseLayout title={meta.title} description={meta.description} formOnPage>
+  <PageHero
+    eyebrow={hero.eyebrow}
+    title={hero.title}
+    titleMuted={hero.titleMuted}
+    lead={hero.lead}
+    breadcrumbs={[{ label: 'Home', href: routes.home }, { label: hero.eyebrow }]}
+    image={hero.image}
+    placeholder={hero.placeholder}
+    alt={hero.alt}
+    position={hero.position}
+    positionWide={hero.positionWide}
+    brightTop={hero.brightTop}
+    compact
+  />
+  <RequestSection />
+  <FaqSection items={faq} />
+</BaseLayout>

@@ -34,6 +34,8 @@ interface Props {
   positionWide?: string;
   /** For a photo with a bright sky or lamps at the top: extra darkening at the top on narrow screens, behind the breadcrumb. */
   brightTop?: boolean;
+  /** Only as tall as its text, also on desktops: for a page where the content below matters most. */
+  compact?: boolean;
 }
 
 const {
@@ -49,6 +51,7 @@ const {
   position = '50% 50%',
   positionWide = position,
   brightTop = false,
+  compact = false,
 } = Astro.props;
 
 const widths = image ? [640, 960, 1280, 1680].filter((w) => w < image.width).concat(image.width) : [];
@@ -58,7 +61,7 @@ const hasNote = Astro.slots.has('note');
 const reveal = Boolean(image && after && placeholder);
 ---
 
-<section class="page-hero" aria-labelledby="page-title" style={`--photo-pos:${position};--photo-pos-wide:${positionWide}`}>
+<section class:list={['page-hero', { 'page-hero--compact': compact }]} aria-labelledby="page-title" style={`--photo-pos:${position};--photo-pos-wide:${positionWide}`}>
   {
     reveal && image && after && placeholder && (
       <BeforeAfter
@@ -160,6 +163,10 @@ const reveal = Boolean(image && after && placeholder);
     .page-hero__content {
       align-self: center;
     }
+  }
+
+  .page-hero.page-hero--compact {
+    min-height: 0;
   }
 
   .page-hero__media,
