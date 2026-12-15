@@ -300,17 +300,9 @@ main:focus {
   color: var(--text-primary);
 }
 
-.btn--gold:hover {
-  background: var(--gold-light);
-}
-
 .btn--dark {
   background: var(--bg-inverse);
   color: var(--text-on-dark);
-}
-
-.btn--dark:hover {
-  background: #222;
 }
 
 .btn--outline {
@@ -318,18 +310,31 @@ main:focus {
   color: var(--text-primary);
 }
 
-.btn--outline:hover {
-  border-color: var(--text-primary);
-}
-
 .btn--outline-dark {
   border-color: var(--border-on-dark);
   color: var(--text-on-dark);
 }
 
-.btn--outline-dark:hover {
-  border-color: var(--text-on-dark);
-  background: rgb(255 255 255 / 0.06);
+
+/* Only with a real pointer: on a touch screen :hover sticks after a tap, and the button would keep the
+ * lighter colour until the next tap elsewhere. */
+@media (hover: hover) and (pointer: fine) {
+  .btn--gold:hover {
+    background: var(--gold-light);
+  }
+
+  .btn--dark:hover {
+    background: #222;
+  }
+
+  .btn--outline:hover {
+    border-color: var(--text-primary);
+  }
+
+  .btn--outline-dark:hover {
+    border-color: var(--text-on-dark);
+    background: rgb(255 255 255 / 0.06);
+  }
 }
 
 /* ---------- Link with arrow ---------- */
