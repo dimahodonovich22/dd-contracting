@@ -1,0 +1,119 @@
+---
+/**
+ * "Who does what" on the about page: the four steps of a project, each with what we do and what we need
+ * from the client. Same line style as "How a project unfolds" on the homepage.
+ */
+import SectionHead from '../SectionHead.astro';
+import Icon from '../Icon.astro';
+import { aboutPage } from '../../data/about-page';
+
+const { roles } = aboutPage;
+---
+
+<section id="how-we-work" class="section" aria-labelledby="roles-title">
+  <div class="container">
+    <SectionHead
+      id="roles-title"
+      eyebrow={roles.eyebrow}
+      title={roles.title}
+      titleMuted={roles.titleMuted}
+      titleBreak
+      lead={roles.lead}
+    >
+      <a slot="aside" class="link-arrow" href={roles.link.href}>
+        <span class="link-arrow__label">{roles.link.label}</span>
+        <Icon name="arrow-right" />
+      </a>
+    </SectionHead>
+
+    <ol class="roles" role="list" data-reveal-stagger>
+      {
+        roles.steps.map((step, i) => (
+          <li class="role">
+            <div class="role__head">
+              <span class="role__num">
+                <span class="visually-hidden">Step </span>
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 class="h4">{step.title}</h3>
+            </div>
+            <div class="role__part">
+              <p class="role__label">{roles.weLabel}</p>
+              <p>{step.we}</p>
+            </div>
+            <div class="role__part role__part--you">
+              <p class="role__label">{roles.youLabel}</p>
+              <p>{step.you}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .roles {
+    display: grid;
+    gap: var(--grid-gap);
+  }
+
+  .role {
+    display: grid;
+    align-content: start;
+    gap: var(--space-24);
+    padding: var(--card-pad);
+    border-radius: var(--radius-lg);
+    background: var(--card-bg);
+  }
+
+  .role__head {
+    display: grid;
+    align-content: start;
+    gap: var(--space-12);
+  }
+
+  .role__num {
+    font-size: var(--fs-small);
+    font-weight: 500;
+    color: var(--gold-deep);
+  }
+
+  .role__part {
+    display: grid;
+    align-content: start;
+    gap: var(--space-8);
+    color: var(--text-secondary);
+  }
+
+  .role__part--you {
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .role__label {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  /* Cards side by side share their rows (subgrid), so "what we do" and "what we need from you" each
+   * start on one line across the row. */
+  @media (min-width: 48rem) {
+    .roles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .role {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: var(--space-24);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .roles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -315,7 +315,6 @@ main:focus {
   color: var(--text-on-dark);
 }
 
-
 /* Only with a real pointer: on a touch screen :hover sticks after a tap, and the button would keep the
  * lighter colour until the next tap elsewhere. */
 @media (hover: hover) and (pointer: fine) {

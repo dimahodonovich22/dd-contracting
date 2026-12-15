@@ -1,0 +1,63 @@
+---
+/** "Who we work for": the three client groups side by side, each with a short text (homepage, about page). */
+interface Props {
+  label: string;
+  items: { title: string; text: string }[];
+}
+
+const { label, items } = Astro.props;
+---
+
+<div class="audiences">
+  <h3 class="audiences__label" data-reveal>{label}</h3>
+  <ul class="audiences__list" role="list" data-reveal-stagger>
+    {
+      items.map((item) => (
+        <li class="audience">
+          <h4 class="h4">{item.title}</h4>
+          <p>{item.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .audiences {
+    display: grid;
+    gap: var(--space-24);
+  }
+
+  /* Same small caps label as the line above a card, so it reads as a caption, not a heading. */
+  .audiences__label {
+    font-size: var(--fs-eyebrow);
+    font-weight: 600;
+    line-height: 1.33;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .audiences__list {
+    display: grid;
+    gap: var(--space-32) var(--grid-gap);
+  }
+
+  .audience {
+    display: grid;
+    align-content: start;
+    gap: var(--space-12);
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .audience p {
+    color: var(--text-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .audiences__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

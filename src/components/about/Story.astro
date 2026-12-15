@@ -1,0 +1,100 @@
+---
+/** "Who we are" on the about page: a portrait photo beside the story, and the client groups below. */
+import { Picture } from 'astro:assets';
+import Icon from '../Icon.astro';
+import AudienceList from '../AudienceList.astro';
+import { aboutPage } from '../../data/about-page';
+
+const { story, audiences } = aboutPage;
+---
+
+<section id="who-we-are" class="section" aria-labelledby="story-title">
+  <div class="container">
+    <div class="story">
+      <div class="story__media" data-reveal>
+        <Picture
+          src={story.image}
+          alt={story.alt}
+          widths={[480, 720, 960, 1280]}
+          sizes="(min-width: 64rem) 520px, 100vw"
+          formats={['avif', 'webp']}
+        />
+      </div>
+
+      <div class="story__text" data-reveal-stagger>
+        <p class="eyebrow">{story.eyebrow}</p>
+        <h2 id="story-title" class="h2">
+          {story.title}<br /><span class="muted">{story.titleMuted}</span>
+        </h2>
+        <p class="lead">{story.lead}</p>
+        {story.paragraphs.map((text) => <p class="story__body">{text}</p>)}
+        <a class="link-arrow" href={story.link.href}>
+          <span class="link-arrow__label">{story.link.label}</span>
+          <Icon name="arrow-right" />
+        </a>
+      </div>
+    </div>
+
+    <AudienceList label={audiences.label} items={audiences.items} />
+  </div>
+</section>
+
+<style>
+  .story {
+    display: grid;
+    gap: var(--head-gap);
+  }
+
+  .story__media {
+    height: clamp(18rem, 11.479rem + 27.8vw, 30rem);
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+  }
+
+  .story__media :global(picture),
+  .story__media :global(img) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .story__media :global(img) {
+    object-fit: cover;
+    object-position: 45% 50%;
+  }
+
+  .story__text {
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    gap: var(--space-24);
+  }
+
+  .story__body {
+    max-width: 42rem;
+    color: var(--text-secondary);
+  }
+
+  /* Desktop: photo on the left, at the full height of the text. */
+  @media (min-width: 64rem) {
+    .story {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-64);
+    }
+
+    .story__media {
+      height: auto;
+      min-height: 36rem;
+    }
+  }
+
+  /* The photo is revealed like the card photos: a curtain from bottom to top. */
+  :global(.js) .story__media:global([data-reveal].is-in) {
+    animation: wipe-up var(--dur-hero) var(--ease) backwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .story__media:global([data-reveal].is-in) {
+      animation-name: reveal-fade;
+    }
+  }
+</style>

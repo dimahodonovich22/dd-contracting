@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Story from '../components/about/Story.astro';
+import Principles from '../components/about/Principles.astro';
+import Roles from '../components/about/Roles.astro';
+import Contact from '../components/home/Contact.astro';
+import { aboutPage } from '../data/about-page';
+import { routes } from '../data/site';
+
+const { meta, hero } = aboutPage;
+---
+
+<!--
+  About: who we are and who we work for → what to expect from us → who does what → start a project.
+  Backgrounds: dark header, then white, cream, white, cream; the footer is dark.
+-->
+<BaseLayout title={meta.title} description={meta.description} formOnPage>
+  <PageHero
+    eyebrow={hero.eyebrow}
+    title={hero.title}
+    titleMuted={hero.titleMuted}
+    lead={hero.lead}
+    breadcrumbs={[{ label: 'Home', href: routes.home }, { label: hero.eyebrow }]}
+    image={hero.image}
+    placeholder={hero.placeholder}
+    alt={hero.alt}
+    position={hero.position}
+    positionWide={hero.positionWide}
+  >
+    <Fragment slot="actions">
+      <a class="btn btn--gold btn--lg" href={hero.primary.href}>
+        {hero.primary.label}
+        <Icon name="arrow-right" />
+      </a>
+      <a class="btn btn--outline-dark btn--lg" href={hero.secondary.href}>{hero.secondary.label}</a>
+    </Fragment>
+  </PageHero>
+  <Story />
+  <Principles />
+  <Roles />
+  <Contact />
+</BaseLayout>

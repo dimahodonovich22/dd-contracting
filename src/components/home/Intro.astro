@@ -1,5 +1,6 @@
 ---
 import Icon from '../Icon.astro';
+import AudienceList from '../AudienceList.astro';
 import { intro } from '../../data/home';
 ---
 
@@ -21,19 +22,7 @@ import { intro } from '../../data/home';
         </a>
       </div>
 
-      <div class="intro__audiences">
-        <h3 class="intro__label" data-reveal>{intro.audienceLabel}</h3>
-        <ul class="intro__list" role="list" data-reveal-stagger>
-          {
-            intro.audiences.map((a) => (
-              <li class="intro__audience">
-                <h4 class="h4">{a.title}</h4>
-                <p>{a.text}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
+      <AudienceList label={intro.audienceLabel} items={intro.audiences} />
     </div>
   </div>
 </section>
@@ -59,44 +48,6 @@ import { intro } from '../../data/home';
     justify-items: start;
     align-content: start;
     gap: var(--space-24);
-  }
-
-  .intro__audiences {
-    display: grid;
-    gap: var(--space-24);
-  }
-
-  /* Same small caps label as the line above a card, so it reads as a caption, not a heading. */
-  .intro__label {
-    font-size: var(--fs-eyebrow);
-    font-weight: 600;
-    line-height: 1.33;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-
-  .intro__list {
-    display: grid;
-    gap: var(--space-32) var(--grid-gap);
-  }
-
-  .intro__audience {
-    display: grid;
-    align-content: start;
-    gap: var(--space-12);
-    padding-top: var(--space-24);
-    border-top: 1px solid var(--border-strong);
-  }
-
-  .intro__audience p {
-    color: var(--text-muted);
-  }
-
-  @media (min-width: 48rem) {
-    .intro__list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
   }
 
   @media (min-width: 64rem) {

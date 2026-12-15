@@ -1,0 +1,134 @@
+---
+/**
+ * "Our approach" on the about page: the four principles of the homepage, each as a full row with the
+ * reasoning, what the client notices and where to read more. The homepage links here (/about/#approach).
+ */
+import SectionHead from '../SectionHead.astro';
+import Icon from '../Icon.astro';
+import { aboutPage } from '../../data/about-page';
+
+const { approach } = aboutPage;
+---
+
+<section id="approach" class="section section--subtle" aria-labelledby="approach-title">
+  <div class="container">
+    <SectionHead
+      id="approach-title"
+      eyebrow={approach.eyebrow}
+      title={approach.title}
+      titleMuted={approach.titleMuted}
+      titleBreak
+      lead={approach.lead}
+    />
+
+    <ol class="principles" role="list">
+      {
+        approach.principles.map((p, i) => (
+          <li class="principle" data-reveal>
+            <div class="principle__head">
+              <span class="principle__num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 class="h3">{p.title}</h3>
+            </div>
+            <p class="principle__text">{p.text}</p>
+            <div class="principle__result">
+              <p class="principle__label">{approach.resultLabel}</p>
+              <p class="principle__gain">{p.result}</p>
+              <a class="link-arrow" href={p.link.href}>
+                <span class="link-arrow__label">{p.link.label}</span>
+                <Icon name="arrow-right" />
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .principles {
+    display: grid;
+    gap: var(--space-48);
+  }
+
+  .principle {
+    position: relative;
+    display: grid;
+    gap: var(--space-24);
+    padding-top: var(--space-32);
+    border-top: 1px solid var(--border-strong);
+  }
+
+  /* Gold accent on the line above each principle, as on the steps. */
+  .principle::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 2.5rem;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .principle__head {
+    display: grid;
+    align-content: start;
+    gap: var(--space-12);
+  }
+
+  .principle__num {
+    font-size: var(--fs-small);
+    font-weight: 500;
+    color: var(--gold-deep);
+  }
+
+  .principle__text {
+    color: var(--text-secondary);
+  }
+
+  .principle__result {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-8);
+  }
+
+  .principle__label {
+    font-size: var(--fs-eyebrow);
+    font-weight: 600;
+    line-height: 1.33;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .principle__gain {
+    font-weight: 500;
+  }
+
+  /* Tablets: the title above, the reasoning and the result side by side. */
+  @media (min-width: 48rem) {
+    .principle {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-48);
+    }
+
+    .principle__head {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* Desktops: title, reasoning and result in one row; number and label line up with the first line of text. */
+  @media (min-width: 64rem) {
+    .principle {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr);
+      column-gap: var(--space-64);
+    }
+
+    .principle__head {
+      grid-column: auto;
+    }
+  }
+</style>
