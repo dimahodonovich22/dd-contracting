@@ -338,17 +338,23 @@ const rules: Record<string, Rule> = {
     return EMAIL_RE.test(v.trim()) ? null : "This email address doesn't look right. Please check it.";
   },
   phone: (v) => {
-    if (!v.trim()) return 'Please enter your phone number.';
+    // Optional: only checked when something is filled in.
+    if (!v.trim()) return null;
     const digits = v.replace(/\D/g, '');
     const allowed = /^[+\d\s().\/-]+$/.test(v.trim());
     return allowed && digits.length >= 9 && digits.length <= 15
       ? null
       : 'Please enter a valid phone number, including the country code.';
   },
-  service: (v) => (v ? null : 'Choose the service that best fits your question.'),
+  service: (v) => (v ? null : 'Choose a service, or "I\'m not sure yet".'),
   description: (v) => {
-    if (!v.trim()) return 'Please describe your project briefly.';
+    if (!v.trim()) return 'Please tell us briefly what you see or what you need.';
     return v.trim().length < 20 ? 'Please add a little more detail (at least 20 characters).' : null;
+  },
+  files: (_v, field) => {
+    const files = Array.from((field as HTMLInputElement).files ?? []);
+    const wrong = files.find((f) => !f.type.startsWith('image/') && !/\.(pdf|heic|heif)$/i.test(f.name));
+    return wrong ? `"${wrong.name}" is not an image or a PDF. Please choose another file.` : null;
   },
 };
 
@@ -384,7 +390,8 @@ function initForm() {
   fields.forEach((field) => {
     const evt = field instanceof HTMLSelectElement ? 'change' : 'input';
     field.addEventListener(evt, () => {
-      if (attempted || field.getAttribute('aria-invalid') === 'true') validate(field);
+      // A wrong file is reported at once: the visitor has just chosen it.
+      if (attempted || field.type === 'file' || field.getAttribute('aria-invalid') === 'true') validate(field);
       if (status) status.hidden = true;
     });
     field.addEventListener('blur', () => {
@@ -406,7 +413,7 @@ function initForm() {
       const text = status.querySelector('p');
       if (text) {
         text.textContent =
-          'All fields are filled in correctly. This is a demo: the form is not connected yet, so nothing has been sent.';
+          'Everything is filled in correctly. This is a demo: the form is not connected yet, so nothing has been sent.';
       }
       status.hidden = false;
     }

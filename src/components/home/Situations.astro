@@ -1,6 +1,7 @@
 ---
 import SectionHead from '../SectionHead.astro';
 import Icon from '../Icon.astro';
+import CtaBand from '../CtaBand.astro';
 import { situations } from '../../data/home';
 import { primaryCta, formAnchor } from '../../data/site';
 
@@ -46,16 +47,7 @@ const split = (label: string) => {
         }
       </ul>
 
-      <div class="situations__help" data-reveal>
-        <div class="situations__help-text">
-          <p class="h4">{situations.help.title}</p>
-          <p class="small">{situations.help.text}</p>
-        </div>
-        <a class="btn btn--gold" href={formAnchor}>
-          {primaryCta.label}
-          <Icon name="arrow-right" />
-        </a>
-      </div>
+      <CtaBand title={situations.help.title} text={situations.help.text} label={primaryCta.label} href={formAnchor} />
     </div>
   </div>
 </section>
@@ -141,33 +133,6 @@ const split = (label: string) => {
 
     .situation:hover .situation__service :global(svg) {
       transform: translateX(4px);
-    }
-  }
-
-  .situations__help {
-    display: grid;
-    justify-items: start;
-    gap: var(--space-24);
-    padding: var(--card-pad);
-    border-radius: var(--radius-lg);
-    background: var(--bg-inverse);
-    color: var(--text-on-dark);
-    --focus: var(--gold);
-  }
-
-  .situations__help-text {
-    display: grid;
-    gap: var(--space-8);
-  }
-
-  .situations__help .small {
-    color: var(--text-on-dark-muted);
-  }
-
-  @media (min-width: 48rem) {
-    .situations__help {
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
     }
   }
 

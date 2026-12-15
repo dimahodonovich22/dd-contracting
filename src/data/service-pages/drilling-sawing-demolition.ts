@@ -10,7 +10,14 @@ import type { ServicePageData } from './types';
 
 export const drillingSawingDemolitionPages: Record<string, ServicePageData> = {
   'concrete-drilling-sawing': {
+    meta: {
+      title: 'Concrete drilling and sawing for openings',
+      description:
+        'Need an opening in concrete for a pipe, door or staircase? We drill and saw through reinforced concrete with clean edges and little vibration.',
+    },
     titleMuted: 'for precise openings.',
+    lead: 'We make openings in walls and floors, from a single pipe to a whole staircase, with clean edges and little vibration.',
+    cta: 'Discuss your opening',
     hero: {
       image: photos.areaDrillingSawing,
       placeholder: areaDrillingSawingPlaceholder,
@@ -19,78 +26,91 @@ export const drillingSawingDemolitionPages: Record<string, ServicePageData> = {
       positionWide: '50% 40%',
     },
     signs: {
-      lead: 'These are the situations that usually call for drilling or sawing.',
+      kind: 'situations',
+      lead: 'Whatever has to go through the concrete, the opening has to be in the right place the first time.',
       items: [
         {
-          title: 'New pipes or cables',
-          text: 'Penetrations through walls and floors for pipes, ducts or cables.',
+          title: 'Pipes, ducts or cables',
+          text: 'Round holes through walls and floors, up to the size your installation needs.',
         },
         {
-          title: 'A new door or window',
-          text: 'An opening in a concrete wall for a door, a window or a gate.',
+          title: 'A door or window',
+          text: 'A new opening in a concrete wall, or an existing one made larger.',
         },
         {
-          title: 'A stairwell or shaft',
-          text: 'A larger opening in a floor slab, for a staircase, a lift or a shaft.',
+          title: 'A staircase or lift',
+          text: 'A large opening in a floor slab, cut out in sections.',
         },
         {
           title: 'Joints and channels',
-          text: 'Saw cuts in floors, for joints, drainage channels or trenches.',
+          text: 'Straight saw cuts in floors, for joints, drains or trenches.',
         },
       ],
     },
     background: {
       eyebrow: 'The technique',
-      title: 'Drill or saw,',
-      titleMuted: 'depending on the opening.',
-      lead: 'Diamond tools cut through concrete and reinforcement with clean edges and little vibration, which spares the structure around the opening.',
+      title: 'Drill a circle,',
+      titleMuted: 'saw a straight line.',
+      lead: 'Diamond tools cut through concrete and steel alike. There is no hammering, which spares the structure and the neighbours.',
       items: [
         {
           title: 'Core drilling',
-          text: 'A hollow diamond bit cuts a round hole and takes the core out in one piece. It suits penetrations for pipes, ducts and anchors.',
+          text: 'A hollow drill cuts a round hole and takes the core out in one piece. For pipes, ducts and anchors.',
         },
         {
           title: 'Wall and floor sawing',
-          text: 'A diamond blade cuts straight lines: with a saw on a rail for walls, and a saw on wheels for floors.',
+          text: 'A diamond blade on a rail for walls, or on wheels for floors. For doors, stairs and long cuts.',
         },
         {
-          title: 'The structure first',
-          text: 'An opening can interrupt reinforcement that the structure needs. Whether that is possible, and whether strengthening is required, is established before anything is cut.',
+          title: 'Can it be cut there?',
+          text: 'An opening can cut through steel that the structure needs. We want that answered before the saw starts.',
         },
       ],
     },
     steps: {
-      lead: 'The usual order of work. The technique follows from the opening, the element and the access.',
+      lead: 'Check, mark, cut, clear.',
       items: [
-        'Determining the position and size of the opening, and what it means for the structure.',
-        'Locating reinforcement, pipes and cables in the element, and marking out the cuts.',
-        'Setting up: placing supports where needed, protecting the surroundings and arranging the collection of water.',
-        'Drilling or sawing the opening, and removing the cores or cut pieces in a controlled way.',
-        'Finishing the edges where the new use requires it.',
+        'We go through the position and size of the opening with you, and what it means for the structure.',
+        'We locate reinforcement, pipes and cables in the concrete, and mark the cuts.',
+        'We protect the surroundings, place supports where needed and arrange how the water is collected.',
+        'We drill or saw the opening, and take the pieces out under control.',
+        'We finish the edges if your next step needs it.',
       ],
+    },
+    audiences: {
+      owners: 'A new door, duct or staircase in an existing concrete building, without breaking open more than needed.',
+      contractors: 'Send us the drawing with the openings. We plan the drilling and sawing into your schedule.',
+      industry: 'Little vibration and little dust, which matters when machines or people are working next door.',
     },
     faq: [
       {
-        question: 'Can reinforced concrete be drilled and sawn?',
+        question: 'Can you cut through reinforced concrete?',
         answer:
-          'Yes. Diamond tools cut through concrete and steel reinforcement alike. What matters is whether the reinforcement may be cut at that spot, so that is established first.',
+          'Yes, diamond tools go through the steel as well. The real question is whether the structure can do without that steel. If not, the structure around the opening has to be strengthened.',
       },
       {
-        question: 'Does drilling and sawing cause a lot of dust?',
+        question: 'Will there be a lot of dust?',
         answer:
-          'Usually not. Diamond drilling and sawing are mostly done with water, which cools the tool and binds the dust. The water is collected and the surroundings are protected.',
+          'Usually not. We mostly drill and saw with water, which cools the tool and binds the dust. We collect the water and cover what has to stay dry.',
       },
     ],
     related: [
-      { service: 'externally-bonded-reinforcement', text: 'Strengthening the structure around a new opening.' },
-      { service: 'steel-structures', text: 'Steel beams and frames that support a new opening.' },
-      { service: 'concrete-investigation', text: 'Establishing the condition of the concrete before it is cut.' },
-      { service: 'joint-sealing', text: 'Sealing sawn joints and the gaps around penetrations.' },
+      { service: 'externally-bonded-reinforcement', text: 'Strengthen the slab or wall around the new opening.' },
+      { service: 'steel-structures', text: 'Place a beam or frame above the opening.' },
+      { service: 'concrete-investigation', text: 'Find out what is inside the concrete before you cut it.' },
+      { service: 'joint-sealing', text: 'Seal sawn joints and the gaps around pipes.' },
     ],
   },
 
   demolition: {
-    titleMuted: 'controlled and selective.',
+    meta: {
+      title: 'Selective demolition inside buildings',
+      description:
+        'One wall, floor or section has to go and the rest stays? We remove concrete piece by piece, support what stays and limit dust and vibration.',
+    },
+    titleMuted: 'that leaves the rest intact.',
+    lead: 'We take out walls, floors and other parts of a structure, piece by piece, while the rest of the building stays standing.',
+    cta: 'Discuss your demolition work',
     hero: {
       image: photos.workConcreteCutting,
       placeholder: workConcreteCuttingPlaceholder,
@@ -99,73 +119,79 @@ export const drillingSawingDemolitionPages: Record<string, ServicePageData> = {
       positionWide: '50% 60%',
     },
     signs: {
-      lead: 'These are the situations that usually call for selective demolition.',
+      kind: 'situations',
+      lead: 'This is not about knocking down a building. It is about removing exactly the right part of it.',
       items: [
         {
           title: 'A new layout',
-          text: 'Walls, floors or stairs that have to make room for a new use.',
+          text: 'Walls, floors or stairs that stand in the way of a new use.',
         },
         {
-          title: 'Part of a structure',
-          text: 'One element or section has to be removed, while the rest stays standing.',
+          title: 'One part has to go',
+          text: 'A section of the structure comes out, and everything around it stays.',
         },
         {
-          title: 'Beyond repair',
-          text: 'Damaged concrete that can no longer be repaired and has to be replaced.',
+          title: 'Too far gone to repair',
+          text: 'Damaged concrete that has to be removed and replaced.',
         },
         {
-          title: 'A building in use',
-          text: 'Demolition inside a building where other parts stay in use.',
+          title: 'People next door',
+          text: 'Demolition in a building where other rooms or floors are in use.',
         },
       ],
     },
     background: {
-      eyebrow: 'The principle',
-      title: 'Remove one part,',
-      titleMuted: 'keep the rest intact.',
-      lead: 'Selective demolition removes exactly what has to go. Most of the care goes into everything that stays.',
+      eyebrow: 'What matters',
+      title: 'The part that stays',
+      titleMuted: 'gets the most care.',
+      lead: 'Take out one element and the weight above it has to go somewhere else. That is where every plan starts.',
       items: [
         {
-          title: 'Loads first',
-          text: 'Removing an element changes how loads travel through a building. What carries what, and what has to be supported, is established first.',
+          title: 'What carries what?',
+          text: 'We need to know how the loads run before anything comes out, and support the structure where that is needed.',
         },
         {
-          title: 'A method to suit the place',
-          text: 'Sawing, breaking or crushing: the method follows from the element, the access, and how much noise, dust and vibration the surroundings can take.',
+          title: 'How much can the place take?',
+          text: 'Sawing is quieter and gentler than breaking. We choose the method for the noise, dust and vibration you can accept.',
         },
         {
-          title: 'Clearing as planned',
-          text: 'Rubble leaves the building along a planned route, with concrete, steel and other materials kept apart.',
+          title: 'Where does it all go?',
+          text: 'Rubble leaves by a route we agree beforehand. We keep concrete, steel and other materials apart.',
         },
       ],
     },
     steps: {
-      lead: 'The usual order of work. The method follows from the structure and its surroundings.',
+      lead: 'Nothing comes out until the order of work is clear.',
       items: [
-        'Studying the structure: what is load-bearing, which pipes and cables run through it and which materials are present.',
-        'Drawing up the order of work, with temporary supports where they are needed.',
-        'Closing off the area, checking that pipes and cables are disconnected, and protecting what stays.',
-        'Removing the elements piece by piece, by sawing, breaking or crushing.',
-        'Clearing the rubble and leaving the edges ready for the next stage.',
+        'We study the structure: what carries load, which pipes and cables run through it and which materials are in it.',
+        'We plan the order of work, with temporary supports where they are needed.',
+        'We close off the area, check that pipes and cables are disconnected and protect what stays.',
+        'We remove the parts one by one, by sawing, breaking or crushing.',
+        'We clear the rubble and leave the edges ready for the next step.',
       ],
+    },
+    audiences: {
+      owners: 'You can change the layout of a concrete building without starting again from the ground.',
+      contractors: 'You get the space back cleared, with the edges ready for your next trade.',
+      industry: 'We agree working hours, screening and routes with you, so that the rest of the site can carry on.',
     },
     faq: [
       {
         question: 'Can a load-bearing wall be removed?',
         answer:
-          'Often it can, once it is clear how the loads will be carried afterwards. That follows from a structural calculation. The structure is supported during the work, until the new beam or frame has taken over.',
+          'Often, yes, once a structural calculation shows what will carry the load instead. We support the structure until the new beam or frame has taken over.',
       },
       {
-        question: 'How are noise, dust and vibration limited?',
+        question: 'How do you limit noise and dust?',
         answer:
-          'Mainly through the choice of method. Sawing causes less vibration than breaking, and areas can be screened off to contain dust. What the surroundings can take is discussed before the work starts.',
+          'Mostly by choosing the right method: sawing gives less vibration than breaking. We also screen off the area. Tell us who is working or living next to it, and we take that into account.',
       },
     ],
     related: [
-      { service: 'steel-structures', text: 'Beams and frames that take over the load of a removed wall.' },
-      { service: 'concrete-repair', text: 'Repairing the concrete at the edges of what stays.' },
-      { service: 'groundwork-excavation', text: 'Excavating and backfilling after the demolition.' },
-      { service: 'concrete-investigation', text: 'Establishing whether an element can be repaired or has to go.' },
+      { service: 'steel-structures', text: 'Place the beam or frame that takes over the load.' },
+      { service: 'concrete-repair', text: 'Repair the edges of the concrete that stays.' },
+      { service: 'groundwork-excavation', text: 'Continue below ground after the demolition.' },
+      { service: 'concrete-investigation', text: 'Find out whether a part can be saved after all.' },
     ],
   },
 };

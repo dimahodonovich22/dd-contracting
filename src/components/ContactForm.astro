@@ -12,7 +12,7 @@ const { service: selected } = Astro.props;
 
 <form class="form" novalidate data-contact-form aria-labelledby="form-title">
   <div class="form__head">
-    <h3 id="form-title" class="h3">Project request</h3>
+    <h3 id="form-title" class="h3">Tell us about your project</h3>
     <p class="form__required small"><span aria-hidden="true">*</span> required field</p>
   </div>
 
@@ -54,7 +54,7 @@ const { service: selected } = Astro.props;
     </div>
 
     <div class="field">
-      <label class="field__label" for="f-phone">Phone <span class="field__req" aria-hidden="true">*</span></label>
+      <label class="field__label" for="f-phone">Phone <span class="field__opt">(optional)</span></label>
       <input
         class="field__control"
         id="f-phone"
@@ -63,7 +63,6 @@ const { service: selected } = Astro.props;
         autocomplete="tel"
         inputmode="tel"
         placeholder="Including country code"
-        required
         aria-describedby="f-phone-error"
       />
       <p class="field__error" id="f-phone-error" hidden></p>
@@ -85,7 +84,7 @@ const { service: selected } = Astro.props;
               </optgroup>
             ))
           }
-          <option value="other">Other question / not yet decided</option>
+          <option value="other">I'm not sure yet</option>
         </select>
         <Icon name="chevron-down" />
       </div>
@@ -94,22 +93,45 @@ const { service: selected } = Astro.props;
 
     <div class="field field--full">
       <label class="field__label" for="f-description"
-        >Project description <span class="field__req" aria-hidden="true">*</span></label
+        >What do you see, or what do you need? <span class="field__req" aria-hidden="true">*</span></label
       >
       <textarea
         class="field__control"
         id="f-description"
         name="description"
         rows="5"
-        placeholder="Type of building or structure, location, description of the damage or the work required, preferred timing…"
+        placeholder="For example: concrete is coming loose under the balconies of an apartment building, and we can see the steel."
         required
         minlength="20"
         aria-describedby="f-description-error"></textarea>
       <p class="field__error" id="f-description-error" hidden></p>
     </div>
+
+    {/* TODO: agree the maximum number and size of the files with the backend, and check them here too. */}
+    <div class="field field--full">
+      <label class="field__label" for="f-files"
+        >Photos, plans or a report <span class="field__opt">(optional)</span></label
+      >
+      <input
+        class="field__control field__files"
+        id="f-files"
+        name="files"
+        type="file"
+        multiple
+        accept="image/*,.pdf"
+        aria-describedby="f-files-hint f-files-error"
+      />
+      <p class="field__hint" id="f-files-hint">Images or PDF. A phone photo is fine.</p>
+      <p class="field__error" id="f-files-error" hidden></p>
+    </div>
   </div>
 
   <div class="form__foot">
+    {/* What happens next. No response time until DD Contracting confirms one. */}
+    <p class="form__next">
+      <strong>What happens next?</strong> We read your request, get back to you to discuss it, and agree with you whether a site
+      visit is needed.
+    </p>
     <button class="btn btn--gold btn--lg form__submit" type="submit">
       Send request
       <Icon name="arrow-right" />
@@ -239,6 +261,49 @@ const { service: selected } = Astro.props;
     font-size: var(--fs-small);
     line-height: 1.5;
     color: #b42318;
+  }
+
+  .field__files {
+    padding: var(--space-8);
+    font-size: var(--fs-small);
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .field__files::file-selector-button {
+    min-height: 2.5rem;
+    margin-right: var(--space-12);
+    padding: 0 var(--space-16);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--card-bg);
+    font: inherit;
+    font-weight: 500;
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+
+  .field__hint {
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .form__foot {
+    display: grid;
+    gap: var(--space-16);
+    justify-items: start;
+  }
+
+  .form__next {
+    font-size: var(--fs-small);
+    line-height: 1.57;
+    color: var(--text-secondary);
+  }
+
+  .form__next strong {
+    font-weight: 500;
+    color: var(--text-primary);
   }
 
   .form__submit {

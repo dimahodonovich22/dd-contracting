@@ -84,10 +84,10 @@ const areas: AreaData[] = [
         description: 'Protective layers for concrete, steel and masonry against wear, moisture and chemical exposure.',
       },
       {
-        slug: 'blasting',
-        name: 'Blasting',
-        short: 'Blasting',
-        description: 'Sand, grit, water or shot blasting to clean the substrate and ensure good adhesion.',
+        slug: 'surface-blasting',
+        name: 'Surface blasting',
+        short: 'Surface blasting',
+        description: 'Sand, grit, water or shot blasting to clean a surface, so that the next layer bonds well.',
       },
     ],
   },
@@ -125,9 +125,9 @@ const areas: AreaData[] = [
     ],
   },
   {
-    slug: 'research-quality-control',
-    name: 'Research & quality control',
-    short: 'Research & inspection',
+    slug: 'investigation-quality-control',
+    name: 'Investigation & quality control',
+    short: 'Investigation',
     intro:
       'Concrete investigations and inspections as the basis for a well-founded repair plan, and independent inspection of completed work.',
     services: [
@@ -167,10 +167,10 @@ const areas: AreaData[] = [
     ],
   },
   {
-    slug: 'steel-assembly',
-    name: 'Steel & assembly',
-    short: 'Steel & assembly',
-    intro: 'Load-bearing steel structures and on-site assembly work.',
+    slug: 'steel-installation',
+    name: 'Steel & installation',
+    short: 'Steel & installation',
+    intro: 'Load-bearing steel structures, and the installation of steel and building elements on site.',
     services: [
       {
         slug: 'steel-structures',
@@ -179,10 +179,10 @@ const areas: AreaData[] = [
         description: 'Load-bearing steel structures, from technical design to installation.',
       },
       {
-        slug: 'assembly-work',
-        name: 'Assembly work',
-        short: 'Assembly',
-        description: 'On-site assembly of steel and building elements.',
+        slug: 'installation-work',
+        name: 'Installation work',
+        short: 'Installation',
+        description: 'Installing steel and building elements on site.',
       },
     ],
   },

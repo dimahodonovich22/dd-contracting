@@ -143,7 +143,7 @@ const areaPhotos: Record<string, AreaPhoto> = {
     alt: 'Roofers in hard hats laying and torching bituminous membrane across a large flat roof',
     position: '100% 50%',
   },
-  'research-quality-control': {
+  'investigation-quality-control': {
     image: areaResearch,
     alt: 'Gloved hand on a pressure-type air meter used to test fresh concrete on site',
     position: '35% 50%',
@@ -153,7 +153,7 @@ const areaPhotos: Record<string, AreaPhoto> = {
     alt: 'Diamond core drill mounted on a concrete wall, with a drilled-out core and a finished opening beside it',
     position: '40% 50%',
   },
-  'steel-assembly': {
+  'steel-installation': {
     image: areaSteel,
     alt: 'Steel frame of a building under construction against a blue sky',
     position: '50% 50%',

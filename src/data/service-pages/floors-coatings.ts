@@ -1,10 +1,10 @@
 /**
- * Service pages of the area "Floors & coatings": PU and epoxy resin floors, coatings and blasting.
+ * Service pages of the area "Floors & coatings": PU and epoxy resin floors, coatings and surface blasting.
  *
  * Header photos, until DD Contracting supplies photos of its own work for these services: the stock photo
  * of a glossy car park floor (resin floors), the client's photo of a grey coating being spread across a
  * garage floor (coatings, also the photo of this area's card) and the client's worn car park floor, the
- * "before" state in the header of the services page (blasting). The "typical signs" cards are text only.
+ * "before" state in the header of the services page (surface blasting). The "typical signs" cards are text only.
  */
 import {
   photos,
@@ -16,7 +16,14 @@ import type { ServicePageData } from './types';
 
 export const floorsCoatingsPages: Record<string, ServicePageData> = {
   'resin-floors': {
-    titleMuted: 'for production, storage and parking.',
+    meta: {
+      title: 'Epoxy and PU resin floors for industry',
+      description:
+        'Dusty, worn or stained concrete floor? We lay seamless epoxy and PU floors for production, storage and car parks, on a properly prepared base.',
+    },
+    titleMuted: 'for industry and car parks.',
+    lead: 'We lay seamless floors that are easy to clean and made for the traffic they get, from pallet trucks to parked cars.',
+    cta: 'Discuss your floor',
     hero: {
       image: photos.workCarParkFloor,
       placeholder: workCarParkFloorPlaceholder,
@@ -27,77 +34,90 @@ export const floorsCoatingsPages: Record<string, ServicePageData> = {
       positionWide: '50% 75%',
     },
     signs: {
-      lead: 'These are the situations that usually lead to a new resin floor.',
+      kind: 'signs',
+      lead: 'Floors wear out slowly, so the signs are easy to get used to.',
       items: [
         {
-          title: 'Worn, dusty concrete',
-          text: 'A bare concrete floor that wears, gives off dust and is hard to keep clean.',
+          title: 'Dust that keeps coming back',
+          text: 'Bare concrete that wears, gives off dust and never looks clean.',
         },
         {
-          title: 'A damaged old floor',
-          text: 'An existing floor coating that is worn through, peeling or cracked.',
+          title: 'A floor that lets go',
+          text: 'An old coating that is worn through, peeling or cracked.',
         },
         {
-          title: 'Spills and chemicals',
-          text: 'Oils, chemicals or cleaning agents that soak into a bare concrete floor.',
+          title: 'Stains that stay',
+          text: 'Oil, chemicals or cleaning agents that soak into the concrete.',
         },
         {
-          title: 'Grip and markings',
-          text: 'A floor that needs more grip, or markings for routes and parking bays.',
+          title: 'Too slippery, or unclear',
+          text: 'A floor that needs more grip, or lines for routes and parking bays.',
         },
       ],
     },
     background: {
       eyebrow: 'The system',
-      title: 'PU or epoxy,',
-      titleMuted: 'chosen for the use.',
-      lead: 'A resin floor is a system of layers on a prepared substrate. Which resin is used follows from how the floor will be used.',
+      title: 'Epoxy or PU?',
+      titleMuted: 'Your use decides.',
+      lead: 'Tell us what drives, drips and stands on the floor. That tells us which system fits.',
       items: [
         {
-          title: 'Epoxy',
-          text: 'Epoxy floors are hard and resist wear and many chemicals. They suit production and storage areas with heavy traffic.',
+          title: 'Epoxy: hard',
+          text: 'Resists wear and many chemicals. A good match for production and storage with heavy traffic.',
         },
         {
-          title: 'Polyurethane',
-          text: 'Polyurethane floors are more flexible and cope better with temperature changes and small movements in the substrate, as on car park decks.',
+          title: 'PU: more flexible',
+          text: 'Copes better with temperature changes and small movements in the concrete, for example on a car park deck.',
         },
         {
-          title: 'The substrate decides',
-          text: 'A resin floor is only as good as the concrete under it. Moisture, weak top layers and cracks are dealt with before the floor is applied.',
+          title: 'The base makes or breaks it',
+          text: 'A resin floor lasts as long as it sticks. We deal with moisture, weak layers and cracks before the first coat goes down.',
         },
       ],
     },
     steps: {
-      lead: 'The usual order of work. The system and its thickness follow from the use of the floor.',
+      lead: 'Most of the quality is decided before the colour goes on.',
       items: [
-        'Assessing the substrate: its strength, its moisture and any existing coatings.',
-        'Preparing the substrate, usually by blasting or grinding, and repairing cracks and damaged areas.',
-        'Applying a primer, followed by the PU or epoxy layers of the chosen system.',
-        'Finishing the surface: a sealing coat, anti-slip grit where needed, and line markings.',
+        'We check the existing floor: its strength, its moisture and any old coating.',
+        'We prepare the surface, usually by blasting or grinding, and repair cracks and damaged areas.',
+        'We apply a primer and then the epoxy or PU layers of the chosen system.',
+        'We finish the surface with a sealing coat, extra grip where you need it, and line markings.',
       ],
+    },
+    audiences: {
+      owners: 'A car park or storage floor that is easier to clean, with clear routes and bays.',
+      contractors: 'The preparation and the floor come from one contractor, so nothing gets lost in between.',
+      industry: 'We can divide the floor into zones, so that part of your hall or car park stays in use.',
     },
     faq: [
       {
-        question: 'Can a resin floor be laid over an existing coating?',
+        question: 'Can the new floor go over my old coating?',
         answer:
-          'Sometimes, if the old layer is sound and well bonded. Often it has to be removed, because a new floor is only as reliable as the layer underneath it. The assessment of the substrate decides.',
+          'Sometimes, if the old layer is sound and sticks well. Often it has to come off, because a new floor cannot hold better than the layer under it. We check that before we advise you.',
       },
       {
-        question: 'Can the floor be made less slippery?',
+        question: 'Can you make the floor less slippery?',
         answer:
-          'Yes. Grit can be worked into the top layer to give more grip, for example on ramps or in wet areas, balanced against how easy the floor has to be to clean.',
+          'Yes. We work grit into the top layer, for example on ramps or in wet areas. More grip also means a little more cleaning, so we look for the right balance with you.',
       },
     ],
     related: [
-      { service: 'concrete-repair', text: 'Repairing the concrete before the floor is applied.' },
-      { service: 'injection-work', text: 'Sealing cracks in the slab before the floor goes down.' },
-      { service: 'joint-sealing', text: 'Sealing the movement joints in the floor.' },
-      { service: 'quality-control', text: 'A documented check of the completed floor.' },
+      { service: 'concrete-repair', text: 'Repair the concrete before the new floor goes on.' },
+      { service: 'injection-work', text: 'Close cracks in the slab first.' },
+      { service: 'joint-sealing', text: 'Seal the joints that let the floor move.' },
+      { service: 'quality-control', text: 'Have the thickness and adhesion of the floor checked.' },
     ],
   },
 
   coatings: {
+    meta: {
+      title: 'Protective coatings for concrete and steel',
+      description:
+        'We coat concrete, steel and masonry against water, de-icing salts, chemicals and rust. The preparation comes first, so that the coating stays on.',
+    },
     titleMuted: 'for concrete, steel and masonry.',
+    lead: 'We protect surfaces against water, salts, chemicals and rust, with a coating that matches what they have to withstand.',
+    cta: 'Discuss your coating',
     hero: {
       image: photos.areaFloorsCoatings,
       placeholder: areaFloorsCoatingsPlaceholder,
@@ -106,77 +126,90 @@ export const floorsCoatingsPages: Record<string, ServicePageData> = {
       positionWide: '50% 60%',
     },
     signs: {
-      lead: 'These are the situations that usually call for a protective coating.',
+      kind: 'signs',
+      lead: 'Coating a sound surface in time is simpler than repairing a damaged one later.',
       items: [
         {
-          title: 'Water and de-icing salts',
-          text: 'Concrete exposed to rain, splash water or de-icing salts, such as car park decks and ramps.',
+          title: 'Water and road salt',
+          text: 'Car park decks and ramps where cars bring in rain, snow and de-icing salt.',
         },
         {
-          title: 'Chemical exposure',
-          text: 'Surfaces in contact with oils, acids or cleaning agents in production areas.',
+          title: 'Oil and chemicals',
+          text: 'Floors and walls in production areas that are exposed to spills or cleaning agents.',
         },
         {
           title: 'Rust on steel',
-          text: 'Steel structures where the existing protection has worn off and rust appears.',
+          text: 'Steel where the old protection has worn off and the first rust shows.',
         },
         {
-          title: 'Worn protection',
-          text: 'An old coating that has faded, cracked or come loose.',
+          title: 'A coating past its best',
+          text: 'Paint or coating that has faded, cracked or started to peel.',
         },
       ],
     },
     background: {
       eyebrow: 'What a coating does',
-      title: 'A protective layer,',
-      titleMuted: 'matched to the exposure.',
-      lead: 'A coating protects the material underneath against what attacks it: water, salts, chemicals or wear.',
+      title: 'A thin layer',
+      titleMuted: 'that keeps trouble out.',
+      lead: 'What attacks concrete is different from what attacks steel, so each gets its own protection.',
       items: [
         {
           title: 'On concrete',
-          text: 'A coating or impregnation keeps out water and chlorides, and slows down the processes that make the reinforcement corrode.',
+          text: 'Keeps out water and salt, and slows down the corrosion of the steel inside.',
         },
         {
           title: 'On steel',
-          text: 'A coating system separates the metal from moisture and oxygen, so that it does not rust.',
+          text: 'Keeps moisture and air away from the metal, so that rust cannot start.',
         },
         {
-          title: 'Adhesion first',
-          text: 'A coating only protects as long as it stays on. Cleaning and preparing the substrate is what makes it adhere.',
+          title: 'It has to stick',
+          text: 'Most of our time goes into what you will not see: cleaning and preparing the surface, so that the coating stays on.',
         },
       ],
     },
     steps: {
-      lead: 'The usual order of work. The coating system follows from the material and its exposure.',
+      lead: 'Clean, repair, coat and check.',
       items: [
-        'Assessing the substrate and its exposure, and choosing the coating system.',
-        'Preparing the surface: cleaning, blasting and repairing defects.',
-        'Applying the primer and the following coats in the specified thickness.',
-        'Checking the finished coating.',
+        'We look at the surface and what it is exposed to, and choose the coating system.',
+        'We clean and blast the surface, and repair what is damaged.',
+        'We apply the primer and the next coats in the specified thickness.',
+        'We check the finished coating before we hand it over.',
       ],
+    },
+    audiences: {
+      owners: 'You protect concrete and steel before repairs become necessary, and the surface looks cared for again.',
+      contractors: 'We can coat what others have built or repaired, once the surface has been prepared.',
+      industry: 'We choose the coating for your spills, cleaning agents and traffic, and plan the drying time with you.',
     },
     faq: [
       {
         question: 'Does a coating stop concrete from deteriorating?',
         answer:
-          'It slows deterioration down by keeping out water and salts. Damage that has already started, such as corroding reinforcement, is repaired before the coating is applied.',
+          'It slows it down, because water and salt stay out. Damage that is already there does not go away under a coating, so we repair that first.',
       },
       {
-        question: 'Why does the surface preparation matter so much?',
+        question: 'Why does the preparation matter so much?',
         answer:
-          'A coating that does not bond comes loose, and then it no longer protects. That is why dirt, old layers and weak concrete are removed first, so the coating bonds to sound material.',
+          'Because a coating that does not stick comes off, and then it protects nothing. We remove dirt, old layers and weak concrete first.',
       },
     ],
     related: [
-      { service: 'concrete-repair', text: 'Repairing damaged concrete before it is coated.' },
-      { service: 'steel-structures', text: 'Steel structures that need lasting protection.' },
-      { service: 'waterproofing', text: 'Keeping water out where a coating alone is not enough.' },
-      { service: 'quality-control', text: 'A documented check of the completed coating.' },
+      { service: 'concrete-repair', text: 'Repair damaged concrete before it is coated.' },
+      { service: 'steel-structures', text: 'New or existing steel that needs protection.' },
+      { service: 'waterproofing', text: 'For places where a coating alone does not keep the water out.' },
+      { service: 'quality-control', text: 'Have the layer thickness and adhesion measured.' },
     ],
   },
 
-  blasting: {
-    titleMuted: 'for a clean, sound substrate.',
+  'surface-blasting': {
+    meta: {
+      title: 'Surface blasting: sand, shot and water',
+      description:
+        'We blast concrete, steel and masonry clean with sand, grit, shot or water, so that a new floor, coating or repair bonds to a sound surface.',
+    },
+    titleMuted: 'for a clean, sound base.',
+    lead: 'We take off old layers, rust and weak concrete, so that the next floor, coating or repair has something solid to hold on to.',
+    cta: 'Discuss your blasting work',
     hero: {
       image: photos.heroCarParkFloorBefore,
       placeholder: heroCarParkFloorBeforePlaceholder,
@@ -185,72 +218,78 @@ export const floorsCoatingsPages: Record<string, ServicePageData> = {
       positionWide: '50% 60%',
     },
     signs: {
-      lead: 'These are the situations that usually call for blasting.',
+      kind: 'situations',
+      lead: 'Blasting is rarely the goal. It makes the next step possible.',
       items: [
         {
-          title: 'Before a floor or coating',
-          text: 'The surface has to be rough and clean, so that the new layer bonds.',
+          title: 'A new floor or coating',
+          text: 'The surface has to be clean and slightly rough, or the new layer will not hold.',
         },
         {
-          title: 'Old coatings and paint',
+          title: 'Old paint or coating',
           text: 'Layers that have to come off, down to the bare material.',
         },
         {
-          title: 'Rust and mill scale',
-          text: 'Steel that has to be cleaned before it is protected again.',
+          title: 'Rusty steel',
+          text: 'Rust and mill scale that have to go before the steel is protected again.',
         },
         {
-          title: 'Dirt and weak top layers',
-          text: 'Concrete with laitance, oil or other contamination at the surface.',
+          title: 'Dirty or weak concrete',
+          text: 'Oil, dirt, or a soft top layer that crumbles when you scratch it.',
         },
       ],
     },
     background: {
       eyebrow: 'The methods',
-      title: 'One goal,',
-      titleMuted: 'several methods.',
-      lead: 'Blasting removes what should not stay and leaves a surface that the next layer can grip.',
+      title: 'Sand, water or shot:',
+      titleMuted: 'each has its place.',
+      lead: 'We choose for the material, the layer that has to come off and how much dust the place can take.',
       items: [
         {
           title: 'Sand and grit',
-          text: 'Abrasive blasting cleans and roughens concrete, masonry and steel. The abrasive is chosen for the material and the finish required.',
+          text: 'For walls, steel and shapes that are hard to reach. Cleans and roughens in one go.',
         },
         {
-          title: 'Water',
-          text: 'High-pressure water removes dirt, old layers and weak concrete without dust, which suits places where dust has to be avoided.',
+          title: 'High-pressure water',
+          text: 'Takes off dirt, old layers and weak concrete without dust. Suits places where dust is a problem.',
         },
         {
-          title: 'Shot',
-          text: 'A shot blasting machine throws steel shot at the floor and collects it again, so large concrete floors are prepared with little dust.',
+          title: 'Steel shot',
+          text: 'For large concrete floors. The machine collects the shot and most of the dust as it goes.',
         },
       ],
     },
     steps: {
-      lead: 'The usual order of work. The method follows from the material, the layer to be removed and the surroundings.',
+      lead: 'We protect what has to stay clean before we start.',
       items: [
-        'Assessing the surface and what has to be removed, and choosing the method and the abrasive.',
-        'Protecting the surroundings: closing off the area and shielding what has to stay clean.',
-        'Blasting the surface to the required cleanliness and roughness.',
-        'Removing the abrasive and the dust, and checking the surface before the next layer is applied.',
+        'We look at the surface and test what it takes to clean it. Then we choose the method.',
+        'We close off the area and cover what has to stay clean.',
+        'We blast the surface until it is as clean and rough as the next layer needs.',
+        'We remove the abrasive and the dust, and check the surface.',
       ],
+    },
+    audiences: {
+      owners: 'You see the real condition of the concrete or steel before you decide on the next step.',
+      contractors: 'We hand over a surface that is ready for your coating, floor or repair.',
+      industry: 'Where dust is not allowed, we look at water or a closed shot blasting machine.',
     },
     faq: [
       {
-        question: 'Which blasting method is used?',
+        question: 'Which method is right for my surface?',
         answer:
-          'That depends on the material, what has to be removed and the surroundings. Shot blasting suits large floors, water suits places where dust has to be avoided, and sand or grit suits walls, steel and detailed surfaces.',
+          'Large floors usually call for shot, dusty surroundings for water, and walls or steel for sand or grit. We advise you once we know the surface and the place.',
       },
       {
-        question: 'Is blasting only done before a coating?',
+        question: 'Can you do only the blasting?',
         answer:
-          'Mostly it prepares a surface for a new layer, such as a resin floor or a coating. It is also used on its own, to clean concrete or steel or to remove old layers.',
+          'Surface blasting is a service of its own, so yes. If you want us to apply the next layer as well, we can plan both together.',
       },
     ],
     related: [
-      { service: 'concrete-repair', text: 'Repairing the damaged concrete that blasting exposes.' },
-      { service: 'steel-structures', text: 'Cleaning steel before it is protected again.' },
-      { service: 'facade-renovation', text: 'Cleaning facades as part of a renovation.' },
-      { service: 'quality-control', text: 'A documented check of the prepared surface.' },
+      { service: 'concrete-repair', text: 'Repair the damage that blasting brings to light.' },
+      { service: 'steel-structures', text: 'Steel that has to be cleaned before it is protected.' },
+      { service: 'facade-renovation', text: 'Clean a facade as part of its renovation.' },
+      { service: 'quality-control', text: 'Have the surface checked before the next layer goes on.' },
     ],
   },
 };

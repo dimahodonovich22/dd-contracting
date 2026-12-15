@@ -1,29 +1,29 @@
 ---
 /**
  * Page of one service, e.g. /services/concrete-repair/.
- * Header → typical signs → background → how the work is carried out → who we work for →
+ * Header → typical signs or situations → background → the steps of the work → what it means per client group →
  * frequently asked questions → related services → contact (the service is selected in the form).
- * Built for every service that has page content in data/service-pages.ts.
+ * Built for every service that has page content in data/service-pages/.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
 import InfoCards from '../../components/services/InfoCards.astro';
 import StepsSection from '../../components/services/StepsSection.astro';
 import FaqSection from '../../components/services/FaqSection.astro';
 import RelatedServices from '../../components/services/RelatedServices.astro';
 import Contact from '../../components/home/Contact.astro';
-import { serviceCount } from '../../data/services';
 import { servicePageSlugs, getServicePage, servicePageCopy as copy } from '../../data/service-pages';
-import { intro } from '../../data/home';
-import { site, routes, primaryCta, formAnchor } from '../../data/site';
+import { site, routes, formAnchor } from '../../data/site';
 
 export function getStaticPaths() {
   return servicePageSlugs.map((slug) => ({ params: { service: slug } }));
 }
 
 const page = getServicePage(Astro.params.service as string);
-const { service, area, hero, signs, background, steps, faq, siblings, related } = page;
+const { service, area, hero, signs, background, steps, audiences, faq, siblings, related } = page;
+const signsCopy = copy.signs[signs.kind];
 
 /* ---------- Structured data for search engines (schema.org, JSON-LD) ----------
  * Only what the page itself says: the service, its place in the site and the questions on the page.
@@ -69,15 +69,16 @@ const structuredJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 <!--
   Backgrounds: dark header, then cream and white in turn (signs cream … related white), contact cream;
   the footer is dark.
+  Calls to action: header, under the signs, in the steps, under the questions, and the form itself.
 -->
-<BaseLayout title={`${service.name} — ${site.name}`} description={`${service.description} ${area.intro}`} formOnPage>
+<BaseLayout title={page.meta.title} description={page.meta.description} formOnPage>
   <script slot="head" type="application/ld+json" is:inline set:html={structuredJson} />
 
   <PageHero
     eyebrow={area.name}
     title={service.name}
     titleMuted={page.titleMuted}
-    lead={service.description}
+    lead={page.lead}
     breadcrumbs={[
       { label: 'Home', href: routes.home },
       { label: 'Services', href: routes.services },
@@ -93,22 +94,25 @@ const structuredJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
   >
     <Fragment slot="actions">
       <a class="btn btn--gold btn--lg" href={formAnchor}>
-        {primaryCta.label}
+        {page.cta}
         <Icon name="arrow-right" />
       </a>
-      <a class="btn btn--outline-dark btn--lg" href={routes.services}>{copy.allServices(serviceCount)}</a>
+      <a class="btn btn--outline-dark btn--lg" href="#approach">{copy.hero.secondary}</a>
     </Fragment>
+    <Fragment slot="note">{copy.hero.note}</Fragment>
   </PageHero>
 
   <InfoCards
     id="signs"
-    eyebrow={copy.signs.eyebrow}
-    title={copy.signs.title}
-    titleMuted={copy.signs.titleMuted}
+    eyebrow={signsCopy.eyebrow}
+    title={signsCopy.title}
+    titleMuted={signsCopy.titleMuted}
     lead={signs.lead}
     items={signs.items}
     subtle
-  />
+  >
+    <CtaBand title={signsCopy.band.title} text={signsCopy.band.text} label={page.cta} href={formAnchor} />
+  </InfoCards>
   <InfoCards
     id="background"
     eyebrow={background.eyebrow}
@@ -124,6 +128,7 @@ const structuredJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
     titleMuted={copy.steps.titleMuted}
     lead={steps.lead}
     steps={steps.items}
+    link={{ label: page.cta, href: formAnchor }}
     subtle
   />
   <InfoCards
@@ -131,7 +136,7 @@ const structuredJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
     eyebrow={copy.audience.eyebrow}
     title={copy.audience.title}
     titleMuted={copy.audience.titleMuted}
-    items={intro.audiences}
+    items={audiences}
   />
   <FaqSection items={faq} subtle />
   <RelatedServices

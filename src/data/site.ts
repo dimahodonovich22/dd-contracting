@@ -1,8 +1,8 @@
 export const site = {
   name: 'DD Contracting',
-  title: 'DD Contracting — Concrete repair, strengthening, protection and quality control',
+  title: 'Concrete repair and protection in Europe | DD Contracting',
   description:
-    'DD Contracting is a specialist construction contractor working across Europe: concrete repair and strengthening, floors and coatings, roofs, facades and waterproofing, drilling and sawing, steelwork, groundwork, and research and independent quality control.',
+    'Specialist contractor for concrete repair, strengthening, floors and waterproofing. We find the cause first, then repair it. Projects across Europe.',
   lang: 'en-GB',
   ogLocale: 'en_GB',
   /**
@@ -16,6 +16,19 @@ export const site = {
     vat: null as string | null,
   },
 };
+
+/* ---------- Titles and descriptions for search results ---------- */
+/** "Concrete repair | DD Contracting". */
+export const pageTitle = (title: string) => `${title} | ${site.name}`;
+
+/** Search engines cut off longer texts, so a page with a title or description that is too long fails the build. */
+export function checkMeta<T extends { title: string; description: string }>(meta: T): T {
+  if (meta.title.length > 60) throw new Error(`Title longer than 60 characters (${meta.title.length}): ${meta.title}`);
+  if (meta.description.length > 155) {
+    throw new Error(`Description longer than 155 characters (${meta.description.length}): ${meta.description}`);
+  }
+  return meta;
+}
 
 /* ---------- Site map ----------
  * Every internal link goes through path(), so the base path of the GitHub Pages preview

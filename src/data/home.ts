@@ -40,8 +40,8 @@ function areaCard(slug: string): PhotoItem {
 export const hero = {
   eyebrow: 'Specialist construction contractor · Europe-wide',
   eyebrowShort: 'Specialist contractor · Europe',
-  titleLines: ['Built on insight.', 'Delivered with precision.'],
-  lead: 'Specialist repair, strengthening and protection of structures — backed by technical research and independent quality control.',
+  titleLines: ['Concrete repair', 'that starts with the cause.'],
+  lead: 'We find out why a structure is failing, then repair, strengthen and protect it. For building owners, main contractors, industry and the public sector.',
   /** Same frame, two states: on load, "after" is revealed left to right over "before". */
   before: photos.heroColumnsBefore,
   after: photos.heroColumnsAfter,
@@ -52,7 +52,7 @@ export const hero = {
     'concrete-repair-strengthening',
     'floors-coatings',
     'roofs-facades-waterproofing',
-    'research-quality-control',
+    'investigation-quality-control',
   ].map(getArea),
 };
 
@@ -66,15 +66,15 @@ export const intro = {
   audiences: [
     {
       title: 'Building owners & property managers',
-      text: 'A damaged or ageing structure, a leak or a worn floor: we find the cause and carry out a lasting repair.',
+      text: 'A damaged structure, a leak or a worn floor? We find the cause, repair it and tell you what can wait.',
     },
     {
       title: 'Main contractors',
-      text: 'A specialist subcontractor for concrete repair, drilling and sawing, floors and waterproofing within your project.',
+      text: 'We join your project for concrete repair, drilling and sawing, floors or waterproofing, and fit our work into your planning.',
     },
     {
       title: 'Industry & the public sector',
-      text: 'Production and logistics sites, car parks and public buildings, often while they stay in use.',
+      text: 'Production sites, car parks and public buildings. We plan the work around the people and traffic that have to keep moving.',
     },
   ],
 };
@@ -83,15 +83,15 @@ export const services = {
   eyebrow: 'Our services',
   title: 'Seven service areas,',
   titleMuted: 'one specialist contractor.',
-  lead: `${serviceCount} specialist services, from concrete repair to independent quality control. Choose an area to see its services, each with its own page.`,
+  lead: `${serviceCount} services, from concrete repair to independent quality control. Choose an area, or start from your problem further down.`,
   allLink: { label: `All ${serviceCount} services`, href: routes.services },
   featured: [
     'concrete-repair-strengthening',
     'floors-coatings',
     'roofs-facades-waterproofing',
-    'research-quality-control',
+    'investigation-quality-control',
   ].map(areaCard),
-  more: ['drilling-sawing-demolition', 'steel-assembly', 'roads-groundwork'].map(areaCard),
+  more: ['drilling-sawing-demolition', 'steel-installation', 'roads-groundwork'].map(areaCard),
 };
 
 /** Problem → service: a visitor who does not know the technical term still finds the right page. */
@@ -104,7 +104,7 @@ export const situations = {
   eyebrow: 'Recognise your situation',
   title: 'Start from the problem,',
   titleMuted: "we'll find the right service.",
-  lead: 'Most projects begin with something that is visibly wrong. Find your situation and the service that addresses it.',
+  lead: "You don't need to know the technical term. Pick what you see, and go to the service that deals with it.",
   items: [
     situation('Spalling concrete or exposed reinforcement', 'concrete-repair-strengthening', 'concrete-repair'),
     situation('Cracks, leaks or voids in concrete', 'concrete-repair-strengthening', 'injection-work'),
@@ -113,43 +113,43 @@ export const situations = {
       'concrete-repair-strengthening',
       'externally-bonded-reinforcement',
     ),
-    situation('A new opening or penetration in concrete', 'drilling-sawing-demolition', 'concrete-drilling-sawing'),
+    situation('A new opening in concrete, for a pipe, door or staircase', 'drilling-sawing-demolition', 'concrete-drilling-sawing'),
     situation('A worn, dusty or unsuitable floor', 'floors-coatings', 'resin-floors'),
     situation('Water in a basement, on a flat roof or through a facade', 'roofs-facades-waterproofing'),
     situation('Damaged asphalt or concrete paving', 'roads-groundwork', 'road-surface-repair'),
-    situation('Doubts about the condition of a structure, or about completed work', 'research-quality-control'),
+    situation('Doubts about the condition of a structure, or about completed work', 'investigation-quality-control'),
   ],
   help: {
     title: 'Not sure which service fits?',
-    text: "Describe your situation and we'll look at it together.",
+    text: "Send us a few photos and a short description. We'll look at it together.",
   },
 };
 
 export const approach = {
   eyebrow: 'Our approach',
-  title: 'Execution',
-  titleMuted: 'and investigation.',
+  title: 'Investigation and repair,',
+  titleMuted: 'from one contractor.',
   titleBreak: true,
-  lead: 'DD Contracting combines specialist execution with research, inspection and independent quality control, so every intervention starts from the actual condition of the structure.',
+  lead: 'We investigate, do the work and check the result. So we start from the real condition of your structure, not from a guess.',
   link: { label: 'More about our approach', href: `${routes.about}#approach` },
   image: photos.approachInspection,
   alt: 'Two inspectors in hard hats checking a cracked concrete column in a car park, one pointing at the damage and one recording it on a tablet',
   principles: [
     {
-      title: 'Diagnosis before intervention',
-      text: 'Measurements and concrete investigation show the cause of the damage, so the repair addresses that cause and not only what is visible.',
+      title: 'First the cause, then the repair',
+      text: 'Measurements show why the damage started. That lets us deal with the cause, and not only with what you can see.',
     },
     {
-      title: 'Several disciplines, one contractor',
-      text: 'Repair, drilling and sawing, floors, waterproofing and steelwork from a single contractor: fewer interfaces on projects that combine them.',
+      title: 'Several trades, one contractor',
+      text: 'Repair, drilling and sawing, floors, waterproofing and steelwork from one company. You have fewer parties to coordinate.',
     },
     {
       title: 'Independent quality control',
-      text: 'A documented check of completed work, including work carried out by others.',
+      text: 'We check completed work against the specification and put the result on paper, also when another contractor did the work.',
     },
     {
       title: 'Buildings that stay in use',
-      text: 'Many structures remain in use during the work. Safety and day-to-day use are part of how the work is prepared, not an afterthought.',
+      text: 'Where the work allows it, your building stays open. We plan access, phases and safety with you beforehand.',
     },
   ],
 };
@@ -158,23 +158,23 @@ export const process = {
   eyebrow: 'How we work',
   title: 'How a project',
   titleMuted: 'unfolds.',
-  lead: 'A clear four-step approach, from your first question to handover.',
+  lead: 'Four clear steps, from your first message to the handover.',
   steps: [
     {
-      title: 'Discuss the project',
-      text: 'You explain your question, the context and the timeline you have in mind. Together we determine what information and which investigations are needed.',
+      title: 'You tell us what is going on',
+      text: 'Tell us about the structure, the problem and your timing. Together we decide what we need to know before we can advise you.',
     },
     {
-      title: 'Analysis & proposal',
-      text: 'After a site visit and, where needed, measurements or investigation, we prepare a technical proposal and a quotation.',
+      title: 'We look and advise',
+      text: 'We visit the site, and measure or investigate where needed. You receive a technical proposal with a quotation.',
     },
     {
-      title: 'Execution',
-      text: 'The work is prepared and carried out using the agreed method, with attention to safety and to the continued use of the building.',
+      title: 'We do the work',
+      text: 'We prepare the site and work as agreed, with attention to safety and to everyone who uses the building.',
     },
     {
-      title: 'Inspection & handover',
-      text: 'We check the result, review it with you and hand over the work together with the accompanying documentation.',
+      title: 'We check and hand over',
+      text: 'We check the result, go through it with you and hand it over with the documentation.',
     },
   ],
 };
@@ -184,11 +184,11 @@ export const contact = {
   title: 'Discuss',
   titleMuted: 'your project.',
   titleBreak: true,
-  lead: 'Tell us briefly what it is about. We will contact you to discuss your question and a possible approach.',
-  checklistTitle: 'What helps with a first assessment',
+  lead: 'Tell us what you see or what you need. A few photos and a short description are enough to start.',
+  checklistTitle: 'What helps us give you a good answer',
   checklist: [
-    'The location and type of structure',
-    'A description of the damage or the work required',
-    'Plans, photos or earlier reports, if available',
+    'Photos of the damage or the area',
+    'The location and the type of structure',
+    'Plans or earlier reports, if you have them',
   ],
 };

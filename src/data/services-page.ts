@@ -5,18 +5,19 @@
  */
 import { photos, heroCarParkFloorBeforePlaceholder } from './photos';
 import { serviceCount } from './services';
-import { site, primaryCta, formAnchor } from './site';
+import { pageTitle, checkMeta, primaryCta, formAnchor } from './site';
 
 export const servicesPage = {
-  meta: {
-    title: `Services — ${site.name}`,
-    description: `${serviceCount} specialist services in seven service areas: concrete repair and strengthening, floors and coatings, roofs, facades and waterproofing, research and quality control, drilling and sawing, steelwork and groundwork. For projects across Europe.`,
-  },
+  meta: checkMeta({
+    title: pageTitle(`${serviceCount} specialist construction services`),
+    description:
+      'Concrete repair, floors, waterproofing, drilling, steel and groundwork: find the service for your problem. One contractor, for projects across Europe.',
+  }),
   hero: {
     eyebrow: 'Services',
     title: `${serviceCount} specialist services,`,
     titleMuted: 'in seven service areas.',
-    lead: 'From concrete repair to independent quality control, for projects across Europe. Choose a service area below, or start from the problem you are facing.',
+    lead: 'From concrete repair to independent quality control, for projects across Europe. Choose a service area, or start from the problem you see.',
     /** Same frame, two states: on load, "after" is revealed left to right over "before". */
     before: photos.heroCarParkFloorBefore,
     after: photos.heroCarParkFloorAfter,

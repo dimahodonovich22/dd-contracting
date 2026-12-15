@@ -28,32 +28,41 @@ const columns = items.length === 4 ? 4 : 3;
   <div class="container">
     <SectionHead id={`${id}-title`} eyebrow={eyebrow} title={title} titleMuted={titleMuted} titleBreak lead={lead} />
 
-    <ul class:list={['cards', `cards--${columns}`]} role="list" data-reveal-stagger>
-      {
-        items.map((item) => (
-          <li class:list={['info', { 'info--photo': item.image }]}>
-            {item.image && (
-              <div class="info__photo" aria-hidden="true">
-                <Picture
-                  src={item.image}
-                  alt=""
-                  widths={[480, 720, 960].filter((w) => w <= item.image!.width)}
-                  sizes="(min-width: 64rem) 19rem, (min-width: 48rem) 50vw, 100vw"
-                  formats={['avif', 'webp']}
-                  style={`object-position:${item.position ?? '50% 50%'}`}
-                />
-              </div>
-            )}
-            <h3 class="h4">{item.title}</h3>
-            <p class="info__text">{item.text}</p>
-          </li>
-        ))
-      }
-    </ul>
+    <div class="group">
+      <ul class:list={['cards', `cards--${columns}`]} role="list" data-reveal-stagger>
+        {
+          items.map((item) => (
+            <li class:list={['info', { 'info--photo': item.image }]}>
+              {item.image && (
+                <div class="info__photo" aria-hidden="true">
+                  <Picture
+                    src={item.image}
+                    alt=""
+                    widths={[480, 720, 960].filter((w) => w <= item.image!.width)}
+                    sizes="(min-width: 64rem) 19rem, (min-width: 48rem) 50vw, 100vw"
+                    formats={['avif', 'webp']}
+                    style={`object-position:${item.position ?? '50% 50%'}`}
+                  />
+                </div>
+              )}
+              <h3 class="h4">{item.title}</h3>
+              <p class="info__text">{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <slot />
+    </div>
   </div>
 </section>
 
 <style>
+  /* The cards, and optionally a call to action under them, at the same distance as between the cards. */
+  .group {
+    display: grid;
+    gap: var(--grid-gap);
+  }
+
   .cards {
     display: grid;
     gap: var(--grid-gap);

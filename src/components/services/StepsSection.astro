@@ -4,6 +4,7 @@
  * in the same style as "How a project unfolds" on the homepage (a line with a gold accent above each).
  */
 import SectionHead from '../SectionHead.astro';
+import Icon from '../Icon.astro';
 
 interface Props {
   id: string;
@@ -12,16 +13,27 @@ interface Props {
   titleMuted?: string;
   lead?: string;
   steps: string[];
+  /** Quiet link under the lead, like the one in "How a project unfolds" on the homepage. */
+  link?: { label: string; href: string };
   /** Cream background instead of white. */
   subtle?: boolean;
 }
 
-const { id, eyebrow, title, titleMuted, lead, steps, subtle = false } = Astro.props;
+const { id, eyebrow, title, titleMuted, lead, steps, link, subtle = false } = Astro.props;
 ---
 
 <section {id} class:list={['section', { 'section--subtle': subtle }]} aria-labelledby={`${id}-title`}>
   <div class="container">
-    <SectionHead id={`${id}-title`} eyebrow={eyebrow} title={title} titleMuted={titleMuted} titleBreak lead={lead} />
+    <SectionHead id={`${id}-title`} eyebrow={eyebrow} title={title} titleMuted={titleMuted} titleBreak lead={lead}>
+      {
+        link && (
+          <a slot="aside" class="link-arrow" href={link.href}>
+            <span class="link-arrow__label">{link.label}</span>
+            <Icon name="arrow-right" />
+          </a>
+        )
+      }
+    </SectionHead>
 
     <ol class="steps" role="list" data-reveal-stagger>
       {

@@ -19,7 +19,14 @@ import type { ServicePageData } from './types';
 
 export const roofsFacadesWaterproofingPages: Record<string, ServicePageData> = {
   waterproofing: {
+    meta: {
+      title: 'Basement and structural waterproofing',
+      description:
+        'Damp walls or water in the basement? We find out where the water gets in and keep it out, from the outside or from the inside.',
+    },
     titleMuted: 'for dry basements and structures.',
+    lead: 'We find out where the water gets in, and keep it out: from the outside where we can reach it, from the inside where we cannot.',
+    cta: 'Discuss your water problem',
     hero: {
       image: photos.heroColumnsBefore,
       placeholder: heroColumnsBeforePlaceholder,
@@ -28,77 +35,90 @@ export const roofsFacadesWaterproofingPages: Record<string, ServicePageData> = {
       positionWide: '72% 50%',
     },
     signs: {
-      lead: 'These are the signs that usually lead to waterproofing work.',
+      kind: 'signs',
+      lead: 'Water often shows up somewhere else than where it gets in.',
       items: [
         {
           title: 'Damp basement walls',
           text: 'Wet patches, peeling paint or a musty smell below ground level.',
         },
         {
-          title: 'Water seeping in',
-          text: 'Water coming through walls, floors or the joint between them after rain.',
+          title: 'Water after rain',
+          text: 'Water coming through walls, the floor, or the joint between the two.',
         },
         {
-          title: 'Salt deposits',
-          text: 'White, crystalline deposits on walls that keep coming back.',
+          title: 'White deposits',
+          text: 'Salt crystals on the wall that come back after you brush them off.',
         },
         {
-          title: 'Rising damp',
-          text: 'A damp band at the bottom of walls, drawn up from the ground.',
+          title: 'A damp band at the bottom',
+          text: 'Walls that stay wet just above the floor. The water is rising from the ground.',
         },
       ],
     },
     background: {
       eyebrow: 'Where water comes from',
-      title: 'Keep the water out,',
-      titleMuted: 'on the right side.',
-      lead: 'Water reaches a structure in different ways, and each calls for its own solution.',
+      title: 'First find the water,',
+      titleMuted: 'then stop it.',
+      lead: 'Painting over a damp wall does not help for long. What works depends on how the water gets there.',
       items: [
         {
-          title: 'Groundwater and wet soil',
-          text: 'Groundwater and wet soil press against basement walls and floors. A waterproofing layer or system keeps the water out of the structure.',
+          title: 'It pushes in from the side',
+          text: 'Groundwater and wet soil press against the walls and floor. A waterproof layer has to withstand that pressure.',
         },
         {
-          title: 'Rising damp',
-          text: 'Water drawn up through porous masonry is stopped with a barrier in the wall, for example an injected damp-proof course.',
+          title: 'It climbs up from below',
+          text: 'Porous masonry draws water up like a sponge. A barrier in the wall stops it, for example an injected damp-proof course.',
         },
         {
-          title: 'Outside or inside',
-          text: 'Where the outside of a wall can be reached, it is sealed there. Where it cannot, the waterproofing goes on the inside, against the water pressure.',
+          title: 'It finds the weak spot',
+          text: 'Cracks, joints and pipe openings. However good the layer is, these details decide whether it stays dry.',
         },
       ],
     },
     steps: {
-      lead: 'The usual order of work. The system follows from where the water comes from and how the structure is built.',
+      lead: 'The search for the leak is half the work.',
       items: [
-        'Finding where the water gets in and why: cracks, joints, porous walls or rising damp.',
-        'Preparing the surface: removing loose material and salts, and repairing cracks and defects.',
-        'Applying the waterproofing system, such as a membrane, a cementitious coating or an injected barrier.',
-        'Sealing the details, such as joints, pipe penetrations and corners, and checking the result.',
+        'We find out where the water gets in: cracks, joints, porous walls or damp rising from the ground.',
+        'We remove loose material and salts, and repair cracks and other defects.',
+        'We apply the system that fits: a membrane, a cement-based coating or an injected barrier.',
+        'We seal joints, corners and pipe openings, and check the result.',
       ],
+    },
+    audiences: {
+      owners: 'A basement you can use for storage or technical rooms again, without moving everything when it rains.',
+      contractors: 'We waterproof basement walls and floors, including the joints and openings where leaks tend to start.',
+      industry: 'We keep water out of pits, cellars and technical rooms, and plan the work around your installations.',
     },
     faq: [
       {
-        question: 'Can a basement be waterproofed from the inside?',
+        question: 'Can you waterproof my basement from the inside?',
         answer:
-          'Often it can, when the outside of the walls cannot be reached. The waterproofing is then applied on the inside and has to resist the water pressure from behind. Which side is possible and suitable follows from the assessment.',
+          'Often, yes. That is a good option when the outside of the wall cannot be reached, for example because of a neighbouring building. The layer then has to hold back the water from behind, so we check first whether the wall is suitable.',
       },
       {
-        question: 'What happens to the cracks that let the water in?',
+        question: 'What do you do with the cracks?',
         answer:
-          'Leaking cracks and joints are usually sealed by injection, before or as part of the waterproofing, so the water has no way around it.',
+          'We seal leaking cracks and joints first, usually by injection. Otherwise the water simply finds its way around the new layer.',
       },
     ],
     related: [
-      { service: 'injection-work', text: 'Sealing leaking cracks and joints with resin.' },
-      { service: 'concrete-repair', text: 'Repairing concrete that water has damaged.' },
-      { service: 'concrete-investigation', text: 'Finding out how and where water gets into the structure.' },
-      { service: 'coatings', text: 'Protecting exposed concrete against water and salts.' },
+      { service: 'injection-work', text: 'Stop the leak in a single crack or joint.' },
+      { service: 'concrete-repair', text: 'Repair concrete that the water has already damaged.' },
+      { service: 'concrete-investigation', text: 'Find out where the water gets in and what it has done.' },
+      { service: 'groundwork-excavation', text: 'Dig out the outside of the wall, so that we can seal it there.' },
     ],
   },
 
   roofing: {
+    meta: {
+      title: 'Flat roof repair and renewal',
+      description:
+        'Leaks, blisters or puddles on your flat roof? We inspect it, then repair or renew the covering, the edges and the details that let water in.',
+    },
     titleMuted: 'for flat roofs and roof terraces.',
+    lead: 'We repair and renew flat roofs and terraces, and tell you honestly which of the two your roof needs.',
+    cta: 'Discuss your roof',
     hero: {
       image: photos.areaWaterproofing,
       placeholder: areaWaterproofingPlaceholder,
@@ -107,77 +127,90 @@ export const roofsFacadesWaterproofingPages: Record<string, ServicePageData> = {
       positionWide: '50% 60%',
     },
     signs: {
-      lead: 'These are the signs that usually lead to roof work.',
+      kind: 'signs',
+      lead: 'By the time water drips inside, it has often been in the roof for a while.',
       items: [
         {
-          title: 'Leaks after rain',
-          text: 'Water stains on ceilings, or drips inside after a downpour.',
+          title: 'Stains on the ceiling',
+          text: 'Brown rings, or drips after a heavy shower.',
         },
         {
-          title: 'Blisters and cracks',
-          text: 'A roof covering that blisters, cracks or has come loose at the seams.',
+          title: 'Blisters and open seams',
+          text: 'A covering that bulges, cracks or comes loose where two strips meet.',
         },
         {
-          title: 'Standing water',
-          text: 'Puddles that remain on a flat roof long after the rain has stopped.',
+          title: 'Puddles that stay',
+          text: 'Water that is still on the roof long after the rain has stopped.',
         },
         {
-          title: 'Weak edges and details',
-          text: 'Roof edges, upstands and the details around rooflights or pipes that let water through.',
+          title: 'Loose edges',
+          text: 'Roof edges, and the details around rooflights and pipes, that have come away.',
         },
       ],
     },
     background: {
-      eyebrow: 'The roof covering',
-      title: 'A flat roof',
-      titleMuted: 'is a system.',
-      lead: 'Whether a flat roof stays watertight depends on the covering, the layers under it and the details where it ends.',
+      eyebrow: 'The whole roof',
+      title: 'A leak is rarely',
+      titleMuted: 'only a hole.',
+      lead: 'The covering you see is one part. What lies under it and where it ends matter just as much.',
       items: [
         {
           title: 'The covering',
-          text: 'Bituminous and synthetic membranes are the usual coverings of flat roofs and terraces. The choice follows from the roof, its use and what is already there.',
+          text: 'Usually bituminous or synthetic membrane. What suits your roof depends on its use and on what is already there.',
         },
         {
-          title: 'The build-up underneath',
-          text: 'Insulation, a vapour control layer and enough fall towards the drains all affect how long the covering lasts.',
+          title: 'The layers below',
+          text: 'Wet insulation, a missing vapour barrier or too little slope can ruin a new covering early.',
         },
         {
-          title: 'The details',
-          text: 'Leaks often start at edges, upstands, drains and penetrations. That is where the work needs the most care.',
+          title: 'The edges',
+          text: 'Many leaks start at edges, drains and openings. That is where we take the most time.',
         },
       ],
     },
     steps: {
-      lead: 'The usual order of work. The method follows from the condition of the existing roof.',
+      lead: 'We look under the covering before we advise you.',
       items: [
-        'Inspecting the roof: the covering, the build-up underneath, the drains and the details.',
-        'Removing the damaged layers, or preparing the existing covering for a new one.',
-        'Laying the new covering, with insulation and a vapour control layer where they are needed.',
-        'Finishing the edges, upstands, drains and penetrations, and checking that the roof is watertight.',
+        'We inspect the covering, the layers below, the drains and the edges.',
+        'We remove what is damaged, or prepare the existing covering for a new one.',
+        'We lay the new covering, with insulation and a vapour barrier where they are needed.',
+        'We finish the edges, drains and openings, and check that the roof is watertight.',
       ],
+    },
+    audiences: {
+      owners: 'You hear whether a local repair will do, or whether renewing the roof makes more sense.',
+      contractors: 'We make the flat roof or terrace of your project watertight, details included.',
+      industry: 'We work on the roof of your hall or car park in sections, so the space below can stay in use where possible.',
     },
     faq: [
       {
-        question: 'Does the whole roof have to be renewed?',
+        question: 'Do I need a whole new roof?',
         answer:
-          'Not always. A local repair can be enough when the covering is sound and the damage is limited. When the covering has reached the end of its life, or water has got into the build-up, renewal is the lasting option. The inspection shows which applies.',
+          'Not always. If the covering is sound and the damage is local, a repair can be enough. If water has got into the layers below, renewing it is the better choice. The inspection shows which one applies.',
       },
       {
-        question: 'Can roof terraces be waterproofed too?',
+        question: 'Can you make a roof terrace watertight?',
         answer:
-          'Yes. A roof terrace needs a watertight layer under its finish, such as tiles or paving, with the details at thresholds and edges sealed with care.',
+          'Yes. The watertight layer lies under the tiles or paving. The edges and the threshold of the door need the most care, because that is where terraces tend to leak.',
       },
     ],
     related: [
-      { service: 'concrete-repair', text: 'Repairing a concrete roof slab before it is covered.' },
-      { service: 'coatings', text: 'Protective coatings for terraces and roof details.' },
-      { service: 'concrete-investigation', text: 'Checking the condition of a roof slab or deck.' },
-      { service: 'quality-control', text: 'A documented check of the completed roof.' },
+      { service: 'concrete-repair', text: 'Repair the concrete slab before the new roof goes on.' },
+      { service: 'coatings', text: 'Protect terraces and roof details with a coating.' },
+      { service: 'concrete-investigation', text: 'Check what years of water have done to the slab.' },
+      { service: 'quality-control', text: 'Have the new roof checked before you accept it.' },
     ],
   },
 
   'facade-renovation': {
+    meta: {
+      title: 'Facade renovation: brick, stone, concrete',
+      description:
+        'Dirty, cracked or damp facade? We clean, repair and repoint brick, stone and concrete, and insulate where needed, without losing its character.',
+    },
     titleMuted: 'for brick, stone and concrete.',
+    lead: 'We clean, repair and repoint facades, so they keep the weather out and look the part again.',
+    cta: 'Discuss your facade',
     hero: {
       image: photos.workFacade,
       placeholder: workFacadePlaceholder,
@@ -186,77 +219,90 @@ export const roofsFacadesWaterproofingPages: Record<string, ServicePageData> = {
       positionWide: '50% 40%',
     },
     signs: {
-      lead: 'These are the signs that usually lead to a facade renovation.',
+      kind: 'signs',
+      lead: 'Some of these are only about looks. Others let water into the wall.',
       items: [
         {
-          title: 'Dirt and discolouration',
-          text: 'Facades darkened by pollution, algae or water running down them.',
+          title: 'Dark or green patches',
+          text: 'Dirt, algae, or streaks where water runs down the wall.',
         },
         {
-          title: 'Eroded joints',
-          text: 'Mortar joints that have worn away or cracked, and let water into the wall.',
+          title: 'Joints you can scrape out',
+          text: 'Mortar that crumbles or is missing. Rain gets into the wall there.',
         },
         {
-          title: 'Cracks and spalling',
-          text: 'Cracked bricks, loose stone or spalling concrete on the facade.',
+          title: 'Cracks and loose pieces',
+          text: 'Cracked bricks, loose stone or concrete that breaks away.',
         },
         {
-          title: 'Damp inside',
-          text: 'Damp patches on the inside of outer walls after rain.',
+          title: 'Damp indoors',
+          text: 'Wet patches on the inside of an outer wall after rain.',
         },
       ],
     },
     background: {
-      eyebrow: 'The approach',
+      eyebrow: 'Our approach',
       title: 'Clean and repair,',
       titleMuted: 'and keep the character.',
-      lead: 'A facade protects the building and gives it its face. A renovation improves the first without losing the second.',
+      lead: 'A facade has two jobs: keeping the weather out and looking good. We take care of both.',
       items: [
         {
-          title: 'Cleaning to suit the material',
-          text: 'The cleaning method is matched to the material, so the surface is cleaned without being damaged.',
+          title: 'Cleaned with care',
+          text: 'Soft brick needs something different from hard concrete. We match the method to the material.',
         },
         {
-          title: 'Repair and repointing',
-          text: 'Damaged bricks, stone or concrete are repaired, and eroded joints are raked out and repointed.',
+          title: 'Repaired to match',
+          text: 'We repair bricks, stone and concrete, rake out weak joints and fill them with a mortar that suits the wall.',
         },
         {
-          title: 'Insulation where required',
-          text: 'Where the facade is insulated, the system is chosen for the wall and the building, with the moisture balance of the wall in mind.',
+          title: 'Insulated where it fits',
+          text: 'If you want to insulate as well, we choose a system that lets the wall dry out.',
         },
       ],
     },
     steps: {
-      lead: 'The usual order of work. The methods follow from the material and the condition of the facade.',
+      lead: 'We try the cleaning method on a small area first.',
       items: [
-        'Assessing the facade: the material, the joints, the damage and where water gets in.',
-        'Cleaning the facade with a method suited to the material.',
-        'Repairing damaged elements and repointing eroded joints.',
-        'Where required, insulating and finishing the facade, and protecting it against water.',
+        'We look at the material, the joints and the damage, and at where water gets in.',
+        'We clean the facade with a method that suits the material.',
+        'We repair damaged parts and repoint the joints.',
+        'We insulate and finish the facade where that is part of the plan, and protect it against water.',
       ],
+    },
+    audiences: {
+      owners: 'Damage, dirt and worn joints are dealt with from the same scaffold, instead of one after the other.',
+      contractors: 'We take care of the cleaning, the repairs and the joints within your renovation.',
+      industry: 'We agree access, entrances and screening beforehand, so that visitors and staff can keep coming in.',
     },
     faq: [
       {
-        question: 'Can a facade be cleaned without damaging it?',
+        question: 'Can cleaning damage my facade?',
         answer:
-          'Yes, when the method suits the material. Soft brick and natural stone need a gentler method than concrete. The method is chosen, and tried on a small area where needed, before the whole facade is cleaned.',
+          'Yes, with the wrong method. Soft brick and natural stone can be harmed by blasting that concrete handles well. That is why we choose the method for the material and try it on a small area first.',
       },
       {
-        question: 'Why does repointing matter?',
+        question: 'Is repointing really necessary?',
         answer:
-          'Eroded joints let water into the wall. New joints, in a mortar suited to the bricks or stone, keep the wall dry and protect the masonry.',
+          'If the joints crumble, yes. Rain gets into the wall through them, and frost does the rest. New joints keep the wall dry and protect the bricks around them.',
       },
     ],
     related: [
-      { service: 'concrete-repair', text: 'Repairing concrete elements of the facade, such as balconies and lintels.' },
-      { service: 'blasting', text: 'Cleaning facades by blasting, where the material allows it.' },
-      { service: 'coatings', text: 'Protective coatings and impregnations for facades.' },
-      { service: 'concrete-investigation', text: 'Investigating the condition of a concrete facade.' },
+      { service: 'concrete-repair', text: 'Repair balconies, lintels and other concrete parts.' },
+      { service: 'surface-blasting', text: 'Blast the facade clean where the material can take it.' },
+      { service: 'coatings', text: 'Protect the facade with a coating or impregnation.' },
+      { service: 'concrete-investigation', text: 'Find out what is wrong with a concrete facade.' },
     ],
   },
 
   'joint-sealing': {
-    titleMuted: 'for movement and construction joints.',
+    meta: {
+      title: 'Expansion joint and floor joint sealing',
+      description:
+        'Cracked sealant, leaking joints or broken joint edges? We repair the edges and seal expansion joints in floors, decks, walls and facades.',
+    },
+    titleMuted: 'for floors, decks and facades.',
+    lead: 'We clean out old joints, repair the edges and seal them again: flexible where the structure moves, solid where traffic rolls over them.',
+    cta: 'Discuss your joints',
     hero: {
       image: photos.heroCarParkFloorAfter,
       placeholder: heroCarParkFloorAfterPlaceholder,
@@ -265,72 +311,78 @@ export const roofsFacadesWaterproofingPages: Record<string, ServicePageData> = {
       positionWide: '60% 50%',
     },
     signs: {
-      lead: 'These are the signs that usually lead to joint sealing.',
+      kind: 'signs',
+      lead: 'A joint is a small detail that can let in a lot of water.',
       items: [
         {
-          title: 'Cracked or loose sealant',
-          text: 'Old sealant that has hardened, cracked or come away from the sides of the joint.',
+          title: 'Sealant that lets go',
+          text: 'Old sealant that is hard, cracked or no longer sticks to the sides.',
         },
         {
-          title: 'Water through joints',
-          text: 'Water getting in through joints in facades, decks or basement walls.',
+          title: 'Water under a joint',
+          text: 'Drips or stains below a joint in a deck, a facade or a basement wall.',
         },
         {
-          title: 'Damaged expansion joints',
-          text: 'Joints in floors or decks with broken edges, or filled with dirt.',
+          title: 'Broken edges',
+          text: 'Concrete that crumbles along an expansion joint, or a joint full of dirt.',
         },
         {
-          title: 'Open joints in floors',
-          text: 'Joints in production or storage floors where wheels catch and edges break off.',
+          title: 'Bumps under the wheels',
+          text: 'Open joints in a hall floor that trolleys and forklifts catch on.',
         },
       ],
     },
     background: {
-      eyebrow: 'Elastic or rigid',
-      title: 'The joint',
-      titleMuted: 'decides the sealant.',
-      lead: 'A joint either has to allow movement or has to be closed solid. The sealant follows from that.',
+      eyebrow: 'Flexible or solid',
+      title: 'Does it move?',
+      titleMuted: 'That decides the sealant.',
+      lead: 'Seal a moving joint with something hard and it cracks. Seal a busy floor joint with something soft and the edges break.',
       items: [
         {
-          title: 'Elastic seals',
-          text: 'Expansion and movement joints move with temperature and load. An elastic sealant, such as silicone or polyurethane, follows that movement and stays watertight.',
+          title: 'Flexible, where it moves',
+          text: 'Expansion joints open and close with temperature and load. Silicone or polyurethane moves along and stays watertight.',
         },
         {
-          title: 'Rigid seals',
-          text: 'Joints that no longer have to move, for example in floors with heavy traffic, can be filled with a rigid material such as epoxy, which supports the edges.',
+          title: 'Solid, where it carries traffic',
+          text: 'In floors where the joint no longer moves, epoxy fills it and supports the edges under the wheels.',
         },
         {
-          title: 'Preparation and depth',
-          text: 'A joint seal only lasts when it bonds to clean, sound edges and has the right depth, set with a backing rod.',
+          title: 'Clean, and deep enough',
+          text: 'Sealant holds on clean, sound edges and at the right depth. We set that depth with a foam backing rod.',
         },
       ],
     },
     steps: {
-      lead: 'The usual order of work. The sealant and the joint profile follow from the movement and the load.',
+      lead: 'Most of the work happens before the sealant goes in.',
       items: [
-        'Assessing the joints: their width, movement and load, and the condition of the edges.',
-        'Removing the old sealant, cleaning the joint and repairing broken edges.',
-        'Placing a backing rod for the right depth, and priming the edges where the system requires it.',
-        'Applying the sealant, tooling it to the right shape and checking the result.',
+        'We measure the joints and look at how much they move, what drives over them and the state of the edges.',
+        'We take out the old sealant, clean the joint and repair broken edges.',
+        'We place a backing rod for the right depth, and prime the sides where the system needs it.',
+        'We apply the sealant, smooth it and check the result.',
       ],
+    },
+    audiences: {
+      owners: 'Car park decks, basements and facades stay watertight at the spots that move.',
+      contractors: 'We seal the joints after the floor, deck or facade is finished, matched to the material on both sides.',
+      industry: 'Forklifts and trolleys cross the joints without knocking the edges off.',
     },
     faq: [
       {
-        question: 'Why does a joint seal fail?',
+        question: 'Why did my last joint seal fail?',
         answer:
-          'Usually because the sealant does not suit the movement, has aged, or did not bond to the edges. A new seal that repeats the same mistake fails again, so the cause is checked first.',
+          'Usually for one of three reasons: the sealant could not follow the movement, it got old, or it never stuck properly to the edges. We look at which one it was before we fill the joint again.',
       },
       {
-        question: 'Can expansion joints in car park decks be sealed?',
+        question: 'Can you seal the expansion joints in a car park?',
         answer:
-          'Yes. Joints in decks and floors carry traffic as well as movement, so the joint system is chosen for both, and broken edges are repaired first.',
+          'Yes. Those joints have to move and carry traffic at the same time, so we choose a system made for both and repair the edges first.',
       },
     ],
     related: [
-      { service: 'resin-floors', text: 'Floors whose joints are sealed as part of the work.' },
-      { service: 'concrete-repair', text: 'Repairing broken joint edges.' },
-      { service: 'injection-work', text: 'Sealing leaking cracks that are not designed joints.' },
-      { service: 'quality-control', text: 'A documented check of the completed joints.' },
+      { service: 'resin-floors', text: 'Renew the floor and its joints together.' },
+      { service: 'concrete-repair', text: 'Repair larger damage along the joint.' },
+      { service: 'injection-work', text: 'Seal cracks that were never meant to be joints.' },
+      { service: 'road-surface-repair', text: 'Repair the concrete slabs outside as well.' },
     ],
   },
 };

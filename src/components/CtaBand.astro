@@ -1,0 +1,70 @@
+---
+/**
+ * Call to action inside a section: a short text on the left and one button on the right (stacked on phones).
+ * "dark" stands out most: use it once or twice per page. "light" is a quiet card in the card colour of the
+ * section. Used in "Recognise your situation" (homepage, /services/) and on the service pages.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  text: string;
+  /** Label and target of the button. */
+  label: string;
+  href: string;
+  tone?: 'dark' | 'light';
+}
+
+const { title, text, label, href, tone = 'dark' } = Astro.props;
+---
+
+<div class:list={['cta-band', `cta-band--${tone}`]} data-reveal>
+  <div class="cta-band__text">
+    <p class="h4">{title}</p>
+    <p class="small">{text}</p>
+  </div>
+  <a class="btn btn--gold" href={href}>
+    {label}
+    <Icon name="arrow-right" />
+  </a>
+</div>
+
+<style>
+  .cta-band {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-24);
+    padding: var(--card-pad);
+    border-radius: var(--radius-lg);
+  }
+
+  .cta-band--dark {
+    background: var(--bg-inverse);
+    color: var(--text-on-dark);
+    --focus: var(--gold);
+  }
+
+  .cta-band--light {
+    background: var(--card-bg);
+  }
+
+  .cta-band__text {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .cta-band--dark .small {
+    color: var(--text-on-dark-muted);
+  }
+
+  .cta-band--light .small {
+    color: var(--text-secondary);
+  }
+
+  @media (min-width: 48rem) {
+    .cta-band {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+  }
+</style>

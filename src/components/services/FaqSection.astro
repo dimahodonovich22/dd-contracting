@@ -3,11 +3,14 @@
  * Frequently asked questions on a service page: the standard section head and the questions as an
  * accordion (native <details>, so it works without JavaScript and with the keyboard). The same
  * questions are also given to search engines as FAQPage data (see pages/services/[service].astro).
+ * Ends with a link to the form, for a question that is not listed.
  */
 import SectionHead from '../SectionHead.astro';
 import Icon from '../Icon.astro';
+import CtaBand from '../CtaBand.astro';
 import { servicePageCopy } from '../../data/service-pages';
 import type { FaqItem } from '../../data/service-pages';
+import { formAnchor } from '../../data/site';
 
 interface Props {
   items: FaqItem[];
@@ -23,28 +26,37 @@ const copy = servicePageCopy.faq;
   <div class="container">
     <SectionHead id="faq-title" eyebrow={copy.eyebrow} title={copy.title} titleMuted={copy.titleMuted} titleBreak />
 
-    <div class="faq" data-reveal-stagger>
-      {
-        items.map((item) => (
-          <details class="faq__item">
-            <summary class="faq__question">
-              <h3 class="h4">{item.question}</h3>
-              <span class="faq__toggle" aria-hidden="true">
-                <Icon name="plus" />
-              </span>
-            </summary>
-            <p class="faq__answer">{item.answer}</p>
-          </details>
-        ))
-      }
+    <div class="faq-group">
+      <div class="faq" data-reveal-stagger>
+        {
+          items.map((item) => (
+            <details class="faq__item">
+              <summary class="faq__question">
+                <h3 class="h4">{item.question}</h3>
+                <span class="faq__toggle" aria-hidden="true">
+                  <Icon name="plus" />
+                </span>
+              </summary>
+              <p class="faq__answer">{item.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+
+      <CtaBand title={copy.cta.title} text={copy.cta.text} label={copy.cta.label} href={formAnchor} tone="light" />
     </div>
   </div>
 </section>
 
 <style>
+  .faq-group {
+    display: grid;
+    gap: var(--space-32);
+    max-width: 56rem;
+  }
+
   .faq {
     display: grid;
-    max-width: 56rem;
     border-bottom: 1px solid var(--border-strong);
   }
 
