@@ -27,6 +27,7 @@ import areaGroundwork from '../assets/images/area-groundwork.jpg';
 import workConcreteStructures from '../assets/images/work-concrete-structures.jpg';
 import workCarParkFloor from '../assets/images/work-car-park-floor.jpg';
 import workFacade from '../assets/images/work-facade.jpg';
+import workConcreteCutting from '../assets/images/work-concrete-cutting.jpg';
 import approachExecution from '../assets/images/approach-execution.jpg';
 import approachInspection from '../assets/images/approach-inspection.webp';
 import signSpallingConcrete from '../assets/images/sign-spalling-concrete.webp';
@@ -54,6 +55,11 @@ export { default as workFacadePlaceholder } from '../assets/images/work-facade-p
 export { default as heroCarParkFloorAfterPlaceholder } from '../assets/images/hero-car-park-floor-after-placeholder.webp?inline';
 export { default as approachInspectionPlaceholder } from '../assets/images/approach-inspection-placeholder.webp?inline';
 export { default as areaResearchPlaceholder } from '../assets/images/area-research-placeholder.webp?inline';
+export { default as areaDrillingSawingPlaceholder } from '../assets/images/area-drilling-sawing-placeholder.webp?inline';
+export { default as workConcreteCuttingPlaceholder } from '../assets/images/work-concrete-cutting-placeholder.webp?inline';
+export { default as approachExecutionPlaceholder } from '../assets/images/approach-execution-placeholder.webp?inline';
+export { default as areaGroundworkPlaceholder } from '../assets/images/area-groundwork-placeholder.webp?inline';
+export { default as signSpallingConcretePlaceholder } from '../assets/images/sign-spalling-concrete-placeholder.webp?inline';
 
 export const photos = {
   workerColumnRepair,
@@ -71,6 +77,7 @@ export const photos = {
   workConcreteStructures,
   workCarParkFloor,
   workFacade,
+  workConcreteCutting,
   approachExecution,
   approachInspection,
   /** Backgrounds of the "typical signs" cards. */
@@ -100,6 +107,7 @@ export const photoSources: Record<keyof typeof photos, string> = {
   workConcreteStructures: 'https://unsplash.com/photos/L4gJ1Go7BmM',
   workCarParkFloor: 'https://unsplash.com/photos/2dHoPvX-OPM',
   workFacade: 'https://unsplash.com/photos/gIuwiRLL0TU',
+  workConcreteCutting: 'https://unsplash.com/photos/t9eQm2y1tn8',
   approachExecution: 'https://unsplash.com/photos/bzzSg8hTKKY',
   signSpallingConcrete: 'Supplied by the client (chat, 29-11-2026)',
   signExposedReinforcement: 'Supplied by the client (chat, 29-11-2026)',

@@ -25,6 +25,8 @@ export interface ServicePageData {
     alt: string;
     position: string;
     positionWide: string;
+    /** Extra darkening at the top on narrow screens, for a photo with a bright sky. */
+    brightTop?: boolean;
   };
   /** "Do you recognise one of these?": what a client sees or faces before calling. */
   signs: { lead: string; items: InfoItem[] };

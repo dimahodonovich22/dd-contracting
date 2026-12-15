@@ -17,6 +17,9 @@ import { concreteRepairStrengtheningPages } from './concrete-repair-strengthenin
 import { floorsCoatingsPages } from './floors-coatings';
 import { roofsFacadesWaterproofingPages } from './roofs-facades-waterproofing';
 import { researchQualityControlPages } from './research-quality-control';
+import { drillingSawingDemolitionPages } from './drilling-sawing-demolition';
+import { steelAssemblyPages } from './steel-assembly';
+import { roadsGroundworkPages } from './roads-groundwork';
 
 export type { InfoItem, FaqItem, ServicePageData } from './types';
 
@@ -26,6 +29,9 @@ const servicePages: Record<string, ServicePageData> = {
   ...floorsCoatingsPages,
   ...roofsFacadesWaterproofingPages,
   ...researchQualityControlPages,
+  ...drillingSawingDemolitionPages,
+  ...steelAssemblyPages,
+  ...roadsGroundworkPages,
 };
 
 /**

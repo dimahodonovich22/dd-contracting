@@ -32,6 +32,8 @@ interface Props {
   /** CSS object-position of the photo on narrow screens, and from 64rem. */
   position?: string;
   positionWide?: string;
+  /** For a photo with a bright sky: extra darkening at the top on narrow screens, behind the breadcrumb. */
+  brightTop?: boolean;
 }
 
 const {
@@ -46,6 +48,7 @@ const {
   alt = '',
   position = '50% 50%',
   positionWide = position,
+  brightTop = false,
 } = Astro.props;
 
 const widths = image ? [640, 960, 1280, 1680].filter((w) => w < image.width).concat(image.width) : [];
@@ -79,7 +82,7 @@ const reveal = Boolean(image && after && placeholder);
           loading="eager"
           fetchpriority="high"
         />
-        <div class="page-hero__shade" aria-hidden="true" />
+        <div class:list={['page-hero__shade', { 'page-hero__shade--bright-top': brightTop }]} aria-hidden="true" />
       </div>
     )
   }
@@ -213,6 +216,16 @@ const reveal = Boolean(image && after && placeholder);
         ),
         linear-gradient(180deg, rgb(5 5 5 / 0) 50%, rgb(5 5 5 / 0.6) 100%),
         rgb(5 5 5 / 0.42);
+    }
+  }
+
+  /* Desktop needs no extra: there the gradient on the left already covers the breadcrumb. */
+  @media (max-width: 63.99rem) {
+    .page-hero__shade--bright-top::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgb(5 5 5 / 0.35) 30%, rgb(5 5 5 / 0) 60%);
     }
   }
 
