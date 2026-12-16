@@ -5,6 +5,13 @@ import CtaBand from '../CtaBand.astro';
 import { situations } from '../../data/home';
 import { primaryCta, formAnchor } from '../../data/site';
 
+interface Props {
+  /** Target of the button in the band: the form on this page, or the contact page where there is no form. */
+  contactHref?: string;
+}
+
+const { contactHref = formAnchor } = Astro.props;
+
 // The last word and the arrow never wrap apart.
 const split = (label: string) => {
   const i = label.lastIndexOf(' ');
@@ -47,7 +54,7 @@ const split = (label: string) => {
         }
       </ul>
 
-      <CtaBand title={situations.help.title} text={situations.help.text} label={primaryCta.label} href={formAnchor} />
+      <CtaBand title={situations.help.title} text={situations.help.text} label={primaryCta.label} href={contactHref} />
     </div>
   </div>
 </section>

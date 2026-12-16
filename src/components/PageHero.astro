@@ -21,7 +21,8 @@ interface Props {
   title: string;
   titleMuted?: string;
   lead?: string;
-  breadcrumbs: Crumb[];
+  /** Leave out on a page that has no place in the site, such as the 404 page. */
+  breadcrumbs?: Crumb[];
   /** The photo; the "before" state when `after` is given. */
   image?: ImageMetadata;
   /** "After" state of the same frame (optional). */
@@ -55,6 +56,11 @@ const {
 } = Astro.props;
 
 const widths = image ? [640, 960, 1280, 1680].filter((w) => w < image.width).concat(image.width) : [];
+// On phones the header is taller than it is wide, so a landscape photo is scaled up beyond the screen
+// width: ask for a somewhat wider file, or it looks soft. (Not in BeforeAfter: there two photos load in
+// turn, and speed matters more.)
+const landscape = image && image.width / image.height > 1.2;
+const sizes = landscape ? '(max-width: 47.99rem) 140vw, 100vw' : '100vw';
 const hasExtra = Astro.slots.has('default');
 const hasActions = Astro.slots.has('actions');
 const hasNote = Astro.slots.has('note');
@@ -81,7 +87,7 @@ const reveal = Boolean(image && after && placeholder);
           src={image}
           alt={alt}
           widths={widths}
-          sizes="100vw"
+          sizes={sizes}
           formats={['avif', 'webp']}
           loading="eager"
           fetchpriority="high"
@@ -93,15 +99,17 @@ const reveal = Boolean(image && after && placeholder);
   {image && hasExtra && <div class="page-hero__scrim" aria-hidden="true" />}
 
   <div class="page-hero__inner container">
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <ol role="list">
-        {
-          breadcrumbs.map((c) => (
-            <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
-          ))
-        }
-      </ol>
-    </nav>
+    {
+      breadcrumbs && (
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol role="list">
+            {breadcrumbs.map((c) => (
+              <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
 
     <div class="page-hero__content">
       <p class="eyebrow eyebrow--on-dark">{eyebrow}</p>
@@ -162,6 +170,11 @@ const reveal = Boolean(image && after && placeholder);
 
     .page-hero__content {
       align-self: center;
+    }
+
+    /* No breadcrumb above it: the text takes the whole height. */
+    .page-hero__content:only-child {
+      grid-row: 1 / -1;
     }
   }
 

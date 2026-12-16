@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Situations from '../components/home/Situations.astro';
+import { notFoundPage } from '../data/not-found-page';
+
+const { meta, hero, contact } = notFoundPage;
+---
+
+<!-- 404: says what happened, and offers the homepage, the services and the problem → service tiles. -->
+<BaseLayout title={meta.title} description={meta.description} noindex>
+  <PageHero
+    eyebrow={hero.eyebrow}
+    title={hero.title}
+    titleMuted={hero.titleMuted}
+    lead={hero.lead}
+    image={hero.image}
+    placeholder={hero.placeholder}
+    position={hero.position}
+    positionWide={hero.positionWide}
+    compact
+  >
+    <Fragment slot="actions">
+      <a class="btn btn--gold btn--lg" href={hero.links.home.href}>
+        {hero.links.home.label}
+        <Icon name="arrow-right" />
+      </a>
+      <a class="btn btn--outline-dark btn--lg" href={hero.links.services.href}>{hero.links.services.label}</a>
+    </Fragment>
+  </PageHero>
+  <Situations contactHref={contact.href} />
+</BaseLayout>
